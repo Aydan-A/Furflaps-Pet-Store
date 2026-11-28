@@ -296,6 +296,52 @@
 
 .ds-step__arrows { display: flex; margin-left: auto; gap: .8rem; }
 
+/* The matched name, a tile per letter in the name's order. The tile being
+   edited wears the cards' selection ring, and its colours sit right under the
+   row, so a letter the name uses twice can take a second colour of its own. */
+.ds-name { display: grid; margin-bottom: 1.6rem; gap: 1rem; }
+.ds-name[hidden] { display: none; }
+.ds-name__letters { display: flex; flex-wrap: wrap; gap: .6rem; }
+.ds-name__letter {
+  position: relative;
+  display: grid;
+  width: 4.8rem;
+  height: 4.8rem;
+  padding: 0;
+  place-items: center;
+  overflow: hidden;
+  border: .2rem solid var(--ds-border);
+  border-radius: 1rem;
+  background: var(--ds-media);
+  color: var(--ds-text);
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ds-name__letter[aria-pressed='true'] { border-color: var(--ds-accent); }
+.ds-name__image { width: 100%; height: 100%; object-fit: contain; }
+.ds-name__image[hidden] { display: none; }
+/* The photo already shows the letter; the character stands in without one. */
+.ds-name__image:not([hidden]) + .ds-name__char { display: none; }
+.ds-name__dot {
+  position: absolute;
+  right: .3rem;
+  bottom: .3rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: .15rem solid var(--ds-surface);
+  border-radius: 50%;
+  background-position: center;
+  background-size: cover;
+}
+.ds-name__dot[hidden] { display: none; }
+.ds-name__colors { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.ds-name__colors[hidden] { display: none; }
+.ds-name__label { margin: 0; font-size: 1.3rem; font-weight: 600; }
+.ds-name__swatches { display: flex; flex-wrap: wrap; gap: .6rem; }
+.ds-name__swatches .ds-card__value--swatch { width: 2.8rem; height: 2.8rem; }
+
 /* Swipe cue for the carousel. Desktop and tablet have the arrows to say the
    track carries on; phones hide them, so the track gets a scrollbar of its own
    instead - one that reports both how far along it is and how much of the row
@@ -612,6 +658,7 @@
 .ds-button:focus-visible,
 .ds-arrow:focus-visible,
 .ds-card__value:focus-visible,
+.ds-name__letter:focus-visible,
 .ds-card__quantity-button:focus-visible,
 .ds-field__match:focus-visible { outline: .2rem solid var(--ds-text); outline-offset: .3rem; }
 .ds-card__pick:focus-visible { outline: .2rem solid var(--ds-text); outline-offset: .2rem; }
