@@ -122,19 +122,27 @@ if (!customElements.get('dress-up-steps')) {
           quantityDown: el.querySelector('[data-dress-quantity-change="-1"]'),
           optionButtons: Array.from(el.querySelectorAll('[data-dress-option]')),
           optionSelects: Array.from(el.querySelectorAll('[data-dress-option-select]')),
-          // The colour values, with the inline style that paints each one, so
-          // a letter of the name can offer the same swatches as its card.
-          colors: Array.from(el.querySelectorAll('[data-dress-option][data-dress-color]')).map((button) => ({
-            index: Number(button.dataset.optionIndex),
-            value: button.dataset.value,
-            style: button.getAttribute('style') || '',
-          })),
+          // The values each letter can wear, with the inline style that paints
+          // each one, so a tile offers the same swatches as its card. Colour
+          // options when the card has one; otherwise whatever option buttons it
+          // shows, so a colour option named in another language still works.
+          colors: this.letterValues(el),
           quantity: 1,
           selected: false,
           order: 0,
         };
 
         return card;
+      }
+
+      letterValues(el) {
+        const colors = el.querySelectorAll('[data-dress-option][data-dress-color]');
+        const buttons = colors.length ? colors : el.querySelectorAll('[data-dress-option]');
+        return Array.from(buttons).map((button) => ({
+          index: Number(button.dataset.optionIndex),
+          value: button.dataset.value,
+          style: button.getAttribute('style') || '',
+        }));
       }
 
       /* ----- derived state ----- */
@@ -601,20 +609,33 @@ if (!customElements.get('dress-up-steps')) {
           card.quantity = card.quantity || 1;
         }
 
-        this.pruneSlots(step);
+        this.syncSlots(step);
         this.clearError(step);
         this.invalidateFrom(step.index);
         this.render();
       }
 
-      // A letter of the name can only wear a colour while its card is picked
-      // and has a unit left for it. Dropping a card, or lowering its quantity
-      // below the times the name uses it, drops those letters from the end.
-      pruneSlots(step) {
+      // Every unit of a picked letter has a tile of its own, whether the
+      // letters came from Match letters or were picked by hand and raised with
+      // the quantity stepper. Dropping a card, or lowering its quantity, drops
+      // its last tiles; a new pick, or a raised quantity, adds tiles at the end
+      // in the card's own colour.
+      syncSlots(step) {
+        if (!step.nameEl) return;
+
         const used = new Map();
         step.slots = step.slots.filter((slot) => {
           used.set(slot.card, (used.get(slot.card) || 0) + 1);
           return slot.card.selected && used.get(slot.card) <= slot.card.quantity;
+        });
+
+        this.selectionsFor(step).forEach((card) => {
+          if (!this.letterFor(card)) return;
+          for (let count = used.get(card) || 0; count < card.quantity; count++) {
+            const slot = { card, selectedOptions: card.selectedOptions.slice() };
+            step.slots.push(slot);
+            if (count > 0) step.activeSlot = slot;
+          }
         });
         if (!step.slots.includes(step.activeSlot)) step.activeSlot = step.slots[0] || null;
       }
@@ -756,7 +777,7 @@ if (!customElements.get('dress-up-steps')) {
 
       onQuantity(card, change) {
         card.quantity = Math.max(1, card.quantity + change);
-        this.pruneSlots(card.step);
+        this.syncSlots(card.step);
         this.invalidateFrom(card.step.index);
         this.render();
       }
