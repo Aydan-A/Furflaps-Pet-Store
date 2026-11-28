@@ -604,6 +604,25 @@
   display: block;
 }
 
+/* Two columns on a phone leave no room for the button beside the price, so it
+   runs across the bottom of the card and the text sits above it. */
+@media screen and (max-width: 749px) {
+  .collection-grid .hot-card__cart--labelled {
+    left: 1.2rem;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    justify-content: center;
+  }
+
+  .collection-grid .hot-week-picks__card--cart-button .hot-card__info {
+    padding-bottom: 6.8rem;
+  }
+
+  .collection-grid .hot-week-picks__card--cart-button .hot-card__prices {
+    padding-right: 0;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Empty state + pagination
    -------------------------------------------------------------------------- */

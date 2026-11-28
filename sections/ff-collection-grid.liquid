@@ -49,6 +49,8 @@
   assign column_gap_mobile = section.settings.column_gap | times: 0.7 | round: 0
   assign row_gap_mobile = section.settings.row_gap | times: 0.7 | round: 0
   assign content_padding_mobile = section.settings.content_padding | times: 0.5 | round: 0
+
+  assign cart_label = section.settings.cart_button_label | default: 'Add to cart'
 -%}
 
 {%- style -%}
@@ -261,7 +263,8 @@
                         product: product,
                         section: section,
                         tab_key: 'grid',
-                        lazy_load: lazy_load
+                        lazy_load: lazy_load,
+                        cart_label: cart_label
                       %}
                     </li>
                   {%- endfor -%}
@@ -603,16 +606,22 @@
       "info": "Adds the picked size and colour. A product with options the card cannot pick opens its page instead."
     },
     {
+      "type": "text",
+      "id": "cart_button_label",
+      "default": "Add to cart",
+      "label": "Add to cart button text"
+    },
+    {
       "type": "color",
       "id": "cart_button_background",
-      "default": "#ffffff",
-      "label": "Cart button background"
+      "default": "#f71414",
+      "label": "Add to cart background"
     },
     {
       "type": "color",
       "id": "cart_button_icon_color",
-      "default": "#111111",
-      "label": "Cart button icon"
+      "default": "#ffffff",
+      "label": "Add to cart text"
     },
     {
       "type": "header",

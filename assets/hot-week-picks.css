@@ -592,3 +592,77 @@
     background: color-mix(in srgb, currentColor 55%, transparent);
   }
 }
+
+/* The round icon's glyph is sized against the button, not the span around it. */
+.hot-card__cart:not(.hot-card__cart--labelled) .hot-card__cart-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Labelled Add to cart (the Shop by Collections tabs and the collection grid):
+   a text pill in the bottom-right corner of the whole card, beside the price,
+   rather than a round icon over the image. The media wrap stops being the
+   positioning box, so the button anchors to the card. These come last so they
+   win over the round button's sizes, including its phone touch-target size. */
+.hot-week-picks__card--cart-button .hot-card__media-wrap {
+  position: static;
+}
+
+.hot-card__cart--labelled {
+  right: 1.6rem;
+  bottom: 1.6rem;
+  width: auto;
+  height: 4rem;
+  gap: 0.6rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: none;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.hot-card__cart--labelled:hover {
+  transform: none;
+  filter: brightness(0.92);
+}
+
+.hot-card__cart--labelled .hot-card__cart-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Text only: the cart icon is hidden. The loading spinner is not a direct
+   child, so it still shows while the product is being added. */
+.hot-card__cart--labelled > svg,
+.hot-card__cart--labelled .hot-card__cart-icon > svg {
+  display: none;
+}
+
+.hot-card__cart--labelled .loading__spinner {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* A little more room under the text, and the price keeps clear of the button. */
+.hot-week-picks__card--cart-button .hot-card__info {
+  padding-bottom: 2rem;
+}
+
+.hot-week-picks__card--cart-button .hot-card__prices {
+  padding-right: 14rem;
+}
+
+@media screen and (max-width: 749px) {
+  .hot-card__cart--labelled {
+    width: auto;
+    height: 4.4rem;
+  }
+}

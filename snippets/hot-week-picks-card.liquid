@@ -84,7 +84,7 @@
   endif
 -%}
 
-<div class="hot-week-picks__card">
+<div class="hot-week-picks__card{% if section.settings.show_add_to_cart and cart_label != blank %} hot-week-picks__card--cart-button{% endif %}">
   {%- if product.variants.size > 1 -%}
     <script type="application/json" data-card-variants>
       [

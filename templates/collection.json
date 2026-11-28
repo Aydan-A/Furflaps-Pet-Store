@@ -55,10 +55,11 @@
         "show_discount": true,
         "show_metafield_badge": false,
         "show_add_to_cart": true,
-        "cart_button_background": "#ffffff",
-        "cart_button_icon_color": "#111111",
+        "cart_button_background": "#f71414",
+        "cart_button_icon_color": "#ffffff",
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 36,
+        "cart_button_label": "Add to cart"
       }
     }
   },
