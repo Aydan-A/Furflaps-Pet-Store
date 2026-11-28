@@ -660,6 +660,129 @@
         "show_on_desktop": true,
         "show_on_mobile": true
       }
+    },
+    "ff_newsletter_bone_fFiYpc": {
+      "type": "ff-newsletter-bone",
+      "blocks": {
+        "benefit_ywQEqV": {
+          "type": "benefit",
+          "settings": {
+            "show_item": true,
+            "icon": "smile",
+            "text": "Invites to community events"
+          }
+        },
+        "benefit_jNXDyq": {
+          "type": "benefit",
+          "settings": {
+            "show_item": true,
+            "icon": "ticket",
+            "text": "Early access to new products"
+          }
+        },
+        "benefit_3pgUcP": {
+          "type": "benefit",
+          "settings": {
+            "show_item": true,
+            "icon": "discount",
+            "text": "Exclusive offers"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_ywQEqV",
+        "benefit_jNXDyq",
+        "benefit_3pgUcP"
+      ],
+      "name": "Bone newsletter",
+      "settings": {
+        "media_fallback": "#DCE5D3",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "heading": "Join our pet club",
+        "text": "Subscribe to our newsletter and be the first to receive",
+        "placeholder": "Enter your email",
+        "button_label": "Subscribe",
+        "success_message": "Thanks for subscribing!",
+        "show_field_icon": true,
+        "privacy_text": "By subscribing you agree to our",
+        "privacy_link_label": "Privacy Policy",
+        "privacy_link": "",
+        "show_privacy_icon": true,
+        "bone_color": "#F96D4B",
+        "text_color": "#FFFFFF",
+        "field_border": "#FFFFFF",
+        "field_border_opacity": 70,
+        "field_fill": "#000000",
+        "field_fill_opacity": 3,
+        "button_background": "#FFFFFF",
+        "button_icon": "#F96D4B",
+        "icon_background": "#000000",
+        "icon_background_opacity": 10,
+        "icon_color": "#FFFFFF",
+        "section_background": "",
+        "heading_font": "oswald_n5",
+        "heading_uppercase": true,
+        "heading_letter_spacing": -1,
+        "body_font": "assistant_n4",
+        "strong_weight": "700",
+        "benefit_uppercase": true,
+        "heading_size": 46,
+        "text_size": 18,
+        "field_text_size": 16,
+        "benefit_size": 13,
+        "small_size": 14,
+        "mobile_heading_size": 32,
+        "mobile_text_size": 15,
+        "mobile_field_text_size": 16,
+        "mobile_benefit_size": 11,
+        "mobile_small_size": 12,
+        "bone_width": 80,
+        "bone_min_width": 720,
+        "bone_max_width": 1040,
+        "content_width": 54,
+        "content_min_width": 420,
+        "content_padding_top": 9,
+        "content_padding_bottom": 7.5,
+        "mobile_bone_width": 100,
+        "mobile_content_width": 84,
+        "mobile_content_padding_top": 17,
+        "mobile_content_padding_bottom": 16,
+        "field_height": 62,
+        "mobile_field_height": 52,
+        "button_inset": 5,
+        "icon_tile_size": 42,
+        "mobile_icon_tile_size": 36,
+        "icon_tile_radius": 8,
+        "benefit_gap": 18,
+        "mobile_benefit_gap": 10,
+        "mobile_benefits_stacked": true,
+        "text_spacing": 8,
+        "form_spacing": 28,
+        "benefits_spacing": 26,
+        "privacy_spacing": 28,
+        "mobile_text_spacing": 6,
+        "mobile_form_spacing": 20,
+        "mobile_benefits_spacing": 20,
+        "mobile_privacy_spacing": 20,
+        "full_width": true,
+        "padding_top": 14,
+        "padding_bottom": 14,
+        "padding_inline": 14,
+        "media_radius": 18,
+        "inner_padding_top": 120,
+        "inner_padding_bottom": 100,
+        "inner_padding_inline": 24,
+        "mobile_padding_top": 10,
+        "mobile_padding_bottom": 10,
+        "mobile_padding_inline": 10,
+        "mobile_media_radius": 14,
+        "mobile_inner_padding_top": 64,
+        "mobile_inner_padding_bottom": 64,
+        "mobile_inner_padding_inline": 12,
+        "show_on_desktop": true,
+        "show_on_mobile": true
+      }
     }
   },
   "order": [
@@ -670,6 +793,7 @@
     "product_feature_tabs_EpMe6d",
     "tsapb_eebdb509_yHUxkA",
     "featured_testimonials_GdmtJw",
+    "ff_newsletter_bone_fFiYpc",
     "feature_highlights_iY7VnD"
   ]
 }
