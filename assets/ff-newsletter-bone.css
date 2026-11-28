@@ -1,0 +1,382 @@
+/*
+ * Bone newsletter (sections/ff-newsletter-bone.liquid).
+ * Every value comes from a custom property the section sets per instance,
+ * so two copies of the section on one page never share settings.
+ */
+
+.ff-bone-signup {
+  padding: var(--bone-section-padding-top) var(--bone-section-padding-inline) var(--bone-section-padding-bottom);
+  background: var(--bone-section-background);
+}
+
+.ff-bone-signup__media {
+  position: relative;
+  isolation: isolate;
+  margin-inline: auto;
+  padding: var(--bone-inner-padding-top) var(--bone-inner-padding-inline) var(--bone-inner-padding-bottom);
+  overflow: hidden;
+  border-radius: var(--bone-media-radius);
+  background: var(--bone-media-fallback);
+}
+
+.ff-bone-signup__picture,
+.ff-bone-signup__image,
+.ff-bone-signup__placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+}
+
+.ff-bone-signup__image,
+.ff-bone-signup__placeholder {
+  display: block;
+  object-fit: cover;
+}
+
+.ff-bone-signup__placeholder {
+  fill: rgba(0, 0, 0, 0.35);
+}
+
+.ff-bone-signup__media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bone-overlay);
+  pointer-events: none;
+}
+
+/* The bone: a drawn shape and the content share one grid cell, so whichever
+   is taller sets the height and the shape's straight middle stretches to it. */
+.ff-bone-signup__bone {
+  display: grid;
+  width: var(--bone-width);
+  margin-inline: auto;
+  color: var(--bone-text);
+}
+
+.ff-bone-signup__shape,
+.ff-bone-signup__content {
+  grid-area: 1 / 1;
+}
+
+/* Two caps keep their own proportions; only the shaft between them stretches,
+   so the lobes stay round however much content the merchant adds. */
+.ff-bone-signup__shape {
+  display: flex;
+  flex-direction: column;
+  color: var(--bone-color);
+  pointer-events: none;
+}
+
+.ff-bone-signup__cap {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+
+.ff-bone-signup__cap--bottom {
+  transform: scaleY(-1);
+}
+
+.ff-bone-signup__shaft {
+  flex: 1 1 0;
+  /* Overlap the caps by a pixel so no hairline seam shows between them. */
+  margin: -1px var(--bone-shaft-inset);
+  background: currentColor;
+}
+
+.ff-bone-signup__cap--mobile {
+  display: none;
+}
+
+.ff-bone-signup__content {
+  /* The flipped bottom cap is transformed, which paints it above unpositioned
+     siblings; lift the content over it. */
+  position: relative;
+  z-index: 1;
+  display: flex;
+  box-sizing: border-box;
+  width: var(--bone-content-width);
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  justify-self: center;
+  padding: var(--bone-content-padding-top) 0 var(--bone-content-padding-bottom);
+  font-family: var(--bone-body-font);
+  font-style: var(--bone-body-font-style);
+  font-weight: var(--bone-body-font-weight);
+  text-align: center;
+}
+
+.ff-bone-signup__heading {
+  margin: 0;
+  color: inherit;
+  font-family: var(--bone-heading-font);
+  font-size: var(--bone-heading-size);
+  font-style: var(--bone-heading-font-style);
+  font-weight: var(--bone-heading-font-weight);
+  letter-spacing: var(--bone-heading-letter-spacing);
+  line-height: 1.05;
+  text-transform: var(--bone-heading-transform);
+  overflow-wrap: anywhere;
+}
+
+.ff-bone-signup__text {
+  margin: var(--bone-text-spacing) 0 0;
+  font-size: var(--bone-text-size);
+  line-height: 1.4;
+}
+
+.ff-bone-signup__form {
+  width: 100%;
+  margin-top: var(--bone-form-spacing);
+}
+
+.ff-bone-signup__field {
+  display: flex;
+  box-sizing: border-box;
+  height: var(--bone-field-height);
+  align-items: center;
+  gap: 1rem;
+  padding: 0 var(--bone-button-inset) 0 calc(var(--bone-field-height) * 0.36);
+  border: 1px solid var(--bone-field-border);
+  border-radius: 999px;
+  background: var(--bone-field-fill);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ff-bone-signup__field:focus-within {
+  border-color: var(--bone-text);
+  box-shadow: 0 0 0 1px var(--bone-text);
+}
+
+.ff-bone-signup__field-icon {
+  display: flex;
+  flex: none;
+  width: calc(var(--bone-field-text-size) * 1.35);
+  height: calc(var(--bone-field-text-size) * 1.35);
+}
+
+.ff-bone-signup__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: var(--bone-field-text-size);
+  font-weight: var(--bone-strong-weight);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ff-bone-signup__input::placeholder {
+  color: inherit;
+  opacity: 0.92;
+}
+
+.ff-bone-signup__input:focus,
+.ff-bone-signup__input:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+/* Keep autofill from painting a pale box inside the coral field. */
+.ff-bone-signup__input:-webkit-autofill {
+  -webkit-text-fill-color: var(--bone-text);
+  transition: background-color 9999s ease-out 0s;
+}
+
+.ff-bone-signup__submit {
+  display: flex;
+  flex: none;
+  width: calc(var(--bone-field-height) - var(--bone-button-inset) * 2 - 2px);
+  height: calc(var(--bone-field-height) - var(--bone-button-inset) * 2 - 2px);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--bone-button-icon);
+  background: var(--bone-button-background);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.ff-bone-signup__submit .ff-icon {
+  width: 52%;
+  height: 52%;
+  stroke-width: 2.2;
+}
+
+.ff-bone-signup__submit:hover {
+  transform: translateX(2px);
+}
+
+.ff-bone-signup__submit:focus-visible {
+  outline: 2px solid var(--bone-text);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.ff-bone-signup__message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  font-size: var(--bone-small-size);
+  font-weight: var(--bone-strong-weight);
+  line-height: 1.3;
+}
+
+.ff-bone-signup__message:focus {
+  outline: 0;
+}
+
+.ff-bone-signup__benefits {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(var(--bone-benefit-count), minmax(0, 1fr));
+  gap: var(--bone-benefit-gap);
+  margin: var(--bone-benefits-spacing) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ff-bone-signup__benefit {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: calc(var(--bone-icon-tile) * 0.3);
+  text-align: left;
+}
+
+.ff-bone-signup__tile {
+  display: flex;
+  flex: none;
+  width: var(--bone-icon-tile);
+  height: var(--bone-icon-tile);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--bone-icon-radius);
+  color: var(--bone-icon-color);
+  background: var(--bone-icon-background);
+}
+
+.ff-bone-signup__tile .ff-icon {
+  width: 58%;
+  height: 58%;
+}
+
+.ff-bone-signup__tile-image {
+  display: block;
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+
+.ff-bone-signup__benefit-text {
+  min-width: 0;
+  font-size: var(--bone-benefit-size);
+  font-weight: var(--bone-strong-weight);
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-transform: var(--bone-benefit-transform);
+  overflow-wrap: break-word;
+}
+
+.ff-bone-signup__privacy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  margin: var(--bone-privacy-spacing) 0 0;
+  font-size: var(--bone-small-size);
+  font-weight: var(--bone-strong-weight);
+  line-height: 1.3;
+}
+
+.ff-bone-signup__privacy-icon {
+  display: flex;
+  width: 1.35em;
+  height: 1.35em;
+  margin-right: 0.35em;
+}
+
+.ff-bone-signup__privacy a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.ff-bone-signup__privacy a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.ff-bone-signup .ff-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Below 990px three side-by-side benefits leave too little room for their
+   text, so the icon moves above it. */
+@media screen and (max-width: 989px) {
+  .ff-bone-signup__benefits--stacked .ff-bone-signup__benefit {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .ff-bone-signup__cap--desktop {
+    display: none;
+  }
+
+  .ff-bone-signup__cap--mobile {
+    display: block;
+  }
+
+  .ff-bone-signup--hide-mobile {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .ff-bone-signup--hide-desktop {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-bone-signup__field,
+  .ff-bone-signup__submit {
+    transition: none;
+  }
+
+  .ff-bone-signup__submit:hover {
+    transform: none;
+  }
+}
