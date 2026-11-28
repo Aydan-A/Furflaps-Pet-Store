@@ -599,9 +599,66 @@
 }
 
 /* Wraps the toolbar and grid so the card size and colour radios keep working
-   after filtering re-renders the grid (see hot-week-picks.js). */
+   after filtering re-renders the grid (see collection-card-picks.js). */
 .collection-grid hot-card-picks {
   display: block;
+}
+
+/* Add to cart on the collection cards: the red text pill of the Shop by
+   Collections cards, in the bottom-right corner of the whole card beside the
+   price, instead of a round icon over the image. The media wrap stops being
+   the positioning box, so the button anchors to the card. */
+.collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__media-wrap {
+  position: static;
+}
+
+.collection-grid .hot-card__cart--labelled {
+  right: 1.6rem;
+  bottom: 1.6rem;
+  width: auto;
+  height: 4rem;
+  gap: 0.6rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: none;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.collection-grid .hot-card__cart--labelled:hover {
+  transform: none;
+  filter: brightness(0.92);
+}
+
+.collection-grid .hot-card__cart--labelled .hot-card__cart-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Text only: the cart icon is hidden. The loading spinner is not a direct
+   child, so it still shows while the product is being added. */
+.collection-grid .hot-card__cart--labelled > svg,
+.collection-grid .hot-card__cart--labelled .hot-card__cart-icon > svg {
+  display: none;
+}
+
+.collection-grid .hot-card__cart--labelled .loading__spinner {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* A little more room under the text, and the price keeps clear of the button. */
+.collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__info {
+  padding-bottom: 2rem;
+}
+
+.collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__prices {
+  padding-right: 14rem;
 }
 
 /* Two columns on a phone leave no room for the button beside the price, so it
@@ -611,14 +668,16 @@
     left: 1.2rem;
     right: 1.2rem;
     bottom: 1.2rem;
+    width: auto;
+    height: 4.4rem;
     justify-content: center;
   }
 
-  .collection-grid .hot-week-picks__card--cart-button .hot-card__info {
+  .collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__info {
     padding-bottom: 6.8rem;
   }
 
-  .collection-grid .hot-week-picks__card--cart-button .hot-card__prices {
+  .collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__prices {
     padding-right: 0;
   }
 }
