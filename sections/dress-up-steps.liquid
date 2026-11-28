@@ -75,6 +75,9 @@
   data-locked-message="{{ section.settings.locked_message | escape }}"
   data-limit-message="{{ section.settings.limit_message | escape }}"
   data-missing-letters-message="{{ section.settings.missing_letters_message | escape }}"
+  data-letter-tile-label="{{ section.settings.letter_tile_label | default: 'Letter {position}, {letter}, {color}' | escape }}"
+  data-letter-color-label="{{ section.settings.letter_color_label | default: 'Colour for letter {position} ({letter})' | escape }}"
+  data-letter-layout-property="{{ section.settings.letter_layout_property | default: 'Letter colours' | escape }}"
 >
   <div class="dress-up-steps__inner">
     {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
@@ -236,6 +239,22 @@
           </div>
 
           <div class="ds-step__panel" id="{{ panel_id }}" data-dress-panel {% unless step_number == 1 %}hidden{% endunless %}>
+            {%- comment -%}
+              The matched name, one tile per letter, so a letter the name uses
+              twice can take a different colour each time. The script fills it
+              after Match letters and keeps it hidden until then.
+            {%- endcomment -%}
+            {%- if block.settings.enable_personalization and block.settings.match_label != blank -%}
+              {%- assign name_label_id = 'DressNameLabel-' | append: section.id | append: '-' | append: block.id -%}
+              <div class="ds-name" data-dress-name hidden>
+                <div class="ds-name__letters" role="group" aria-label="{{ property_label | escape }}" data-dress-name-letters></div>
+                <div class="ds-name__colors" data-dress-name-colors hidden>
+                  <p class="ds-name__label" id="{{ name_label_id }}" data-dress-name-label></p>
+                  <div class="ds-name__swatches" role="group" aria-labelledby="{{ name_label_id }}" data-dress-name-swatches></div>
+                </div>
+              </div>
+            {%- endif -%}
+
             {%- if is_carousel -%}
               <div class="ds-step__toolbar">
                 <div class="ds-step__arrows" data-dress-arrows>
@@ -317,6 +336,9 @@
     { "type": "text", "id": "locked_message", "label": "Locked step message", "default": "Let's finish the step above first, then this one opens up." },
     { "type": "text", "id": "limit_message", "label": "Selection limit message", "default": "You can pick up to {max} here. Remove one to swap it out.", "info": "Shown when a customer picks more than a step allows. {max} is replaced with that step's own limit." },
     { "type": "text", "id": "missing_letters_message", "label": "Missing letters message", "default": "We don't have a charm for {letters} yet, so the other letters are picked.", "info": "Shown after Match letters when the name holds a letter with no card, or one that is sold out. {letters} is replaced with those letters." },
+    { "type": "text", "id": "letter_color_label", "label": "Letter colour label", "default": "Colour for letter {position} ({letter})", "info": "Shown above the swatches after Match letters, when a customer taps one letter of the name. {position} is its place in the name and {letter} the letter." },
+    { "type": "text", "id": "letter_tile_label", "label": "Letter tile label", "default": "Letter {position}, {letter}, {color}", "info": "Read out by screen readers for each letter tile of the matched name. {color} is the colour that letter wears." },
+    { "type": "text", "id": "letter_layout_property", "label": "Letter colours order property", "default": "Letter colours", "info": "Added to the order only when the same letter is picked in two colours, for example \"B Red · E Blue · L Pink · L Blue · A Red\", so the name is put together in the right order." },
 
     { "type": "header", "content": "Product cards" },
     { "type": "range", "id": "cards_per_row", "label": "Cards in view", "min": 2, "max": 8, "step": 1, "default": 4, "info": "Default for every step. Each step can override it. Cards always fit whole — a step never shows a half card." },

@@ -3,8 +3,9 @@
  *
  * One custom element owns the whole flow. There is a single state tree:
  *
- *   steps[]  { index, required, max, completed, cards[], textInput, ... }
+ *   steps[]  { index, required, max, completed, cards[], slots[], textInput, ... }
  *   cards[]  { productId, variants[], selectedOptions[], quantity, selected }
+ *   slots[]  { card, selectedOptions[] }, one per letter of a matched name
  *
  * Every interaction mutates that state and then calls render(), which is the
  * only place that touches the DOM. Nothing is read back out of the markup, so
@@ -33,6 +34,13 @@ if (!customElements.get('dress-up-steps')) {
             errorEl: el.querySelector('[data-dress-error]'),
             textInput: el.querySelector('[data-dress-text]'),
             matchButton: el.querySelector('[data-dress-match]'),
+            nameEl: el.querySelector('[data-dress-name]'),
+            nameLetters: el.querySelector('[data-dress-name-letters]'),
+            nameColors: el.querySelector('[data-dress-name-colors]'),
+            nameLabel: el.querySelector('[data-dress-name-label]'),
+            nameSwatches: el.querySelector('[data-dress-name-swatches]'),
+            slots: [],
+            activeSlot: null,
             arrows: Array.from(el.querySelectorAll('[data-dress-scroll]')),
             required: el.hasAttribute('data-required'),
             isFinal: el.hasAttribute('data-final'),
@@ -114,6 +122,13 @@ if (!customElements.get('dress-up-steps')) {
           quantityDown: el.querySelector('[data-dress-quantity-change="-1"]'),
           optionButtons: Array.from(el.querySelectorAll('[data-dress-option]')),
           optionSelects: Array.from(el.querySelectorAll('[data-dress-option-select]')),
+          // The colour values, with the inline style that paints each one, so
+          // a letter of the name can offer the same swatches as its card.
+          colors: Array.from(el.querySelectorAll('[data-dress-option][data-dress-color]')).map((button) => ({
+            index: Number(button.dataset.optionIndex),
+            value: button.dataset.value,
+            style: button.getAttribute('style') || '',
+          })),
           quantity: 1,
           selected: false,
           order: 0,
@@ -124,13 +139,31 @@ if (!customElements.get('dress-up-steps')) {
 
       /* ----- derived state ----- */
 
-      // The variant matching every option the customer has chosen on this card.
-      variantFor(card) {
+      // The variant matching every option the customer has chosen on this card,
+      // or on one letter of the name that card stands for.
+      variantFor(card, options = card.selectedOptions) {
         if (!card.variants.length) return null;
-        const match = card.variants.find((variant) =>
-          card.selectedOptions.every((value, index) => variant.options[index] === value)
-        );
+        const match = card.variants.find((variant) => options.every((value, index) => variant.options[index] === value));
         return match || card.variants[0];
+      }
+
+      // Every unit a pick puts in the cart, one line per variant. A letter the
+      // name uses twice can wear a different colour each time, so its units
+      // come from the name's slots; any beyond them, and every card picked by
+      // hand, wear the card's own options.
+      linesFor(card) {
+        const slots = card.step.slots.filter((slot) => slot.card === card);
+        const lines = new Map();
+        const add = (variant, quantity) => {
+          if (!variant || quantity < 1) return;
+          const line = lines.get(variant.id) || { variant, quantity: 0 };
+          line.quantity += quantity;
+          lines.set(variant.id, line);
+        };
+
+        slots.forEach((slot) => add(this.variantFor(card, slot.selectedOptions), 1));
+        add(this.variantFor(card), card.quantity - slots.length);
+        return Array.from(lines.values());
       }
 
       selectionsFor(step) {
@@ -163,7 +196,8 @@ if (!customElements.get('dress-up-steps')) {
           (sum, step) =>
             sum +
             this.selectionsFor(step).reduce(
-              (stepSum, card) => stepSum + (this.variantFor(card)?.price || 0) * card.quantity,
+              (stepSum, card) =>
+                stepSum + this.linesFor(card).reduce((lineSum, line) => lineSum + line.variant.price * line.quantity, 0),
               0
             ),
           0
@@ -192,6 +226,7 @@ if (!customElements.get('dress-up-steps')) {
           if (step.checkoutButton) step.checkoutButton.setAttribute('aria-disabled', String(!ready));
 
           this.renderPill(step, isOpen, selections);
+          this.renderName(step);
           // At the cap, the cards you cannot add read as unavailable rather
           // than looking pickable and refusing.
           const atLimit = step.max > 1 && selections.length >= step.max;
@@ -207,10 +242,16 @@ if (!customElements.get('dress-up-steps')) {
         if (card.quantityValue) card.quantityValue.textContent = card.quantity;
         if (card.quantityDown) card.quantityDown.disabled = card.quantity <= 1;
 
+        // A card the name uses marks every value its letters wear, so two Ls in
+        // two colours both show on the L card.
+        const slots = card.step.slots.filter((slot) => slot.card === card);
+        const worn = slots.map((slot) => slot.selectedOptions);
+        if (card.quantity > slots.length) worn.push(card.selectedOptions);
+
         card.optionButtons.forEach((button) => {
           const index = Number(button.dataset.optionIndex);
           const value = button.dataset.value;
-          const chosen = card.selectedOptions[index] === value;
+          const chosen = worn.some((options) => options[index] === value);
 
           button.setAttribute('aria-pressed', String(chosen));
           button.classList.toggle('ds-card__value--active', chosen);
@@ -227,26 +268,122 @@ if (!customElements.get('dress-up-steps')) {
       }
 
       // Is there an available variant carrying this value, alongside whatever
-      // else the customer has already chosen on this card?
-      optionAvailable(card, index, value) {
+      // else the customer has already chosen on this card or letter?
+      optionAvailable(card, index, value, options = card.selectedOptions) {
         return card.variants.some(
           (item) =>
             item.available &&
             item.options[index] === value &&
-            card.selectedOptions.every((option, i) => i === index || item.options[i] === option)
+            options.every((option, i) => i === index || item.options[i] === option)
         );
+      }
+
+      // The matched name, one tile per letter in the name's order, and the
+      // colours of the tile being edited. Tiles are only rebuilt when the
+      // letters themselves change, so the one a customer just tapped keeps
+      // focus while its colour changes.
+      renderName(step) {
+        if (!step.nameEl) return;
+
+        const hasColors = step.slots.some((slot) => slot.card.colors.length);
+        step.nameEl.hidden = !hasColors;
+        if (!hasColors) return;
+
+        const key = step.slots.map((slot) => slot.card.productId).join(',');
+        if (step.nameKey !== key) {
+          step.nameKey = key;
+          step.nameLetters.replaceChildren(
+            ...step.slots.map((slot, position) => {
+              const tile = document.createElement('button');
+              tile.type = 'button';
+              tile.className = 'ds-name__letter';
+              tile.dataset.dressSlot = position;
+              tile.innerHTML =
+                '<img class="ds-name__image" alt="" width="44" height="44" hidden>' +
+                '<span class="ds-name__char"></span><span class="ds-name__dot" hidden></span>';
+              tile.querySelector('.ds-name__char').textContent = this.letterFor(slot.card);
+              return tile;
+            })
+          );
+        }
+
+        Array.from(step.nameLetters.children).forEach((tile, position) => {
+          const slot = step.slots[position];
+          const variant = this.variantFor(slot.card, slot.selectedOptions);
+          const color = this.colorFor(slot);
+          const image = variant?.image || slot.card.defaultImage;
+          const img = tile.querySelector('.ds-name__image');
+          const dot = tile.querySelector('.ds-name__dot');
+
+          tile.setAttribute('aria-pressed', String(slot === step.activeSlot));
+          tile.setAttribute('aria-label', this.slotLabel(slot, position, this.dataset.letterTileLabel));
+          img.hidden = !image;
+          if (image && img.getAttribute('src') !== image) img.src = image;
+          dot.hidden = !color?.style;
+          dot.setAttribute('style', color?.style || '');
+        });
+
+        const slot = step.activeSlot;
+        step.nameColors.hidden = !slot?.card.colors.length;
+        if (step.nameColors.hidden) return;
+
+        step.nameLabel.textContent = this.slotLabel(slot, step.slots.indexOf(slot), this.dataset.letterColorLabel);
+        if (step.swatchesFor !== slot.card) {
+          step.swatchesFor = slot.card;
+          step.nameSwatches.replaceChildren(
+            ...slot.card.colors.map((color) => {
+              const button = document.createElement('button');
+              button.type = 'button';
+              button.className = `ds-card__value${color.style ? ' ds-card__value--swatch' : ''}`;
+              button.dataset.dressSlotOption = '';
+              button.dataset.optionIndex = color.index;
+              button.dataset.value = color.value;
+              if (color.style) button.setAttribute('style', color.style);
+              const text = document.createElement('span');
+              if (color.style) text.className = 'visually-hidden';
+              text.textContent = color.value;
+              button.append(text);
+              return button;
+            })
+          );
+        }
+
+        Array.from(step.nameSwatches.children).forEach((button) => {
+          const index = Number(button.dataset.optionIndex);
+          const value = button.dataset.value;
+          const chosen = slot.selectedOptions[index] === value;
+          button.setAttribute('aria-pressed', String(chosen));
+          button.classList.toggle('ds-card__value--active', chosen);
+          button.classList.toggle(
+            'ds-card__value--unavailable',
+            !this.optionAvailable(slot.card, index, value, slot.selectedOptions)
+          );
+        });
+      }
+
+      // The colour a letter of the name currently wears, with its swatch.
+      colorFor(slot) {
+        return slot.card.colors.find((color) => slot.selectedOptions[color.index] === color.value);
+      }
+
+      slotLabel(slot, position, template) {
+        return (template || '{letter}')
+          .replace('{position}', position + 1)
+          .replace('{letter}', this.letterFor(slot.card))
+          .replace('{color}', this.colorFor(slot)?.value || '');
       }
 
       renderPill(step, isOpen, selections) {
         if (!step.pill || !step.pillText) return;
 
         const text = this.textFor(step);
-        const parts = selections.map((card) => {
-          const variant = this.variantFor(card);
-          const options = (variant?.options || []).filter((value) => value && value !== 'Default Title');
-          const label = [card.title, options.join(' / ')].filter(Boolean).join(' — ');
-          return card.quantity > 1 ? `${label} × ${card.quantity}` : label;
-        });
+        const parts = selections.flatMap((card) =>
+          this.linesFor(card).map((line) => {
+            const options = line.variant.options.filter((value) => value && value !== 'Default Title');
+            const label = [card.title, options.join(' / ')].filter(Boolean).join(' — ');
+            return line.quantity > 1 ? `${label} × ${line.quantity}` : label;
+          })
+        );
         if (text) parts.unshift(text);
 
         step.pill.hidden = isOpen || !parts.length;
@@ -371,6 +508,12 @@ if (!customElements.get('dress-up-steps')) {
         const quantity = target('[data-dress-quantity-change]');
         if (quantity) return this.onQuantity(this.cardFor(quantity), Number(quantity.dataset.dressQuantityChange));
 
+        const slot = target('[data-dress-slot]');
+        if (slot) return this.onSlot(this.stepFor(slot), Number(slot.dataset.dressSlot));
+
+        const slotOption = target('[data-dress-slot-option]');
+        if (slotOption) return this.onSlotOption(this.stepFor(slotOption), slotOption);
+
         const arrow = target('[data-dress-scroll]');
         if (arrow) return this.onScrollButton(this.stepFor(arrow), Number(arrow.dataset.dressScroll));
 
@@ -458,9 +601,22 @@ if (!customElements.get('dress-up-steps')) {
           card.quantity = card.quantity || 1;
         }
 
+        this.pruneSlots(step);
         this.clearError(step);
         this.invalidateFrom(step.index);
         this.render();
+      }
+
+      // A letter of the name can only wear a colour while its card is picked
+      // and has a unit left for it. Dropping a card, or lowering its quantity
+      // below the times the name uses it, drops those letters from the end.
+      pruneSlots(step) {
+        const used = new Map();
+        step.slots = step.slots.filter((slot) => {
+          used.set(slot.card, (used.get(slot.card) || 0) + 1);
+          return slot.card.selected && used.get(slot.card) <= slot.card.quantity;
+        });
+        if (!step.slots.includes(step.activeSlot)) step.activeSlot = step.slots[0] || null;
       }
 
       // The letter a card stands for, from the product's one-character tag.
@@ -476,8 +632,10 @@ if (!customElements.get('dress-up-steps')) {
 
       // Replaces the step's picks with one card per letter of the typed name,
       // in the name's order. A repeated letter raises that card's quantity
-      // rather than taking a second slot, so "Bella" is four picks with two Ls.
-      // Each card keeps whatever colour it already shows.
+      // rather than taking a second pick, so "Bella" is four picks with two Ls.
+      // Each letter of the name also gets a slot of its own, so the two Ls can
+      // wear different colours. A slot starts in the colour its card shows, or
+      // keeps its colour when the same letter sits in the same place as before.
       onMatch(step) {
         const text = this.textFor(step);
         if (!text) {
@@ -493,6 +651,7 @@ if (!customElements.get('dress-up-steps')) {
         });
 
         const counts = new Map();
+        const slots = [];
         const missing = [];
         Array.from(text).forEach((char) => {
           if (!/[\p{L}\p{N}]/u.test(char)) return;
@@ -503,6 +662,9 @@ if (!customElements.get('dress-up-steps')) {
             return;
           }
           counts.set(card, (counts.get(card) || 0) + 1);
+          const previous = step.slots[slots.length];
+          const options = previous?.card === card ? previous.selectedOptions : card.selectedOptions;
+          slots.push({ card, selectedOptions: options.slice() });
         });
 
         if (counts.size > step.max) {
@@ -515,6 +677,8 @@ if (!customElements.get('dress-up-steps')) {
           card.order = ++this.pickCounter;
           card.quantity = quantity;
         });
+        step.slots = slots;
+        step.activeSlot = slots[0] || null;
 
         this.clearError(step);
         this.invalidateFrom(step.index);
@@ -527,11 +691,25 @@ if (!customElements.get('dress-up-steps')) {
       // Choosing an option keeps the card on a real variant: if the combination
       // the customer built does not exist, the rest of the options move to the
       // first variant that does carry the value they just picked.
+      // On the card it sets every letter of the name that card stands for, so
+      // one tap still recolours both Ls; the name's tiles set them one by one.
       onOption(card, control) {
         if (!card) return;
         const index = Number(control.dataset.optionIndex);
         const value = control.dataset.value ?? control.value;
-        const next = card.selectedOptions.slice();
+
+        card.selectedOptions = this.resolveOptions(card, card.selectedOptions, index, value);
+        card.step.slots.forEach((slot) => {
+          if (slot.card === card) slot.selectedOptions = this.resolveOptions(card, slot.selectedOptions, index, value);
+        });
+        this.showVariantImage(card);
+        this.clearError(card.step);
+        this.invalidateFrom(card.step.index);
+        this.render();
+      }
+
+      resolveOptions(card, current, index, value) {
+        const next = current.slice();
         next[index] = value;
 
         const exact = card.variants.find((variant) => next.every((option, i) => variant.options[i] === option));
@@ -541,11 +719,25 @@ if (!customElements.get('dress-up-steps')) {
             card.variants.find((variant) => variant.options[index] === value);
           if (fallback) next.splice(0, next.length, ...fallback.options);
         }
+        return next;
+      }
 
-        card.selectedOptions = next;
-        this.showVariantImage(card);
-        this.clearError(card.step);
-        this.invalidateFrom(card.step.index);
+      onSlot(step, position) {
+        step.activeSlot = step.slots[position] || null;
+        this.render();
+      }
+
+      onSlotOption(step, control) {
+        const slot = step.activeSlot;
+        if (!slot) return;
+        slot.selectedOptions = this.resolveOptions(
+          slot.card,
+          slot.selectedOptions,
+          Number(control.dataset.optionIndex),
+          control.dataset.value
+        );
+        this.clearError(step);
+        this.invalidateFrom(step.index);
         this.render();
       }
 
@@ -564,6 +756,7 @@ if (!customElements.get('dress-up-steps')) {
 
       onQuantity(card, change) {
         card.quantity = Math.max(1, card.quantity + change);
+        this.pruneSlots(card.step);
         this.invalidateFrom(card.step.index);
         this.render();
       }
@@ -618,19 +811,42 @@ if (!customElements.get('dress-up-steps')) {
           const properties = {};
           const text = this.textFor(step);
           if (text && step.textInput?.dataset.property) properties[step.textInput.dataset.property] = text;
+          const spelled = this.spelledName(step);
+          if (spelled && this.dataset.letterLayoutProperty) properties[this.dataset.letterLayoutProperty] = spelled;
 
-          // Every pick is its own cart line, with its own variant and quantity.
+          // Every variant picked is its own cart line, with its own quantity.
           this.selectionsFor(step).forEach((card) => {
-            const variant = this.variantFor(card);
-            if (!variant) return;
-            items.push({
-              id: variant.id,
-              quantity: card.quantity,
-              ...(Object.keys(properties).length ? { properties } : {}),
+            this.linesFor(card).forEach((line) => {
+              items.push({
+                id: line.variant.id,
+                quantity: line.quantity,
+                ...(Object.keys(properties).length ? { properties } : {}),
+              });
             });
           });
           return items;
         }, []);
+      }
+
+      // Cart lines say which colours a letter comes in, not where each one sits
+      // in the name. That only matters once the same letter wears two colours,
+      // so only then does the order spell the name out letter by letter.
+      spelledName(step) {
+        const first = new Map();
+        const mixed = step.slots.some((slot) => {
+          const id = this.variantFor(slot.card, slot.selectedOptions)?.id;
+          if (!first.has(slot.card)) first.set(slot.card, id);
+          return first.get(slot.card) !== id;
+        });
+        if (!mixed) return '';
+
+        return step.slots
+          .map((slot) => {
+            const variant = this.variantFor(slot.card, slot.selectedOptions);
+            const options = (variant?.options || []).filter((value) => value && value !== 'Default Title');
+            return [this.letterFor(slot.card), ...options].join(' ');
+          })
+          .join(' · ');
       }
 
       async onCheckout(button) {

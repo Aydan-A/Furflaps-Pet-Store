@@ -177,6 +177,7 @@
               data-dress-option
               data-option-index="{{ forloop.parentloop.index0 }}"
               data-value="{{ value | escape }}"
+              {% if is_swatch %}data-dress-color{% endif %}
               {% if swatch_style != blank %}style="{{ swatch_style }}"{% endif %}
             >
               <span {% if swatch_style != blank %}class="visually-hidden"{% endif %}>{{ value }}</span>
