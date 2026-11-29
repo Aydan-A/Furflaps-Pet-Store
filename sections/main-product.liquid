@@ -25,6 +25,31 @@
     {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
   {%- endif -%}
 
+  {%- liquid
+    # Furflaps product page: its stylesheet and script load only when the
+    # style is on or a Furflaps block is used, so other templates are untouched.
+    assign ff_assets = section.settings.ff_style
+    if section.settings.ff_sticky_atc
+      assign ff_assets = true
+    endif
+    for block in section.blocks
+      if block.type contains 'ff_'
+        assign ff_assets = true
+      endif
+    endfor
+  -%}
+  {%- if ff_assets -%}
+    {{ 'ff-product-page.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'ff-product-page.js' | asset_url }}" defer="defer"></script>
+    {%- style -%}
+      #MainProduct-{{ section.id }} {
+        --ff-pdp-media-bg: {{ section.settings.ff_media_background }};
+        --ff-pdp-accent: {{ section.settings.ff_accent.red }}, {{ section.settings.ff_accent.green }}, {{ section.settings.ff_accent.blue }};
+        --ff-pdp-accent-text: {{ section.settings.ff_accent_text.red }}, {{ section.settings.ff_accent_text.green }}, {{ section.settings.ff_accent_text.blue }};
+      }
+    {%- endstyle -%}
+  {%- endif -%}
+
   {%- style -%}
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -75,9 +100,13 @@
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
     <div class="page-width">
-      <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+      <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}{% if section.settings.ff_style %} ff-pdp{% endif %}">
         <div class="grid__item product__media-wrapper">
-          {% render 'product-media-gallery', variant_images: variant_images %}
+          {%- if section.settings.ff_style -%}
+            {% render 'ff-product-media-gallery', product: product %}
+          {%- else -%}
+            {% render 'product-media-gallery', variant_images: variant_images %}
+          {%- endif -%}
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           <section
@@ -688,6 +717,20 @@
                   </product-recommendations>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
+                {%- when 'ff_breadcrumb' -%}
+                  {% render 'ff-breadcrumb', product: product, block: block %}
+                {%- when 'ff_letter_switcher' -%}
+                  {% render 'ff-letter-switcher', product: product, block: block %}
+                {%- when 'ff_builder_link' -%}
+                  <p class="quick-add-hidden" {{ block.shopify_attributes }}>
+                    <a
+                      href="{{ block.settings.link | default: routes.root_url }}"
+                      class="link ff-builder-link animate-arrow"
+                    >
+                      {{- block.settings.text | escape -}}
+                      {{- 'icon-arrow.svg' | inline_asset_content -}}
+                    </a>
+                  </p>
               {%- endcase -%}
             {%- endfor -%}
             <a href="{{ product.url }}" class="link product__view-details animate-arrow">
@@ -698,7 +741,11 @@
         </div>
       </div>
 
-      {% render 'product-media-modal', variant_images: variant_images %}
+      {%- if section.settings.ff_style -%}
+        {% render 'ff-product-media-modal', product: product %}
+      {%- else -%}
+        {% render 'product-media-modal', variant_images: variant_images %}
+      {%- endif -%}
 
       {% assign popups = section.blocks | where: 'type', 'popup' %}
       {%- for block in popups -%}
@@ -751,6 +798,9 @@
       </script>
     </div>
   </product-component>
+  {%- if section.settings.ff_sticky_atc -%}
+    {% render 'ff-sticky-atc', product: product %}
+  {%- endif -%}
 </product-info>
 
 {% schema %}
@@ -2144,6 +2194,63 @@
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
         }
       ]
+    },
+    {
+      "type": "ff_breadcrumb",
+      "name": "Furflaps breadcrumb",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "home_label",
+          "label": "Home label",
+          "default": "Home"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "Leave empty to use the product's letter collection, or else its first collection."
+        }
+      ]
+    },
+    {
+      "type": "ff_letter_switcher",
+      "name": "Furflaps letter switcher",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Letter"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Letters collection",
+          "info": "Leave empty to use the product's collection whose handle contains letter. Each tile shows the part of the title before ' - '."
+        }
+      ]
+    },
+    {
+      "type": "ff_builder_link",
+      "name": "Furflaps builder link",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Spell your pet's name in the builder"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Leave empty to link to the home page, where the builder is."
+        }
+      ]
     }
   ],
   "settings": [
@@ -2296,6 +2403,41 @@
       "id": "enable_video_looping",
       "default": false,
       "label": "t:sections.main-product.settings.enable_video_looping.label"
+    },
+    {
+      "type": "header",
+      "content": "Furflaps style"
+    },
+    {
+      "type": "checkbox",
+      "id": "ff_style",
+      "default": false,
+      "label": "Use Furflaps product page style",
+      "info": "Rounded image panels and pill buttons. The gallery shows only the selected colour's images: name the colour in each image's alt text, e.g. Letter R charm – Butter Yellow."
+    },
+    {
+      "type": "color",
+      "id": "ff_media_background",
+      "default": "#f0f3f5",
+      "label": "Image panel background"
+    },
+    {
+      "type": "color",
+      "id": "ff_accent",
+      "default": "#f96d4b",
+      "label": "Add to cart button"
+    },
+    {
+      "type": "color",
+      "id": "ff_accent_text",
+      "default": "#ffffff",
+      "label": "Add to cart text"
+    },
+    {
+      "type": "checkbox",
+      "id": "ff_sticky_atc",
+      "default": false,
+      "label": "Show sticky Add to cart on mobile"
     },
     {
       "type": "header",

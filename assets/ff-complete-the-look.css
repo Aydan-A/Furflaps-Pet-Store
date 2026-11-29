@@ -1,0 +1,124 @@
+/* "Complete the look" on the product page: the collection grid's card
+   language (square panel, product inset, multiply) in a short row. Scoped to
+   .ff-ctl. */
+
+.ff-ctl {
+  display: block;
+}
+
+.ff-ctl:not(.is-loaded):empty {
+  display: none;
+}
+
+.ff-ctl__inner {
+  padding-top: var(--ctl-padding-top);
+  padding-bottom: var(--ctl-padding-bottom);
+}
+
+.ff-ctl__heading {
+  margin: 0 0 2rem;
+}
+
+/* Phones scroll the row sideways, about two and a half cards in view so the
+   next card shows there is more. */
+.ff-ctl__list {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 42%;
+  gap: 1.2rem;
+  margin: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.ff-ctl__list::-webkit-scrollbar {
+  display: none;
+}
+
+.ff-ctl__item {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .ff-ctl__list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+    overflow: visible;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .ff-ctl__list {
+    grid-template-columns: repeat(var(--ctl-columns), minmax(0, 1fr));
+  }
+}
+
+.ff-ctl__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.ff-ctl__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  margin-bottom: 0.6rem;
+  border-radius: 1.6rem;
+  background: var(--ctl-media-bg);
+}
+
+.ff-ctl__image {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 400ms ease;
+}
+
+.ff-ctl__card:hover .ff-ctl__image {
+  transform: scale(1.04);
+}
+
+.ff-ctl__badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.3rem 1rem;
+  border-radius: 99rem;
+  background: rgb(var(--color-background));
+  font-size: 1.2rem;
+}
+
+.ff-ctl__title {
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+.ff-ctl__card:hover .ff-ctl__title {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.ff-ctl__price {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-ctl__image {
+    transition: none;
+  }
+}
