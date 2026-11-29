@@ -1,0 +1,47 @@
+{% comment %}
+  Mobile bar that keeps Add to cart in reach once the real button has
+  scrolled away. It submits the real product form, so the chosen colour and
+  quantity are what get added. ff-product-page.js shows and hides it, and
+  refreshes the price and stock after a colour change.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+
+  Usage:
+  {% render 'ff-sticky-atc', product: product %}
+{% endcomment %}
+{%- assign sticky_variant = product.selected_or_first_available_variant -%}
+
+<ff-sticky-atc
+  id="FfStickyAtc-{{ section.id }}"
+  class="ff-sticky-atc quick-add-hidden color-{{ section.settings.color_scheme }}"
+  data-section="{{ section.id }}"
+>
+  <div id="FfStickyAtcInfo-{{ section.id }}" class="ff-sticky-atc__info">
+    <span class="ff-sticky-atc__title">{{ product.title | escape }}</span>
+    <span class="ff-sticky-atc__meta">
+      {%- unless product.has_only_default_variant -%}
+        {{ sticky_variant.title | escape }} ·
+      {% endunless -%}
+      {%- if settings.currency_code_enabled -%}
+        {{ sticky_variant.price | money_with_currency }}
+      {%- else -%}
+        {{ sticky_variant.price | money }}
+      {%- endif -%}
+    </span>
+  </div>
+  <button
+    id="FfStickyAtcButton-{{ section.id }}"
+    type="button"
+    class="ff-sticky-atc__button button button--primary"
+    {% unless sticky_variant.available %}
+      disabled
+    {% endunless %}
+  >
+    {%- if sticky_variant.available -%}
+      {{ 'products.product.add_to_cart' | t }}
+    {%- else -%}
+      {{ 'products.product.sold_out' | t }}
+    {%- endif -%}
+  </button>
+</ff-sticky-atc>

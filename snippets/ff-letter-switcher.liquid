@@ -1,0 +1,79 @@
+{% comment %}
+  A–Z row of the other letter charms, so a customer can move between letters
+  without going back to the collection. Each tile is a link to that letter's
+  page in the colour that is selected here, and shows that colour's stock.
+
+  The letter is the part of the title before " - " ("R - Letter Charm" → R);
+  a title without " - " is shown whole. Hidden when the collection holds fewer
+  than two products.
+
+  ff-product-page.js replaces it after a colour change, so the links follow
+  the new colour.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+  - block: {Object} the ff_letter_switcher block
+
+  Usage:
+  {% render 'ff-letter-switcher', product: product, block: block %}
+{% endcomment %}
+{%- capture letter_handle -%}
+  {%- render 'ff-letter-collection', product: product, chosen: block.settings.collection -%}
+{%- endcapture -%}
+{%- assign letter_handle = letter_handle | strip -%}
+
+{%- liquid
+  assign letter_products = nil
+  if letter_handle != blank
+    assign letter_products = collections[letter_handle].products | sort: 'title'
+  endif
+
+  assign selected_color = ''
+  for option in product.options_with_values
+    assign option_name = option.name | strip | downcase
+    if option_name == 'color' or option_name == 'colour'
+      assign selected_color = option.selected_value
+      break
+    endif
+  endfor
+
+  assign current_letter = product.title | split: ' - ' | first | strip
+-%}
+
+<div id="FfLetters-{{ section.id }}" class="ff-letters" {{ block.shopify_attributes }}>
+  {%- if letter_products.size > 1 -%}
+    <p class="form__label ff-letters__label">
+      {{ block.settings.label | escape }}: <span class="ff-letters__current">{{ current_letter | escape }}</span>
+    </p>
+    <ul class="ff-letters__list list-unstyled" role="list">
+      {%- for letter_product in letter_products -%}
+        {%- liquid
+          assign letter = letter_product.title | split: ' - ' | first | strip
+          assign letter_url = letter_product.url
+          assign letter_available = letter_product.available
+          if selected_color != blank
+            for letter_variant in letter_product.variants
+              if letter_variant.options contains selected_color
+                assign letter_url = letter_variant.url
+                assign letter_available = letter_variant.available
+                break
+              endif
+            endfor
+          endif
+        -%}
+        <li class="ff-letters__item">
+          <a
+            class="ff-letters__link{% unless letter_available %} ff-letters__link--sold-out{% endunless %}"
+            href="{{ letter_url }}"
+            {% if letter_product.id == product.id %}
+              aria-current="page"
+            {% endif %}
+            aria-label="{{ letter_product.title | escape }}{% unless letter_available %}, {{ 'products.product.sold_out' | t }}{% endunless %}"
+          >
+            {{- letter | escape -}}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>

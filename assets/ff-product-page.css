@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Furflaps product page
+   Loaded by main-product only when "Use Furflaps product page style" is on
+   or a Furflaps block is in the section, so product.json and featured-product
+   keep Dawn's look. The panel, radius and pill language is the collection
+   grid's and the dress-up builder's, so a product reads the same on its card
+   and on its page.
+   ========================================================================== */
+
+.ff-pdp,
+.ff-sticky-atc {
+  --ff-pdp-radius: 1.6rem;
+  --ff-pdp-radius-small: 1.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Gallery: square panels with the product inset, as on the collection cards.
+   Multiply lets photos shot on white melt into the panel instead of showing
+   as a white box; transparent PNGs are unaffected.
+   -------------------------------------------------------------------------- */
+
+.ff-pdp .product__media-list .product-media-container.media-type-image {
+  --preview-ratio: 1 !important;
+}
+
+.ff-pdp .product__media-list .product-media-container,
+.ff-pdp .thumbnail.global-media-settings {
+  border: 0;
+  border-radius: var(--ff-pdp-radius);
+  background: var(--ff-pdp-media-bg);
+  max-width: 100%;
+}
+
+.ff-pdp .product__media-list .product-media-container::after,
+.ff-pdp .thumbnail.global-media-settings::after {
+  content: none;
+}
+
+.ff-pdp .product__media-list .product-media-container .product__modal-opener,
+.ff-pdp .product__media-list .product-media-container .media {
+  border-radius: var(--ff-pdp-radius);
+  overflow: hidden;
+}
+
+.ff-pdp .product__media-list .media-type-image .media {
+  background: transparent;
+}
+
+.ff-pdp .product__media-list .media-type-image .media > img {
+  padding: 8%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.ff-pdp .thumbnail-list {
+  grid-gap: 0.8rem;
+}
+
+.ff-pdp .thumbnail.global-media-settings {
+  border-radius: var(--ff-pdp-radius-small);
+  overflow: hidden !important;
+}
+
+.ff-pdp .thumbnail.global-media-settings img {
+  padding: 10%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.ff-pdp .thumbnail[aria-current] {
+  box-shadow: inset 0 0 0 0.2rem rgb(var(--color-foreground));
+}
+
+/* --------------------------------------------------------------------------
+   Info column
+   -------------------------------------------------------------------------- */
+
+/* Pill controls: the site's pill radius for inputs and buttons. */
+.ff-pdp {
+  --inputs-radius: 99rem;
+  --inputs-radius-outset: 99rem;
+}
+
+.ff-pdp .quantity {
+  min-height: 4.8rem;
+}
+
+.ff-pdp .product-form__submit,
+.ff-sticky-atc__button {
+  --buttons-radius: 99rem;
+  --buttons-radius-outset: 99rem;
+  --color-button: var(--ff-pdp-accent);
+  --color-button-text: var(--ff-pdp-accent-text);
+  --alpha-button-background: 1;
+  --border-opacity: 0;
+  min-height: 5.2rem;
+  border-radius: 99rem;
+  font-weight: 600;
+}
+
+.ff-pdp .product-form__submit:not([disabled]):hover,
+.ff-sticky-atc__button:not([disabled]):hover {
+  --border-opacity: 0;
+  filter: brightness(0.95);
+}
+
+.ff-pdp .product-form__submit[disabled],
+.ff-sticky-atc__button[disabled] {
+  --color-button: var(--color-foreground);
+  --color-button-text: var(--color-background);
+  opacity: 0.4;
+}
+
+.ff-pdp .product-form__buttons {
+  max-width: 44rem;
+}
+
+.ff-pdp .icon-with-text {
+  padding: 1.4rem 1.6rem;
+  border-radius: var(--ff-pdp-radius);
+  background: var(--ff-pdp-media-bg);
+}
+
+/* --------------------------------------------------------------------------
+   Breadcrumb
+   -------------------------------------------------------------------------- */
+
+.ff-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0;
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.ff-breadcrumb__item + .ff-breadcrumb__item::before {
+  content: '/';
+  margin: 0 0.6rem;
+  color: rgba(var(--color-foreground), 0.4);
+}
+
+.ff-breadcrumb__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ff-breadcrumb__link:hover {
+  color: rgb(var(--color-foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.ff-breadcrumb__item[aria-current='page'] {
+  color: rgb(var(--color-foreground));
+}
+
+/* --------------------------------------------------------------------------
+   Letter switcher: every letter on show, wrapping, no sideways scroll.
+   -------------------------------------------------------------------------- */
+
+.ff-letters:empty {
+  display: none;
+}
+
+.ff-letters__label {
+  margin: 0 0 0.8rem;
+}
+
+.ff-letters__current {
+  font-weight: 600;
+}
+
+.ff-letters__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  max-width: 44rem;
+}
+
+.ff-letters__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.2rem;
+  padding: 0 0.4rem;
+  border-radius: var(--ff-pdp-radius-small, 1.2rem);
+  background: var(--ff-pdp-media-bg, #f0f3f5);
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-heading-family);
+  font-size: 1.7rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: box-shadow 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.ff-letters__link:hover {
+  box-shadow: inset 0 0 0 0.1rem rgb(var(--color-foreground));
+}
+
+.ff-letters__link:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.2rem;
+}
+
+.ff-letters__link[aria-current='page'] {
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+.ff-letters__link--sold-out {
+  color: rgba(var(--color-foreground), 0.4);
+  text-decoration: line-through;
+}
+
+/* --------------------------------------------------------------------------
+   Builder link
+   -------------------------------------------------------------------------- */
+
+.ff-builder-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-underline-offset: 0.3rem;
+}
+
+/* --------------------------------------------------------------------------
+   Sticky Add to cart (mobile only)
+   -------------------------------------------------------------------------- */
+
+.ff-sticky-atc {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1rem 1.6rem calc(1rem + env(safe-area-inset-bottom));
+  background: rgb(var(--color-background));
+  box-shadow: 0 -0.4rem 1.6rem rgba(var(--color-foreground), 0.08);
+  transform: translateY(110%);
+  transition: transform 250ms ease;
+}
+
+.ff-sticky-atc.is-visible {
+  transform: none;
+}
+
+.ff-sticky-atc__info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.ff-sticky-atc__title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ff-sticky-atc__meta {
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.ff-sticky-atc__button {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 4.6rem;
+  padding: 0 2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .ff-sticky-atc {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-sticky-atc,
+  .ff-letters__link {
+    transition: none;
+  }
+}
