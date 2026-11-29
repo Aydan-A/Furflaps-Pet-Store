@@ -373,7 +373,7 @@
           "type": "tab",
           "settings": {
             "label": "Letters",
-            "collection": "pet-collar-accessories",
+            "collection": "letter-charms-for-pet-collars",
             "option_name": ""
           }
         },
@@ -381,7 +381,7 @@
           "type": "tab",
           "settings": {
             "label": "Icons",
-            "collection": "personalized-dog-collars",
+            "collection": "icon-charms-for-pet-collars",
             "option_name": ""
           }
         }
@@ -638,7 +638,7 @@
         "text": "Subscribe to our newsletter and be the first to receive",
         "placeholder": "Enter your email",
         "button_label": "Subscribe",
-        "success_message": "Thank you for joining!",
+        "success_message": "Thanks for subscribing!",
         "show_field_icon": true,
         "privacy_text": "By subscribing you agree to our",
         "privacy_link_label": "Privacy Policy",
