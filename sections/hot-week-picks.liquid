@@ -224,7 +224,8 @@
                   product: product,
                   section: section,
                   tab_key: tab_key,
-                  lazy_load: 'lazy'
+                  lazy_load: 'lazy',
+                  cart_label: section.settings.cart_button_label
                 %}
               </li>
             {%- endfor -%}
@@ -375,6 +376,7 @@
     { "type": "header", "content": "Add to cart" },
     { "type": "checkbox", "id": "show_add_to_cart", "label": "Show add to cart button", "default": false },
     { "type": "paragraph", "content": "Products with several variants link to the product page instead, so shoppers can choose their options." },
+    { "type": "text", "id": "cart_button_label", "label": "Button text", "default": "Add to cart", "info": "Shows a pill button in the card's bottom-right corner. Leave empty for a round icon over the image." },
     { "type": "range", "id": "cart_button_size", "label": "Button size", "min": 32, "max": 56, "step": 4, "unit": "px", "default": 40 },
     { "type": "color", "id": "cart_button_background", "label": "Button background", "default": "#FFFFFF" },
     { "type": "color", "id": "cart_button_icon_color", "label": "Button icon", "default": "#111111" },
