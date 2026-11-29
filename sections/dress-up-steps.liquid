@@ -255,21 +255,6 @@
               </div>
             {%- endif -%}
 
-            {%- if is_carousel -%}
-              <div class="ds-step__toolbar">
-                <div class="ds-step__arrows" data-dress-arrows>
-                  <button class="ds-arrow" type="button" data-dress-scroll="-1" aria-controls="{{ panel_id }}">
-                    <span class="visually-hidden">{{ 'general.slider.previous_slide' | t }}</span>
-                    <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M7.5 1.5 3 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </button>
-                  <button class="ds-arrow" type="button" data-dress-scroll="1" aria-controls="{{ panel_id }}">
-                    <span class="visually-hidden">{{ 'general.slider.next_slide' | t }}</span>
-                    <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 1.5 9 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </button>
-                </div>
-              </div>
-            {%- endif -%}
-
             {%- if step_products.first != blank -%}
               <div
                 class="ds-track"
@@ -295,11 +280,11 @@
 
               {%- if is_carousel -%}
                 {%- comment -%}
-                  Phone-only swipe cue: the arrows above are hidden at that
-                  width and the track becomes a touch scroller, with nothing
-                  else to say the row carries on past the edge. Hidden until the
-                  script measures a track that actually scrolls, and decorative,
-                  so it stays out of the accessibility tree.
+                  Scroll cue: the track scrolls by touch, trackpad and keyboard,
+                  with nothing else to say the row carries on past the edge.
+                  Hidden until the script measures a track that actually
+                  scrolls, and decorative, so it stays out of the accessibility
+                  tree.
                 {%- endcomment -%}
                 <div class="ds-progress" data-dress-progress aria-hidden="true" hidden>
                   <span></span>
