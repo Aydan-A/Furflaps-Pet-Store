@@ -324,7 +324,7 @@ if (!customElements.get('dress-up-steps')) {
           const dot = tile.querySelector('.ds-name__dot');
 
           tile.setAttribute('aria-pressed', String(slot === step.activeSlot));
-          tile.setAttribute('aria-label', this.slotLabel(slot, position, this.dataset.letterTileLabel));
+          tile.setAttribute('aria-label', this.slotLabel(slot, position, this.dataset.letterTileLabel || 'Letter {position}, {letter}, {color}'));
           img.hidden = !image;
           if (image && img.getAttribute('src') !== image) img.src = image;
           dot.hidden = !color?.style;
@@ -335,7 +335,7 @@ if (!customElements.get('dress-up-steps')) {
         step.nameColors.hidden = !slot?.card.colors.length;
         if (step.nameColors.hidden) return;
 
-        step.nameLabel.textContent = this.slotLabel(slot, step.slots.indexOf(slot), this.dataset.letterColorLabel);
+        step.nameLabel.textContent = this.slotLabel(slot, step.slots.indexOf(slot), this.dataset.letterColorLabel || 'Colour for letter {position} ({letter})');
         if (step.swatchesFor !== slot.card) {
           step.swatchesFor = slot.card;
           step.nameSwatches.replaceChildren(
@@ -833,7 +833,7 @@ if (!customElements.get('dress-up-steps')) {
           const text = this.textFor(step);
           if (text && step.textInput?.dataset.property) properties[step.textInput.dataset.property] = text;
           const spelled = this.spelledName(step);
-          if (spelled && this.dataset.letterLayoutProperty) properties[this.dataset.letterLayoutProperty] = spelled;
+          if (spelled) properties[this.dataset.letterLayoutProperty || 'Letter colours'] = spelled;
 
           // Every variant picked is its own cart line, with its own quantity.
           this.selectionsFor(step).forEach((card) => {

@@ -77,9 +77,9 @@
   data-locked-message="{{ section.settings.locked_message | escape }}"
   data-limit-message="{{ section.settings.limit_message | escape }}"
   data-missing-letters-message="{{ section.settings.missing_letters_message | escape }}"
-  data-letter-tile-label="{{ section.settings.letter_tile_label | default: 'Letter {position}, {letter}, {color}' | escape }}"
-  data-letter-color-label="{{ section.settings.letter_color_label | default: 'Colour for letter {position} ({letter})' | escape }}"
-  data-letter-layout-property="{{ section.settings.letter_layout_property | default: 'Letter colours' | escape }}"
+  data-letter-tile-label="{{ section.settings.letter_tile_label | escape }}"
+  data-letter-color-label="{{ section.settings.letter_color_label | escape }}"
+  data-letter-layout-property="{{ section.settings.letter_layout_property | escape }}"
 >
   <div class="dress-up-steps__inner">
     {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
