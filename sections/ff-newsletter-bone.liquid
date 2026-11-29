@@ -215,39 +215,43 @@
 
         {%- form 'customer', id: form_id, class: 'ff-bone-signup__form' -%}
           <input type="hidden" name="contact[tags]" value="newsletter">
-          <div class="ff-bone-signup__field">
-            {%- if section.settings.show_field_icon -%}
-              <span class="ff-bone-signup__field-icon">{% render 'ff-newsletter-icon', icon: 'mail' %}</span>
-            {%- endif -%}
-            <label class="visually-hidden" for="BoneNewsletterEmail-{{ section.id }}">{{ section.settings.placeholder | escape }}</label>
-            <input
-              id="BoneNewsletterEmail-{{ section.id }}"
-              class="ff-bone-signup__input"
-              type="email"
-              name="contact[email]"
-              value="{{ form.email }}"
-              placeholder="{{ section.settings.placeholder | escape }}"
-              autocomplete="email"
-              autocorrect="off"
-              autocapitalize="off"
-              spellcheck="false"
-              aria-required="true"
-              required
-              {% if form.errors %}aria-invalid="true" aria-describedby="BoneNewsletterError-{{ section.id }}"{% elsif form.posted_successfully? %}aria-describedby="BoneNewsletterSuccess-{{ section.id }}"{% endif %}
-            >
-            <button class="ff-bone-signup__submit" type="submit" name="commit" aria-label="{{ section.settings.button_label | escape }}">
-              {%- render 'ff-newsletter-icon', icon: 'chevron' -%}
-            </button>
-          </div>
-          {%- if form.errors -%}
-            <p class="ff-bone-signup__message" id="BoneNewsletterError-{{ section.id }}" role="alert">
-              {{ form.errors.translated_fields.email | capitalize }}
-              {{ form.errors.messages.email }}
-            </p>
-          {%- elsif form.posted_successfully? -%}
-            <p class="ff-bone-signup__message" id="BoneNewsletterSuccess-{{ section.id }}" tabindex="-1" autofocus>
+          {%- comment -%} After a signup the page reloads on this form; the field gives way to the thank-you so it reads as the arrow's answer. {%- endcomment -%}
+          {%- if form.posted_successfully? -%}
+            <p class="ff-bone-signup__success" id="BoneNewsletterSuccess-{{ section.id }}" role="status" tabindex="-1" autofocus>
+              <span class="ff-bone-signup__success-icon">{% render 'ff-newsletter-icon', icon: 'check' %}</span>
               {{ section.settings.success_message | escape }}
             </p>
+          {%- else -%}
+            <div class="ff-bone-signup__field">
+              {%- if section.settings.show_field_icon -%}
+                <span class="ff-bone-signup__field-icon">{% render 'ff-newsletter-icon', icon: 'mail' %}</span>
+              {%- endif -%}
+              <label class="visually-hidden" for="BoneNewsletterEmail-{{ section.id }}">{{ section.settings.placeholder | escape }}</label>
+              <input
+                id="BoneNewsletterEmail-{{ section.id }}"
+                class="ff-bone-signup__input"
+                type="email"
+                name="contact[email]"
+                value="{{ form.email }}"
+                placeholder="{{ section.settings.placeholder | escape }}"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-required="true"
+                required
+                {% if form.errors %}aria-invalid="true" aria-describedby="BoneNewsletterError-{{ section.id }}"{% endif %}
+              >
+              <button class="ff-bone-signup__submit" type="submit" name="commit" aria-label="{{ section.settings.button_label | escape }}">
+                {%- render 'ff-newsletter-icon', icon: 'chevron' -%}
+              </button>
+            </div>
+            {%- if form.errors -%}
+              <p class="ff-bone-signup__message" id="BoneNewsletterError-{{ section.id }}" role="alert">
+                {{ form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email }}
+              </p>
+            {%- endif -%}
           {%- endif -%}
         {%- endform -%}
 
@@ -320,7 +324,7 @@
     { "type": "inline_richtext", "id": "text", "label": "Description", "default": "Subscribe to our newsletter and be the first to receive" },
     { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Enter your email" },
     { "type": "text", "id": "button_label", "label": "Button label for screen readers", "default": "Subscribe" },
-    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thanks for subscribing!" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you for joining!" },
     { "type": "checkbox", "id": "show_field_icon", "label": "Show envelope icon in field", "default": true },
     { "type": "text", "id": "privacy_text", "label": "Privacy text", "default": "By subscribing you agree to our" },
     { "type": "text", "id": "privacy_link_label", "label": "Privacy link label", "default": "Privacy Policy" },

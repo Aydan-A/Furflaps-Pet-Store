@@ -638,7 +638,7 @@
         "text": "Subscribe to our newsletter and be the first to receive",
         "placeholder": "Enter your email",
         "button_label": "Subscribe",
-        "success_message": "Thanks for subscribing!",
+        "success_message": "Thank you for joining!",
         "show_field_icon": true,
         "privacy_text": "By subscribing you agree to our",
         "privacy_link_label": "Privacy Policy",

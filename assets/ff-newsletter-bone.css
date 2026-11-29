@@ -232,6 +232,47 @@
   box-shadow: none;
 }
 
+.ff-bone-signup__success {
+  display: flex;
+  box-sizing: border-box;
+  min-height: var(--bone-field-height);
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.6rem 2rem;
+  border: 1px solid var(--bone-field-border);
+  border-radius: 999px;
+  background: var(--bone-field-fill);
+  font-size: var(--bone-field-text-size);
+  font-weight: var(--bone-strong-weight);
+  line-height: 1.3;
+}
+
+.ff-bone-signup__success:focus {
+  outline: 0;
+}
+
+.ff-bone-signup__success-icon {
+  display: flex;
+  flex: none;
+  width: calc(var(--bone-field-height) - var(--bone-button-inset) * 2 - 2px);
+  height: calc(var(--bone-field-height) - var(--bone-button-inset) * 2 - 2px);
+  max-width: 3.6rem;
+  max-height: 3.6rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--bone-button-icon);
+  background: var(--bone-button-background);
+}
+
+.ff-bone-signup__success-icon .ff-icon {
+  width: 60%;
+  height: 60%;
+  stroke-width: 2.4;
+}
+
 .ff-bone-signup__message {
   display: flex;
   align-items: center;
