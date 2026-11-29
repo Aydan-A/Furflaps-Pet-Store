@@ -226,14 +226,6 @@
   text-align: center;
 }
 
-/* Name field and carousel controls share one compact row above the cards. */
-.ds-step__toolbar {
-  display: flex;
-  margin-bottom: 1.4rem;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 1.6rem;
-}
 /* Like the price and the button, the field belongs to the open step and starts
    hidden, so a closed row never flashes it before the script runs. */
 .ds-field { display: none; }
@@ -294,7 +286,6 @@
   cursor: not-allowed;
 }
 
-.ds-step__arrows { display: flex; margin-left: auto; gap: .8rem; }
 
 /* The matched name, a tile per letter in the name's order. The tile being
    edited wears the cards' selection ring, and its colours sit right under the
@@ -342,25 +333,30 @@
 .ds-name__swatches { display: flex; flex-wrap: wrap; gap: .6rem; }
 .ds-name__swatches .ds-card__value--swatch { width: 2.8rem; height: 2.8rem; }
 
-/* Swipe cue for the carousel. Desktop and tablet have the arrows to say the
-   track carries on; phones hide them, so the track gets a scrollbar of its own
-   instead - one that reports both how far along it is and how much of the row
-   is in view, which the arrows cannot. Decorative: the track is already
-   scrollable by touch and the arrows still drive it by keyboard. */
-.ds-progress { display: none; }
-.ds-arrow {
-  display: grid;
-  width: 3.6rem;
-  height: 3.6rem;
-  place-items: center;
-  border: .1rem solid var(--ds-border);
-  border-radius: 50%;
-  background: var(--ds-surface);
-  color: var(--ds-text);
-  cursor: pointer;
+/* Swipe cue for the carousel. The track hides its own scrollbar, so it gets
+   one of its own instead - one that reports both how far along it is and how
+   much of the row is in view. Decorative: the track is already scrollable by
+   touch, trackpad and keyboard. */
+.ds-progress {
+  position: relative;
+  display: block;
+  width: min(12rem, 40%);
+  height: .3rem;
+  margin: 1.6rem auto 0;
+  border-radius: var(--ds-radius-control);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
-.ds-arrow svg { width: 1.4rem; height: 1.4rem; }
-.ds-arrow:disabled { opacity: .35; cursor: not-allowed; }
+/* Beats the display: block above when the track fits and there is nothing to
+   report. */
+.ds-progress[hidden] { display: none; }
+.ds-progress span {
+  position: absolute;
+  inset-block: 0;
+  left: var(--ds-progress-offset, 0%);
+  width: var(--ds-progress-size, 100%);
+  border-radius: inherit;
+  background: color-mix(in srgb, currentColor 55%, transparent);
+}
 
 /* ---------- Card track ----------
    One sizing rule for both layouts: cards always fit the container a whole
@@ -375,22 +371,26 @@
   flex-wrap: wrap;
 }
 /* The carousel is a grid of fixed-width columns, so a long list can sit in
-   two or more rows, fill left to right, and still page sideways. The overflow is clipped, not
-   scrollable: the arrows move it, so there is no scrollbar and nothing spills
-   past the step. The padding keeps focus rings off the clipped edge. */
+   two or more rows, fill left to right, and still scroll sideways - inside the
+   step, never the page, and with its scrollbar hidden in favour of the cue
+   below it. The padding keeps focus rings off the clipped edge. */
 .ds-track[data-layout='carousel'] {
   display: grid;
   grid-template-columns: repeat(var(--ds-columns-total, 1), calc((100% - (var(--ds-visible) - 1) * var(--ds-gap)) / var(--ds-visible)));
   padding: .4rem;
   margin: -.4rem;
-  overflow: hidden;
-  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
   /* Snap cards to the inside of that padding, not the clipped edge, or the
      first card scrolls .4rem left and loses the left side of its ring. */
   scroll-padding-inline: .4rem;
   scroll-behavior: smooth;
   overscroll-behavior-inline: contain;
 }
+
+.ds-track[data-layout='carousel']::-webkit-scrollbar { display: none; }
 
 /* A card never exceeds its track, whatever the flex basis resolves to. It is
    also the containing block for its own absolutely positioned content: a
@@ -656,7 +656,6 @@
 .ds-step__toggle:focus-visible,
 .ds-step__pill-remove:focus-visible,
 .ds-button:focus-visible,
-.ds-arrow:focus-visible,
 .ds-card__value:focus-visible,
 .ds-name__letter:focus-visible,
 .ds-card__quantity-button:focus-visible,
@@ -699,18 +698,7 @@
   .ds-field__input { width: 100%; min-width: 0; }
   .ds-step--open .ds-step__actions { flex: 1 1 100%; margin-left: 3.8rem; justify-content: space-between; }
 
-  .ds-step__toolbar { flex-wrap: wrap; }
   .ds-step--open .ds-field { flex: 1 1 100%; margin-left: 3.8rem; }
-  /* Touch scrolling replaces the arrows on small screens, so the track
-     becomes a real scroller again — still inside the step, never the page. */
-  .ds-step__arrows { display: none; }
-  .ds-track[data-layout='carousel'] {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-  .ds-track[data-layout='carousel']::-webkit-scrollbar { display: none; }
 
   /* Every card reserves room for the controls it only reveals once picked, so a
      row keeps its height as selections change. Four across on a desktop that
@@ -727,29 +715,6 @@
      which also makes the step's primary action the widest target in it. */
   .ds-step--open .ds-step__actions { gap: 1.2rem; justify-content: flex-start; }
   .ds-step--open .ds-step__actions .ds-button { flex: 1 1 auto; justify-content: center; }
-
-  .ds-progress {
-    position: relative;
-    display: block;
-    width: min(12rem, 40%);
-    height: .3rem;
-    margin: 1.6rem auto 0;
-    border-radius: var(--ds-radius-control);
-    background: color-mix(in srgb, currentColor 12%, transparent);
-  }
-
-  /* Beats the display: block above when the track fits and there is nothing to
-     report. */
-  .ds-progress[hidden] { display: none; }
-
-  .ds-progress span {
-    position: absolute;
-    inset-block: 0;
-    left: var(--ds-progress-offset, 0%);
-    width: var(--ds-progress-size, 100%);
-    border-radius: inherit;
-    background: color-mix(in srgb, currentColor 55%, transparent);
-  }
 }
 
 /* Below 480px a card narrower than half the step cannot hold a size select and

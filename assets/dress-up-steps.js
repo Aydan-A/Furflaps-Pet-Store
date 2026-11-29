@@ -41,7 +41,6 @@ if (!customElements.get('dress-up-steps')) {
             nameSwatches: el.querySelector('[data-dress-name-swatches]'),
             slots: [],
             activeSlot: null,
-            arrows: Array.from(el.querySelectorAll('[data-dress-scroll]')),
             required: el.hasAttribute('data-required'),
             isFinal: el.hasAttribute('data-final'),
             max: Math.max(1, Number(el.dataset.max) || 1),
@@ -68,7 +67,7 @@ if (!customElements.get('dress-up-steps')) {
 
         this.steps.forEach((step) => {
           if (!step.track) return;
-          step.onScroll = () => this.renderArrows(step);
+          step.onScroll = () => this.renderProgress(step);
           step.track.addEventListener('scroll', step.onScroll, { passive: true });
         });
 
@@ -239,7 +238,7 @@ if (!customElements.get('dress-up-steps')) {
           // than looking pickable and refusing.
           const atLimit = step.max > 1 && selections.length >= step.max;
           step.cards.forEach((card) => this.renderCard(card, atLimit));
-          this.renderArrows(step);
+          this.renderProgress(step);
         });
       }
 
@@ -407,9 +406,8 @@ if (!customElements.get('dress-up-steps')) {
         }
       }
 
-      // The phone-only scroll cue is driven by the same scroll, open and resize
-      // events as the arrows, so it is rendered from here rather than wiring up
-      // a second set of listeners for it.
+      // The carousel's scroll cue follows the track's scroll, open and resize
+      // events, and hides when every card already fits.
       renderProgress(step) {
         if (!step.progress || !step.track) return;
 
@@ -423,17 +421,6 @@ if (!customElements.get('dress-up-steps')) {
         const travelled = step.track.scrollLeft / maxScroll;
         step.progress.style.setProperty('--ds-progress-size', `${(visible * 100).toFixed(2)}%`);
         step.progress.style.setProperty('--ds-progress-offset', `${(travelled * (1 - visible) * 100).toFixed(2)}%`);
-      }
-
-      renderArrows(step) {
-        this.renderProgress(step);
-        if (!step.arrows.length || !step.track) return;
-        const maxScroll = step.track.scrollWidth - step.track.clientWidth - 1;
-        const scrollable = maxScroll > 0;
-        step.arrows.forEach((arrow) => {
-          const forward = Number(arrow.dataset.dressScroll) > 0;
-          arrow.disabled = !scrollable || (forward ? step.track.scrollLeft >= maxScroll : step.track.scrollLeft <= 0);
-        });
       }
 
       // Mirrors Shopify's own money formatting so the builder total reads
@@ -522,9 +509,6 @@ if (!customElements.get('dress-up-steps')) {
         const slotOption = target('[data-dress-slot-option]');
         if (slotOption) return this.onSlotOption(this.stepFor(slotOption), slotOption);
 
-        const arrow = target('[data-dress-scroll]');
-        if (arrow) return this.onScrollButton(this.stepFor(arrow), Number(arrow.dataset.dressScroll));
-
         const save = target('[data-dress-save]');
         if (save) return this.onSave(this.stepFor(save));
 
@@ -555,8 +539,8 @@ if (!customElements.get('dress-up-steps')) {
       };
 
       // How many cards fit changes with the viewport, and with it whether the
-      // arrows have anywhere left to go.
-      handleResize = () => this.steps.forEach((step) => this.renderArrows(step));
+      // track has anywhere left to scroll.
+      handleResize = () => this.steps.forEach((step) => this.renderProgress(step));
 
       handleBlockSelect = (event) => {
         const step = this.stepFor(event.target);
@@ -780,22 +764,6 @@ if (!customElements.get('dress-up-steps')) {
         this.syncSlots(card.step);
         this.invalidateFrom(card.step.index);
         this.render();
-      }
-
-      // Move to the next page boundary rather than by a fixed distance. The
-      // last page is short whenever the cards do not divide evenly, so a plain
-      // scrollBy would step back from it by a full page and skip one.
-      onScrollButton(step, direction) {
-        const card = step.track?.querySelector('[data-dress-card]');
-        if (!card) return;
-
-        const gap = parseFloat(getComputedStyle(step.track).columnGap) || 0;
-        const stride = card.offsetWidth + gap;
-        const page = stride * Math.max(1, Math.round(step.track.clientWidth / stride));
-        const from = step.track.scrollLeft;
-        const target = direction > 0 ? Math.ceil((from + 1) / page) : Math.floor((from - 1) / page);
-
-        step.track.scrollTo({ left: Math.max(0, target) * page, behavior: 'smooth' });
       }
 
       onSave(step) {
