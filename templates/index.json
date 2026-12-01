@@ -737,7 +737,7 @@
           "type": "highlight",
           "settings": {
             "image": "shopify://shop_images/dog.png",
-            "title": "Soft for Everyday Wear",
+            "title": "<strong>Comfort Comes First</strong>",
             "text": "<p>Comfortable and lightweight for walks, naps, playtime.</p>",
             "button_label": "",
             "button_link": "",
