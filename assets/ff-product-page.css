@@ -67,6 +67,48 @@
   }
 }
 
+/* With more than one image, the thumbnails stand in a column to the right of
+   the main image rather than in a row beneath it. The list is taken out of
+   flow so the column is exactly as tall as the image, and scrolls when there
+   are more thumbnails than fit. */
+@media screen and (min-width: 750px) {
+  .ff-pdp .ff-gallery--with-thumbs {
+    --ff-thumbs-width: 8.8rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--ff-thumbs-width);
+    column-gap: 1.2rem;
+    max-width: calc(max(50rem, calc(100vh - 17rem)) + var(--ff-thumbs-width) + 1.2rem);
+  }
+
+  .ff-pdp .ff-gallery--with-thumbs > [id^='GalleryViewer'] {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .ff-pdp .ff-gallery--with-thumbs > .thumbnail-slider {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .ff-pdp .ff-gallery--with-thumbs .thumbnail-list {
+    position: absolute;
+    inset: 0;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .ff-pdp .ff-gallery--with-thumbs .thumbnail-list::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .ff-pdp .thumbnail-list {
   grid-gap: 0.8rem;
 }

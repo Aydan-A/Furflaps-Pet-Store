@@ -2,7 +2,8 @@
   The Furflaps product page gallery: Dawn's product-media-gallery, limited to
   the selected colour's media (see 'ff-color-media'). Thumbnails only appear
   when that colour has more than one image, so a single-photo charm shows one
-  panel and nothing else.
+  panel and nothing else; on tablet and up they stand in a column to the
+  right of the main image.
 
   Keeps Dawn's ids and classes, so media-gallery.js, slider-component and the
   lightbox work unchanged. ff-product-page.js swaps the whole gallery when the
@@ -35,7 +36,7 @@
 <media-gallery
   id="MediaGallery-{{ section.id }}"
   role="region"
-  class="ff-gallery{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
+  class="ff-gallery{% if media_count > 1 %} ff-gallery--with-thumbs{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
   aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
   data-desktop-layout="{{ section.settings.gallery_layout }}"
 >
