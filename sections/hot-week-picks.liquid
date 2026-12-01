@@ -10,9 +10,13 @@
 
 {%- liquid
   assign first_tab_active = true
-  if section.settings.default_tab == 'new_arrivals'
+  if section.settings.default_tab == 'new_arrivals' and section.settings.show_new_arrivals
     assign first_tab_active = false
   endif
+  assign tab_count = 2
+  unless section.settings.show_new_arrivals
+    assign tab_count = 1
+  endunless
 -%}
 
 {%- style -%}
@@ -139,6 +143,7 @@
             >
               {{ section.settings.best_sellers_label | escape }}
             </button>
+            {%- if section.settings.show_new_arrivals -%}
             <button
               class="hot-week-picks__tab"
               id="HotTab-{{ section.id }}-new"
@@ -150,6 +155,7 @@
             >
               {{ section.settings.new_arrivals_label | escape }}
             </button>
+            {%- endif -%}
           </div>
         {%- endif -%}
 
@@ -180,7 +186,7 @@
       </div>
     </div>
 
-    {%- for tab_index in (1..2) -%}
+    {%- for tab_index in (1..tab_count) -%}
       {%- liquid
         if tab_index == 1
           assign tab_key = 'best'
@@ -264,6 +270,7 @@
     { "type": "checkbox", "id": "show_tabs", "label": "Show tabs", "default": true },
     { "type": "collection", "id": "best_sellers_collection", "label": "Best sellers collection" },
     { "type": "text", "id": "best_sellers_label", "label": "Tab 1 label", "default": "Best Sellers" },
+    { "type": "checkbox", "id": "show_new_arrivals", "label": "Show New Arrivals tab", "default": true },
     { "type": "collection", "id": "new_arrivals_collection", "label": "New arrivals collection" },
     { "type": "text", "id": "new_arrivals_label", "label": "Tab 2 label", "default": "New Arrivals" },
     {

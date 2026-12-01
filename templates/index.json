@@ -119,6 +119,7 @@
         "show_tabs": true,
         "best_sellers_collection": "best-selling-collar-charm-sets",
         "best_sellers_label": "Best Sellers",
+        "show_new_arrivals": false,
         "new_arrivals_collection": "new-arrivals",
         "new_arrivals_label": "New Arrivals",
         "default_tab": "best_sellers",
