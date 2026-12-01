@@ -1,0 +1,100 @@
+{% comment %}
+  Lists the media to show for the selected colour, for the Furflaps product
+  page gallery and lightbox.
+
+  A variant can only hold one image, so the colour of every other image is
+  read from its alt text: "Letter R charm – Butter Yellow" belongs to Butter
+  Yellow. When an alt text names several colour values ("Sky Blue" also holds
+  "Blue"), the longest name wins. An image whose alt names no colour falls
+  back to the variant it is attached to; an image tied to no colour at all is
+  shared, and shows for every colour.
+
+  The selected variant's own image always comes first. Products without a
+  Color / Colour option show all of their media.
+
+  Outputs media ids joined by commas, in display order, e.g. "123,456".
+
+  Accepts:
+  - product: {Object} Product Liquid object
+
+  Usage:
+  {%- capture ff_media_ids -%}
+    {%- render 'ff-color-media', product: product -%}
+  {%- endcapture -%}
+{% endcomment %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign featured_media = variant.featured_media
+
+  assign color_option = nil
+  for option in product.options_with_values
+    assign option_name = option.name | strip | downcase
+    if option_name == 'color' or option_name == 'colour'
+      assign color_option = option
+      break
+    endif
+  endfor
+
+  assign color_index = 0
+  assign selected_color = ''
+  if color_option
+    assign color_index = color_option.position | minus: 1
+    assign selected_color = variant.options[color_index] | strip | downcase
+  endif
+
+  assign ids = ''
+  if featured_media
+    assign ids = featured_media.id | append: ''
+  endif
+
+  for media in product.media
+    if featured_media and media.id == featured_media.id
+      continue
+    endif
+
+    assign show = true
+
+    if color_option
+      assign alt = media.alt | downcase
+      assign best_match = ''
+      for value in color_option.values
+        assign value_name = value.name | strip | downcase
+        if value_name != blank and alt contains value_name and value_name.size > best_match.size
+          assign best_match = value_name
+        endif
+      endfor
+
+      if best_match != blank
+        if best_match != selected_color
+          assign show = false
+        endif
+      else
+        assign attached_to_selected = false
+        assign attached_to_other = false
+        for product_variant in product.variants
+          if product_variant.featured_media.id == media.id
+            assign variant_color = product_variant.options[color_index] | strip | downcase
+            if variant_color == selected_color
+              assign attached_to_selected = true
+            else
+              assign attached_to_other = true
+            endif
+          endif
+        endfor
+        if attached_to_other and attached_to_selected == false
+          assign show = false
+        endif
+      endif
+    endif
+
+    if show
+      if ids == blank
+        assign ids = media.id | append: ''
+      else
+        assign ids = ids | append: ',' | append: media.id
+      endif
+    endif
+  endfor
+
+  echo ids
+-%}

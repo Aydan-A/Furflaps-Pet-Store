@@ -1,0 +1,38 @@
+{% comment %}
+  Minimal line icons for the bone newsletter section. Drawn on a 24px grid
+  with a currentColor stroke so the section's icon colour setting paints them.
+
+  Accepts:
+  - icon: {String} icon name (smile, ticket, discount, gift, paw, truck, heart, star, bell, sparkle, mail, lock, chevron)
+
+  Usage:
+  {% render 'ff-newsletter-icon', icon: 'smile' %}
+{% endcomment %}
+{%- case icon -%}
+  {%- when 'smile' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.6 14.2a4.2 4.2 0 0 0 6.8 0"/><path d="M9.2 9.6h.01M14.8 9.6h.01" stroke-width="2.4"/></svg>
+  {%- when 'ticket' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h14a1.5 1.5 0 0 1 1.5 1.5V10a2 2 0 0 0 0 4v2.5A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5V14a2 2 0 0 0 0-4z"/><path d="M14.5 6.5v2M14.5 11v2M14.5 15.5v2"/></svg>
+  {%- when 'discount' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.2 3.6a2.5 2.5 0 0 1 3.6 0l.9.9 1.3-.1a2.5 2.5 0 0 1 2.6 2.6l-.1 1.3.9.9a2.5 2.5 0 0 1 0 3.6l-.9.9.1 1.3a2.5 2.5 0 0 1-2.6 2.6l-1.3-.1-.9.9a2.5 2.5 0 0 1-3.6 0l-.9-.9-1.3.1a2.5 2.5 0 0 1-2.6-2.6l.1-1.3-.9-.9a2.5 2.5 0 0 1 0-3.6l.9-.9-.1-1.3a2.5 2.5 0 0 1 2.6-2.6l1.3.1z"/><path d="m9.2 14.8 5.6-5.6"/><path d="M9.5 9.5h.01M14.5 14.5h.01" stroke-width="2.4"/></svg>
+  {%- when 'gift' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h16v3H4zM5.5 12.5v7h13v-7M12 9.5v10"/><path d="M12 9.5S10.8 5 8.4 5a2 2 0 0 0 0 4.5M12 9.5S13.2 5 15.6 5a2 2 0 0 1 0 4.5"/></svg>
+  {%- when 'paw' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12.5c-2.6 0-5 3.1-5 5.2 0 1.5 1.2 2.3 2.6 2.3 1 0 1.6-.5 2.4-.5s1.4.5 2.4.5c1.4 0 2.6-.8 2.6-2.3 0-2.1-2.4-5.2-5-5.2z"/><ellipse cx="6" cy="10.5" rx="1.6" ry="2"/><ellipse cx="9.4" cy="6.2" rx="1.6" ry="2.2"/><ellipse cx="14.6" cy="6.2" rx="1.6" ry="2.2"/><ellipse cx="18" cy="10.5" rx="1.6" ry="2"/></svg>
+  {%- when 'truck' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6.5h11v9.5H3zM14 9.5h3.6l3.4 3.4v3.1h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+  {%- when 'heart' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.5s-7.5-4.3-7.5-9.6A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.5c0 5.3-7.5 9.6-7.5 9.6z"/></svg>
+  {%- when 'star' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 4 2.4 5 5.4.7-4 3.7 1 5.4L12 16.2l-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/></svg>
+  {%- when 'bell' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+  {%- when 'sparkle' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c.6 4.4 2.1 5.9 6.5 6.5-4.4.6-5.9 2.1-6.5 6.5-.6-4.4-2.1-5.9-6.5-6.5 4.4-.6 5.9-2.1 6.5-6.5zM18 15.5c.3 1.8.9 2.4 2.5 2.7-1.6.3-2.2.9-2.5 2.8-.3-1.9-.9-2.5-2.5-2.8 1.6-.3 2.2-.9 2.5-2.7z"/></svg>
+  {%- when 'mail' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+  {%- when 'lock' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2"/></svg>
+  {%- when 'chevron' -%}
+    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6"/></svg>
+{%- endcase -%}
