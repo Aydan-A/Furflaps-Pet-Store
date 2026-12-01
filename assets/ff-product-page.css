@@ -52,6 +52,21 @@
   mix-blend-mode: multiply;
 }
 
+/* Dawn holds the main image to the viewport's height and centres it, while
+   the thumbnails run from the column's edge, so the two never lined up. The
+   whole gallery takes that width instead (Dawn's 500px floor and 170px
+   offset), and the image and thumbnails share it. */
+@media screen and (min-width: 750px) {
+  .ff-pdp .ff-gallery {
+    max-width: max(50rem, calc(100vh - 17rem));
+    margin-inline: auto;
+  }
+
+  .ff-pdp .ff-gallery .product-media-container.constrain-height {
+    width: 100%;
+  }
+}
+
 .ff-pdp .thumbnail-list {
   grid-gap: 0.8rem;
 }
