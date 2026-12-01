@@ -5,7 +5,9 @@
   A variant can only hold one image, so the colour of every other image is
   read from its alt text: "Letter R charm – Butter Yellow" belongs to Butter
   Yellow. When an alt text names several colour values ("Sky Blue" also holds
-  "Blue"), the longest name wins. An image whose alt names no colour falls
+  "Blue"), the longest name wins. An empty alt reads back as the product
+  title, which can name a colour too ("Lilac Pet Collar"), so that fallback
+  counts as no alt. An image whose alt names no colour falls
   back to the variant it is attached to; an image tied to no colour at all is
   shared, and shows for every colour.
 
@@ -42,6 +44,8 @@
     assign selected_color = variant.options[color_index] | strip | downcase
   endif
 
+  assign title_alt = product.title | downcase
+
   assign ids = ''
   if featured_media
     assign ids = featured_media.id | append: ''
@@ -56,6 +60,9 @@
 
     if color_option
       assign alt = media.alt | downcase
+      if alt == title_alt
+        assign alt = ''
+      endif
       assign best_match = ''
       for value in color_option.values
         assign value_name = value.name | strip | downcase
