@@ -635,7 +635,7 @@
       "name": "Bone newsletter",
       "settings": {
         "image": "shopify://shop_images/7e3d4b90-1203-4bad-a312-1da6eee025ba_2.jpg",
-        "media_fallback": "#dce5d3",
+        "media_fallback": "#F3F2F2",
         "overlay_color": "#000000",
         "overlay_opacity": 0,
         "heading": "Join our pet club",
