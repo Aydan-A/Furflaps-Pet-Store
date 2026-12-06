@@ -588,7 +588,7 @@
         "quote_size": 32,
         "mobile_quote_size": 26,
         "section_background": "#fbfbfb",
-        "panel_background": "#F3F2F2",
+        "panel_background": "#f3f2f2",
         "text_color": "#111111",
         "accent_color": "#111111",
         "card_background": "rgba(255, 255, 255, 0.7)",
@@ -635,7 +635,7 @@
       "name": "Bone newsletter",
       "settings": {
         "image": "shopify://shop_images/7e3d4b90-1203-4bad-a312-1da6eee025ba_2.jpg",
-        "media_fallback": "#F3F2F2",
+        "media_fallback": "#f3f2f2",
         "overlay_color": "#000000",
         "overlay_opacity": 0,
         "heading": "Join our pet club",
@@ -729,7 +729,7 @@
         "highlight_zYFQcM": {
           "type": "highlight",
           "settings": {
-            "image": "shopify://shop_images/pet-care_1.png",
+            "image": "shopify://shop_images/08_Dog.svg",
             "title": "<strong>As Unique As Your Pet</strong>",
             "text": "<p>Their name, their style, their very own collar.</p>",
             "button_label": "",
@@ -740,7 +740,7 @@
         "highlight_RmBCeP": {
           "type": "highlight",
           "settings": {
-            "image": "shopify://shop_images/dog.png",
+            "image": "shopify://shop_images/14_Paw_Print.svg",
             "title": "<strong>Comfort Comes First</strong>",
             "text": "<p>Soft, lightweight comfort for every little adventure.</p>",
             "button_label": "",
@@ -751,7 +751,7 @@
         "highlight_ALCEyj": {
           "type": "highlight",
           "settings": {
-            "image": "shopify://shop_images/pets_1.png",
+            "image": "shopify://shop_images/13_Pet_Adoption.svg",
             "title": "<strong>Shipped from Canada 🇨🇦</strong>",
             "text": "<p>Packed with care and shipped right here in Canada.</p>",
             "button_label": "",
@@ -780,8 +780,8 @@
         "mobile_heading_size": 15,
         "text_size": 14,
         "mobile_text_size": 15,
-        "background": "#fde6de",
-        "text_color": "#ff4b22",
+        "background": "#FAFAFA",
+        "text_color": "#000000",
         "padding_top": 26,
         "padding_bottom": 26,
         "padding_inline": 40,
