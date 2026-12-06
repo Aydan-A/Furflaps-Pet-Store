@@ -120,6 +120,82 @@
     --hot-cart-background: {{ section.settings.cart_button_background }};
     --hot-cart-icon: {{ section.settings.cart_button_icon_color }};
   }
+
+  /* Our Favourite Sets: add to cart as a text pill in the card's bottom-right
+     corner, the same button as Shop by Collections. Only when the section has
+     button text; without it the round icon stays over the image. */
+  .hot-week-picks .hot-card__media-wrap:has(.hot-card__cart--labelled) {
+    position: static;
+  }
+
+  .hot-week-picks .hot-card__cart--labelled {
+    right: 1.6rem;
+    bottom: 1.6rem;
+    width: auto;
+    height: 4rem;
+    gap: 0.6rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: none;
+    transition: transform 150ms ease, filter 150ms ease;
+  }
+
+  .hot-week-picks .hot-card__cart--labelled:hover {
+    transform: none;
+    filter: brightness(0.92);
+  }
+
+  .hot-week-picks .hot-card__cart--labelled .hot-card__cart-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .hot-week-picks .hot-card__cart--labelled > svg,
+  .hot-week-picks .hot-card__cart--labelled .hot-card__cart-icon > svg {
+    display: none;
+  }
+
+  .hot-week-picks .hot-card__cart--labelled .loading__spinner {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .hot-week-picks .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__info {
+    padding-bottom: 2rem;
+  }
+
+  .hot-week-picks .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__prices {
+    padding-right: 14rem;
+  }
+
+  /* Our Favourite Sets: the discount pill sits in the image's top-left corner,
+     below the custom badge when the card has one. */
+  .hot-week-picks .hot-card__discount {
+    position: absolute;
+    z-index: 2;
+    top: var(--hot-badge-offset);
+    left: var(--hot-badge-offset);
+    font-size: 1.3rem;
+    line-height: 1.2;
+    padding: 0.4rem 1rem;
+  }
+
+  .hot-week-picks .hot-week-picks__card:has(.hot-card__badge) .hot-card__discount {
+    top: calc(var(--hot-badge-offset) + 3rem);
+  }
+
+  @media screen and (max-width: 749px) {
+    .hot-week-picks .hot-card__cart--labelled {
+      width: auto;
+      height: 4.4rem;
+    }
+  }
 {%- endstyle -%}
 
 <hot-week-picks class="hot-week-picks">
@@ -230,7 +306,8 @@
                   product: product,
                   section: section,
                   tab_key: tab_key,
-                  lazy_load: 'lazy'
+                  lazy_load: 'lazy',
+                  cart_label: section.settings.cart_button_label
                 %}
               </li>
             {%- endfor -%}
@@ -382,6 +459,7 @@
     { "type": "header", "content": "Add to cart" },
     { "type": "checkbox", "id": "show_add_to_cart", "label": "Show add to cart button", "default": false },
     { "type": "paragraph", "content": "Products with several variants link to the product page instead, so shoppers can choose their options." },
+    { "type": "text", "id": "cart_button_label", "label": "Button text", "default": "Add to cart", "info": "Shows a pill button in the card's bottom-right corner. Leave empty for a round icon over the image." },
     { "type": "range", "id": "cart_button_size", "label": "Button size", "min": 32, "max": 56, "step": 4, "unit": "px", "default": 40 },
     { "type": "color", "id": "cart_button_background", "label": "Button background", "default": "#FFFFFF" },
     { "type": "color", "id": "cart_button_icon_color", "label": "Button icon", "default": "#111111" },
