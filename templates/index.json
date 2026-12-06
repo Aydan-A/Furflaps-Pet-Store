@@ -740,7 +740,7 @@
         "highlight_RmBCeP": {
           "type": "highlight",
           "settings": {
-            "image": "shopify://shop_images/14_Paw_Print_copy.svg",
+            "image": "shopify://shop_images/14_Paw_Print.svg",
             "title": "<strong>Comfort Comes First</strong>",
             "text": "<p>Soft, lightweight comfort for every little adventure.</p>",
             "button_label": "",
@@ -773,7 +773,7 @@
         "alignment": "center",
         "column_gap": 0,
         "mobile_gap": 40,
-        "image_size": 60,
+        "image_size": 80,
         "mobile_image_size": 60,
         "image_spacing": 18,
         "heading_size": 18,
