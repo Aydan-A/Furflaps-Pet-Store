@@ -154,6 +154,8 @@
         "show_metafield_badge": false,
         "badge_offset": 16,
         "show_discount": true,
+        "discount_background": "#fce8df",
+        "discount_text": "#9e2b1f",
         "heading_font": "sans_serif_n4",
         "heading_size": 32,
         "mobile_heading_size": 28,

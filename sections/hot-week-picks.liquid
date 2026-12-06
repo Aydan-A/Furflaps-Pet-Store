@@ -46,8 +46,8 @@
     --hot-tab-text: {{ section.settings.tab_text }};
     --hot-description-color: {{ section.settings.description_color }};
     --hot-compare-price-color: var(--ff-compare-price-color);
-    --hot-discount-pill-background: var(--ff-discount-background);
-    --hot-discount-pill-text: var(--ff-discount-text);
+    --hot-discount-pill-background: {{ section.settings.discount_background }};
+    --hot-discount-pill-text: {{ section.settings.discount_text }};
     --hot-badge-background: var(--ff-badge-background);
     --hot-badge-text: var(--ff-badge-text);
     --hot-margin-top: {{ section.settings.margin_top }}px;
@@ -422,6 +422,8 @@
 
     { "type": "header", "content": "Discount badge" },
     { "type": "checkbox", "id": "show_discount", "label": "Show discount badge (auto-calculated)", "default": true },
+    { "type": "color", "id": "discount_background", "label": "Discount badge background", "default": "#FCE8DF" },
+    { "type": "color", "id": "discount_text", "label": "Discount badge text", "default": "#9E2B1F" },
 
     { "type": "header", "content": "Typography" },
     { "type": "font_picker", "id": "heading_font", "label": "Heading font", "default": "assistant_n7" },
