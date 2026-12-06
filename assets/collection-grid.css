@@ -652,11 +652,29 @@
   height: 1.8rem;
 }
 
-/* The price row keeps the full card width, as on the homepage cards, so the
-   price, the was price and the % off pill stay on one line; the button sits
-   under it in the bottom-right corner. */
+/* A little more room under the text, and the price keeps clear of the button. */
 .collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__info {
-  padding-bottom: 6.8rem;
+  padding-bottom: 2rem;
+}
+
+.collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__prices {
+  padding-right: 14rem;
+}
+
+/* The discount pill sits in the image's top-left corner, as on the homepage's
+   Our Favourite Sets cards, below the custom badge when the card has one. */
+.collection-grid .hot-card__discount {
+  position: absolute;
+  z-index: 2;
+  top: var(--hot-badge-offset);
+  left: var(--hot-badge-offset);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  padding: 0.4rem 1rem;
+}
+
+.collection-grid .hot-week-picks__card:has(.hot-card__badge) .hot-card__discount {
+  top: calc(var(--hot-badge-offset) + 3rem);
 }
 
 /* Two columns on a phone leave no room for the button beside the price, so it
@@ -673,6 +691,10 @@
 
   .collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__info {
     padding-bottom: 6.8rem;
+  }
+
+  .collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__prices {
+    padding-right: 0;
   }
 }
 
