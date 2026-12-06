@@ -588,7 +588,7 @@
         "quote_size": 32,
         "mobile_quote_size": 26,
         "section_background": "#fbfbfb",
-        "panel_background": "#DDDDDD",
+        "panel_background": "#F3F2F2",
         "text_color": "#111111",
         "accent_color": "#111111",
         "card_background": "rgba(255, 255, 255, 0.7)",
