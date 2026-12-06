@@ -55,18 +55,6 @@
         "description": {
           "type": "description",
           "settings": {}
-        },
-        "highlights": {
-          "type": "icon-with-text",
-          "settings": {
-            "layout": "horizontal",
-            "icon_1": "truck",
-            "heading_1": "Free shipping across Canada over $50",
-            "icon_2": "paw_print",
-            "heading_2": "Snap on letter and icon charms",
-            "icon_3": "ruler",
-            "heading_3": "Small, Medium and Large"
-          }
         }
       },
       "block_order": [
@@ -77,8 +65,7 @@
         "quantity_selector",
         "buy_buttons",
         "builder_link",
-        "description",
-        "highlights"
+        "description"
       ],
       "settings": {
         "enable_sticky_info": true,
