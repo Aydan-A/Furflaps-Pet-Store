@@ -48,7 +48,8 @@
         "builder_link": {
           "type": "ff_builder_link",
           "settings": {
-            "text": "Add your pet's name in the builder"
+            "text": "Add your pet's name in the builder",
+            "link": ""
           }
         },
         "description": {
@@ -125,11 +126,81 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "feature_highlights_Bkr3yt": {
+      "type": "feature-highlights",
+      "blocks": {
+        "highlight_zDipdR": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/pet-care_1.png",
+            "title": "<strong>As Unique As Your Pet</strong>",
+            "text": "<p>Their name, their style, their very own collar.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "highlight_8gVrkE": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/dog.png",
+            "title": "<strong>Comfort Comes First</strong>",
+            "text": "<p>Soft, lightweight comfort for every little adventure.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "highlight_Y9eCyr": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/pets_1.png",
+            "title": "<strong>Shipped from Canada 🇨🇦</strong>",
+            "text": "<p>Packed with care and shipped right here in Canada.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "highlight_zDipdR",
+        "highlight_8gVrkE",
+        "highlight_Y9eCyr"
+      ],
+      "name": "Feature highlights",
+      "settings": {
+        "heading": "",
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "alignment": "center",
+        "column_gap": 0,
+        "mobile_gap": 40,
+        "image_size": 60,
+        "mobile_image_size": 60,
+        "image_spacing": 18,
+        "heading_size": 18,
+        "mobile_heading_size": 15,
+        "text_size": 14,
+        "mobile_text_size": 15,
+        "background": "#fde6de",
+        "text_color": "#ff4b22",
+        "padding_top": 26,
+        "padding_bottom": 26,
+        "padding_inline": 40,
+        "mobile_padding_top": 68,
+        "mobile_padding_bottom": 46,
+        "mobile_padding_inline": 30,
+        "show_on_desktop": true,
+        "show_on_mobile": true
+      }
     }
   },
   "order": [
     "main",
     "disclosures",
-    "complete_the_look"
+    "complete_the_look",
+    "feature_highlights_Bkr3yt"
   ]
 }
