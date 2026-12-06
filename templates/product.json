@@ -92,6 +92,11 @@
         "image_zoom": "lightbox",
         "hide_variants": true,
         "enable_video_looping": false,
+        "ff_style": false,
+        "ff_media_background": "#f0f3f5",
+        "ff_accent": "#f96d4b",
+        "ff_accent_text": "#ffffff",
+        "ff_sticky_atc": false,
         "padding_top": 36,
         "padding_bottom": 12
       }
@@ -109,7 +114,6 @@
     },
     "related-products": {
       "type": "related-products",
-      "disabled": true,
       "settings": {
         "heading": "<strong>You may also like</strong>",
         "heading_size": "h2",
