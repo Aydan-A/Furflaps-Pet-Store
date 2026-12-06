@@ -652,13 +652,11 @@
   height: 1.8rem;
 }
 
-/* A little more room under the text, and the price keeps clear of the button. */
+/* The price row keeps the full card width, as on the homepage cards, so the
+   price, the was price and the % off pill stay on one line; the button sits
+   under it in the bottom-right corner. */
 .collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__info {
-  padding-bottom: 2rem;
-}
-
-.collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__prices {
-  padding-right: 14rem;
+  padding-bottom: 6.8rem;
 }
 
 /* Two columns on a phone leave no room for the button beside the price, so it
@@ -675,10 +673,6 @@
 
   .collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__info {
     padding-bottom: 6.8rem;
-  }
-
-  .collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__prices {
-    padding-right: 0;
   }
 }
 
