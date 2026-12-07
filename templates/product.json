@@ -51,6 +51,10 @@
             "enable_quick_add": true
           }
         },
+        "shop_shop_login_button_app_block_PNa7Yc": {
+          "type": "shopify://apps/shop/blocks/shop-login-button-app-block/7cab7c4a-1dfc-4b7e-8e53-31f104f2fa4e",
+          "settings": {}
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -76,6 +80,7 @@
         "variant_picker",
         "quantity_selector",
         "complementary_pQQ4XN",
+        "shop_shop_login_button_app_block_PNa7Yc",
         "buy_buttons",
         "description",
         "share"
@@ -129,11 +134,18 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "179665540420116b2e": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
     "main",
     "disclosures",
-    "related-products"
+    "related-products",
+    "179665540420116b2e"
   ]
 }
