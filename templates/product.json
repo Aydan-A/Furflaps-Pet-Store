@@ -181,7 +181,7 @@
             "corner_styling": "soft",
             "header_text_color": "#000000",
             "text_color": "#000000",
-            "card_color": "#F9F9F9",
+            "card_color": "#f9f9f9",
             "stars_color": "",
             "arrows_color": "#000000",
             "transition_speed": 5,
@@ -248,6 +248,26 @@
       "settings": {
         "include_margins": true
       }
+    },
+    "1796655589e9e7ea6a": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_CFqUdz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_CFqUdz"
+      ],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
@@ -258,6 +278,7 @@
     "179665543061f74cc4",
     "17966554629e7a9568",
     "17966554967fc4381e",
-    "17966555154cb07b49"
+    "17966555154cb07b49",
+    "1796655589e9e7ea6a"
   ]
 }
