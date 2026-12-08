@@ -45,10 +45,6 @@
             "show_gift_card_recipient": false
           }
         },
-        "description": {
-          "type": "description",
-          "settings": {}
-        },
         "name_letters": {
           "type": "ff_name_letters",
           "settings": {
@@ -72,6 +68,24 @@
         "rating": {
           "type": "ff_rating",
           "settings": {}
+        },
+        "size_guide_link": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- if product.metafields.custom.size_guide != blank -%}<p class=\"ff-size-guide\"><a class=\"link\" href=\"#ff-tab-size-guide\">Size guide</a></p>{%- endif -%}"
+          }
+        },
+        "highlights": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "icon_1": "truck",
+            "heading_1": "Free shipping over $50",
+            "icon_2": "paw_print",
+            "heading_2": "Snap-on letter charms",
+            "icon_3": "map_pin",
+            "heading_3": "Free Toronto pickup"
+          }
         }
       },
       "block_order": [
@@ -80,10 +94,11 @@
         "rating",
         "price",
         "variant_picker",
+        "size_guide_link",
         "name_letters",
         "quantity_selector",
         "buy_buttons",
-        "description"
+        "highlights"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -116,6 +131,44 @@
         "color_scheme": "",
         "padding_top": 36,
         "padding_bottom": 0
+      }
+    },
+    "product_tabs": {
+      "type": "ff-product-tabs",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {
+            "heading": "Description"
+          }
+        },
+        "size_guide": {
+          "type": "size_guide",
+          "settings": {
+            "heading": "Size guide"
+          }
+        },
+        "shipping": {
+          "type": "content",
+          "settings": {
+            "heading": "Shipping & returns",
+            "content": "<p>We ship within Canada. Orders are processed in 3–5 business days, and standard delivery usually takes 2–8 business days after shipment.</p><ul><li><strong>Free standard shipping</strong> on Canadian orders of CAD $50 or more.</li><li><strong>Free local pickup</strong> in the St. Clair area of Toronto.</li><li><strong>Returns:</strong> eligible items can be returned within 14 days of delivery. Personalized and custom items are final sale.</li></ul><p><a href=\"/pages/shipping-information\" title=\"Shipping Information\">Shipping information</a> · <a href=\"/pages/return-exchange\" title=\"Return &amp; Exchange\">Return &amp; Exchange</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "description",
+        "size_guide",
+        "shipping"
+      ],
+      "settings": {
+        "app_heading": "Reviews",
+        "tab_background": "#f0f3f5",
+        "active_background": "#121212",
+        "active_text": "#ffffff",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "complete_the_look": {
@@ -206,6 +259,7 @@
   "order": [
     "main",
     "disclosures",
+    "product_tabs",
     "complete_the_look",
     "feature_highlights_Bkr3yt"
   ]
