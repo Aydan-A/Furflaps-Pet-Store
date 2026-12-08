@@ -12,19 +12,18 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "judge_me_reviews_all_reviews_text_A6gg4R": {
-          "type": "shopify://apps/judge-me-reviews/blocks/all_reviews_text/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
-        },
-        "vendor": {
-          "type": "text",
+        "breadcrumb": {
+          "type": "ff_breadcrumb",
           "settings": {
-            "text": "<strong>{{ product.vendor }}</strong>",
-            "text_style": "uppercase"
+            "home_label": "Home"
           }
         },
         "title": {
           "type": "title",
+          "settings": {}
+        },
+        "rating": {
+          "type": "rating",
           "settings": {}
         },
         "price": {
@@ -38,9 +37,41 @@
             "swatch_shape": "circle"
           }
         },
+        "size_guide_link": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- if product.metafields.custom.size_guide != blank -%}<p class=\"ff-size-guide\"><a class=\"link\" href=\"#ff-tab-size-guide\">Size guide</a></p>{%- endif -%}"
+          }
+        },
         "quantity_selector": {
           "type": "quantity_selector",
           "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true
+          }
+        },
+        "builder_link": {
+          "type": "ff_builder_link",
+          "settings": {
+            "text": "Add your pet's name in the builder",
+            "link": ""
+          }
+        },
+        "highlights": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "icon_1": "truck",
+            "heading_1": "Free shipping over $50",
+            "icon_2": "paw_print",
+            "heading_2": "Snap-on letter charms",
+            "icon_3": "map_pin",
+            "heading_3": "Free Toronto pickup"
+          }
         },
         "complementary_pQQ4XN": {
           "type": "complementary",
@@ -54,41 +85,20 @@
             "image_ratio": "square",
             "enable_quick_add": true
           }
-        },
-        "shop_shop_login_button_app_block_PNa7Yc": {
-          "type": "shopify://apps/shop/blocks/shop-login-button-app-block/7cab7c4a-1dfc-4b7e-8e53-31f104f2fa4e",
-          "settings": {}
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
-          }
-        },
-        "description": {
-          "type": "description",
-          "settings": {}
-        },
-        "share": {
-          "type": "share",
-          "settings": {
-            "share_label": "Share"
-          }
         }
       },
       "block_order": [
-        "judge_me_reviews_all_reviews_text_A6gg4R",
-        "vendor",
+        "breadcrumb",
         "title",
+        "rating",
         "price",
         "variant_picker",
+        "size_guide_link",
         "quantity_selector",
-        "complementary_pQQ4XN",
-        "shop_shop_login_button_app_block_PNa7Yc",
         "buy_buttons",
-        "description",
-        "share"
+        "builder_link",
+        "highlights",
+        "complementary_pQQ4XN"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -97,16 +107,16 @@
         "constrain_to_viewport": true,
         "media_fit": "contain",
         "gallery_layout": "thumbnail",
-        "mobile_thumbnails": "show",
+        "mobile_thumbnails": "hide",
         "media_position": "left",
         "image_zoom": "lightbox",
-        "hide_variants": true,
+        "hide_variants": false,
         "enable_video_looping": false,
-        "ff_style": false,
+        "ff_style": true,
         "ff_media_background": "#f0f3f5",
         "ff_accent": "#f96d4b",
         "ff_accent_text": "#ffffff",
-        "ff_sticky_atc": false,
+        "ff_sticky_atc": true,
         "padding_top": 36,
         "padding_bottom": 12
       }
@@ -122,138 +132,28 @@
         "padding_bottom": 0
       }
     },
-    "related-products": {
-      "type": "related-products",
-      "settings": {
-        "heading": "<strong>You may also like</strong>",
-        "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "columns_mobile": "2",
-        "color_scheme": "scheme-1",
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "padding_top": 36,
-        "padding_bottom": 28
-      }
-    },
-    "179665540420116b2e": {
-      "type": "apps",
-      "settings": {
-        "include_margins": true
-      }
-    },
-    "179665543061f74cc4": {
-      "type": "apps",
-      "settings": {
-        "include_margins": true
-      }
-    },
-    "17966554629e7a9568": {
-      "type": "apps",
+    "product_tabs": {
+      "type": "ff-product-tabs",
       "blocks": {
-        "judge_me_reviews_cards_carousel_yUeg6c": {
-          "type": "shopify://apps/judge-me-reviews/blocks/cards_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "disabled": true,
+        "description": {
+          "type": "description",
           "settings": {
-            "show_sample_reviews": true,
-            "reviews_selection": "all",
-            "products": [],
-            "filter_pinned": false,
-            "filter_featured": false,
-            "filter_custom_tags": "",
-            "star_rating": "all",
-            "show_review_media": true,
-            "display_order": "media_first",
-            "no_image_fallback": "review_text_only",
-            "max_reviews": 20,
-            "review_length": "medium",
-            "text_size": "medium",
-            "image_ratio": "1",
-            "reviews_shown": 4,
-            "show_reviewer_name": true,
-            "show_product_name": true,
-            "hide_arrows_mobile": true,
-            "arrows_position": "sides",
-            "max_width": 1100,
-            "corner_styling": "soft",
-            "header_text_color": "#000000",
-            "text_color": "#000000",
-            "card_color": "#f9f9f9",
-            "stars_color": "",
-            "arrows_color": "#000000",
-            "transition_speed": 5,
-            "header_text": "Customers are saying",
-            "show_average_rating": true,
-            "rating_display": "default"
+            "heading": "Description"
           }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_cards_carousel_yUeg6c"
-      ],
-      "settings": {
-        "include_margins": true
-      }
-    },
-    "17966554967fc4381e": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_review_snippet_widget_y7Ygyn": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_snippet_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "disabled": true,
+        },
+        "size_guide": {
+          "type": "size_guide",
           "settings": {
-            "reviews_selection": "auto",
-            "products": [],
-            "filter_pinned": false,
-            "filter_featured": false,
-            "filter_custom_tags": "",
-            "min_star_rating": "inherit",
-            "show_review_media": true,
-            "max_reviews": 5,
-            "review_length": "medium",
-            "text_size": "medium",
-            "max_width": 1100,
-            "max_image_size": "small",
-            "arrows_visibility": "always_shown",
-            "transition_speed": 5,
-            "corner_styling": "inherit",
-            "text_color": "",
-            "card_color": "",
-            "stars_color": "",
-            "arrows_color": "",
-            "arrows_background_color": ""
+            "heading": "Size guide"
           }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_snippet_widget_y7Ygyn"
-      ],
-      "settings": {
-        "include_margins": true
-      }
-    },
-    "17966555154cb07b49": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_verified_badge_nEKJzW": {
-          "type": "shopify://apps/judge-me-reviews/blocks/verified_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_verified_badge_nEKJzW"
-      ],
-      "settings": {
-        "include_margins": true
-      }
-    },
-    "1796655589e9e7ea6a": {
-      "type": "apps",
-      "blocks": {
+        },
+        "shipping": {
+          "type": "content",
+          "settings": {
+            "heading": "Shipping & returns",
+            "content": "<p>We ship within Canada. Orders are processed in 3–5 business days, and standard delivery usually takes 2–8 business days after shipment.</p><ul><li><strong>Free standard shipping</strong> on Canadian orders of CAD $50 or more.</li><li><strong>Free local pickup</strong> in the St. Clair area of Toronto.</li><li><strong>Returns:</strong> eligible items can be returned within 14 days of delivery. Personalized and custom items are final sale.</li></ul><p><a href=\"/pages/shipping-information\" title=\"Shipping Information\">Shipping information</a> · <a href=\"/pages/return-exchange\" title=\"Return &amp; Exchange\">Return &amp; Exchange</a></p>"
+          }
+        },
         "judge_me_reviews_review_widget_CFqUdz": {
           "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
           "settings": {
@@ -265,10 +165,34 @@
         }
       },
       "block_order": [
+        "description",
+        "size_guide",
+        "shipping",
         "judge_me_reviews_review_widget_CFqUdz"
       ],
       "settings": {
-        "include_margins": true
+        "app_heading": "Reviews",
+        "tab_background": "#f0f3f5",
+        "active_background": "#121212",
+        "active_text": "#ffffff",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "complete_the_look": {
+      "type": "ff-complete-the-look",
+      "settings": {
+        "heading": "Complete the look",
+        "heading_size": "h2",
+        "show_related": true,
+        "related_heading": "You may also like",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "media_background": "#f0f3f5",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "feature_highlights_YyP3VX": {
@@ -344,13 +268,8 @@
   "order": [
     "main",
     "disclosures",
-    "related-products",
-    "179665540420116b2e",
-    "179665543061f74cc4",
-    "17966554629e7a9568",
-    "17966554967fc4381e",
-    "17966555154cb07b49",
-    "1796655589e9e7ea6a",
+    "product_tabs",
+    "complete_the_look",
     "feature_highlights_YyP3VX"
   ]
 }
