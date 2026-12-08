@@ -90,11 +90,12 @@
         "enable_video_looping": false,
         "ff_style": true,
         "ff_media_background": "#f0f3f5",
-        "ff_accent": "#f96d4b",
+        "ff_accent": "#f71414",
         "ff_accent_text": "#ffffff",
         "ff_sticky_atc": true,
         "padding_top": 36,
-        "padding_bottom": 12
+        "padding_bottom": 12,
+        "ff_thumbnails_position": "left"
       }
     },
     "disclosures": {

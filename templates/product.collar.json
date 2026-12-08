@@ -45,16 +45,29 @@
             "show_gift_card_recipient": false
           }
         },
-        "builder_link": {
-          "type": "ff_builder_link",
-          "settings": {
-            "text": "Add your pet's name in the builder",
-            "link": ""
-          }
-        },
         "description": {
           "type": "description",
           "settings": {}
+        },
+        "name_letters": {
+          "type": "ff_name_letters",
+          "settings": {
+            "collection": "letter-charms-for-pet-collars",
+            "heading": "Add your pet's name",
+            "optional_label": "Optional",
+            "text": "Snap-on letter charms, [price] each. Tap a letter to change its colour.",
+            "placeholder": "Type your pet's name",
+            "max_chars": 12,
+            "color_label": "Colour for letter {position} ({letter})",
+            "tile_label": "Letter {position}, {letter}, {color}",
+            "apply_all_label": "Use this colour for every letter",
+            "summary": "Letter charms: {count} · {price}",
+            "missing_message": "We don't have a charm for {letters} yet, so it's left out.",
+            "clear_label": "Clear name",
+            "name_property": "Name",
+            "layout_property": "Letter colours",
+            "remove_label": "Remove name"
+          }
         }
       },
       "block_order": [
@@ -62,9 +75,9 @@
         "title",
         "price",
         "variant_picker",
+        "name_letters",
         "quantity_selector",
         "buy_buttons",
-        "builder_link",
         "description"
       ],
       "settings": {
@@ -81,11 +94,12 @@
         "enable_video_looping": false,
         "ff_style": true,
         "ff_media_background": "#f0f3f5",
-        "ff_accent": "#f96d4b",
+        "ff_accent": "#f71414",
         "ff_accent_text": "#ffffff",
         "ff_sticky_atc": true,
         "padding_top": 36,
-        "padding_bottom": 12
+        "padding_bottom": 12,
+        "ff_thumbnails_position": "left"
       }
     },
     "disclosures": {

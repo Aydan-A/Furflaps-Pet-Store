@@ -122,6 +122,18 @@
   .ff-pdp--thumbs-left .ff-gallery--with-thumbs > .thumbnail-slider {
     grid-column: 1;
   }
+
+  /* The gallery is held to the viewport's height, so on most screens it is
+     narrower than its column. Centred, that left a wide gap between the
+     image and the info; it sits against the info column instead, and the
+     spare width goes to the page margin. */
+  .ff-pdp--thumbs-left .ff-gallery {
+    margin-inline: auto 0;
+  }
+
+  .ff-pdp--thumbs-left .product__info-wrapper {
+    padding-left: 4rem;
+  }
 }
 
 .ff-pdp .thumbnail-list {

@@ -20,6 +20,7 @@
   assign letter_products = block.settings.collection.products
   assign field_id = 'FfName-' | append: section.id
   assign label_id = 'FfNameColorLabel-' | append: section.id
+  assign body_id = 'FfNameBody-' | append: section.id
   assign palette_done = false
   assign letter_price = nil
 
@@ -120,52 +121,72 @@
     data-summary="{{ block.settings.summary | escape }}"
     {{ block.shopify_attributes }}
   >
-    <div class="ff-name__head">
-      <label class="ff-name__title" for="{{ field_id }}">{{ block.settings.heading | escape }}</label>
+    {%- comment -%}
+      Closed until the customer asks for a name, so leaving the letters out is
+      the default. Closing it again, or Remove name, takes the letters out.
+    {%- endcomment -%}
+    <button
+      class="ff-name__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="{{ body_id }}"
+      data-name-toggle
+    >
+      <span class="ff-name__title">{{ block.settings.heading | escape }}</span>
       {%- if block.settings.optional_label != blank -%}
         <span class="ff-name__optional">{{ block.settings.optional_label | escape }}</span>
       {%- endif -%}
-    </div>
-    {%- if block.settings.text != blank -%}
-      {%- assign letter_price_text = letter_price | money -%}
-      <p class="ff-name__text">
-        {{- block.settings.text | escape | replace: '[price]', letter_price_text -}}
-      </p>
-    {%- endif -%}
+      <span class="ff-name__icon" aria-hidden="true"></span>
+    </button>
 
-    <div class="ff-name__field">
-      <input
-        class="ff-name__input"
-        type="text"
-        id="{{ field_id }}"
-        placeholder="{{ block.settings.placeholder | escape }}"
-        maxlength="{{ block.settings.max_chars }}"
-        autocomplete="off"
-        autocapitalize="characters"
-        spellcheck="false"
-        data-name-input
-      >
-      <button class="ff-name__clear" type="button" data-name-clear hidden>
-        <span class="visually-hidden">{{ block.settings.clear_label | escape }}</span>
-        <svg viewBox="0 0 10 10" aria-hidden="true" focusable="false">
-          <path d="M1 1l8 8M9 1l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-      </button>
-    </div>
-
-    <p class="ff-name__message" role="status" data-name-message hidden></p>
-
-    <div class="ff-name__letters" role="group" aria-label="{{ block.settings.heading | escape }}" data-name-tiles hidden></div>
-
-    <div class="ff-name__colors" data-name-colors hidden>
-      <p class="ff-name__label" id="{{ label_id }}" data-name-label></p>
-      <div class="ff-name__swatches" role="group" aria-labelledby="{{ label_id }}" data-name-swatches></div>
-      {%- if block.settings.apply_all_label != blank -%}
-        <button class="ff-name__all link" type="button" data-name-all>{{ block.settings.apply_all_label | escape }}</button>
+    <div class="ff-name__body" id="{{ body_id }}" data-name-body hidden>
+      {%- if block.settings.text != blank -%}
+        {%- assign letter_price_text = letter_price | money -%}
+        <p class="ff-name__text">
+          {{- block.settings.text | escape | replace: '[price]', letter_price_text -}}
+        </p>
       {%- endif -%}
-    </div>
 
-    <p class="ff-name__summary" aria-live="polite" data-name-summary hidden></p>
+      <div class="ff-name__field">
+        <label class="visually-hidden" for="{{ field_id }}">{{ block.settings.heading | escape }}</label>
+        <input
+          class="ff-name__input"
+          type="text"
+          id="{{ field_id }}"
+          placeholder="{{ block.settings.placeholder | escape }}"
+          maxlength="{{ block.settings.max_chars }}"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          data-name-input
+        >
+        <button class="ff-name__clear" type="button" data-name-clear hidden>
+          <span class="visually-hidden">{{ block.settings.clear_label | escape }}</span>
+          <svg viewBox="0 0 10 10" aria-hidden="true" focusable="false">
+            <path d="M1 1l8 8M9 1l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="ff-name__message" role="status" data-name-message hidden></p>
+
+      <div class="ff-name__letters" role="group" aria-label="{{ block.settings.heading | escape }}" data-name-tiles hidden></div>
+
+      <div class="ff-name__colors" data-name-colors hidden>
+        <p class="ff-name__label" id="{{ label_id }}" data-name-label></p>
+        <div class="ff-name__swatches" role="group" aria-labelledby="{{ label_id }}" data-name-swatches></div>
+        {%- if block.settings.apply_all_label != blank -%}
+          <button class="ff-name__all link" type="button" data-name-all>{{ block.settings.apply_all_label | escape }}</button>
+        {%- endif -%}
+      </div>
+
+      <div class="ff-name__footer">
+        <p class="ff-name__summary" aria-live="polite" data-name-summary></p>
+        <button class="ff-name__remove link" type="button" data-name-remove>
+          {{- block.settings.remove_label | default: 'Remove name' | escape -}}
+        </button>
+      </div>
+    </div>
 
     <script type="application/json" data-name-data>{{ name_data }}</script>
   </ff-name-letters>

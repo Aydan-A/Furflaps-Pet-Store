@@ -4,7 +4,8 @@
  * State is one list of slots, a slot per letter of the typed name:
  *   slots[]  { letter, color }   letter is an entry of the data's letters
  * Every change updates that list and calls render(), the only place that
- * touches the DOM.
+ * touches the DOM. The panel starts closed; closing it, or Remove name, empties
+ * the list, so a closed panel never adds letters.
  *
  * Add to cart: the product form's own submit is caught first. The letters go
  * to the cart in one request, then the form is submitted again untouched, so
@@ -37,6 +38,9 @@ if (!customElements.get('ff-name-letters')) {
         this.palette = data.palette || [];
         this.setColors = data.setColors || {};
 
+        this.toggle = this.querySelector('[data-name-toggle]');
+        this.body = this.querySelector('[data-name-body]');
+        this.removeButton = this.querySelector('[data-name-remove]');
         this.input = this.querySelector('[data-name-input]');
         this.clearButton = this.querySelector('[data-name-clear]');
         this.message = this.querySelector('[data-name-message]');
@@ -67,6 +71,19 @@ if (!customElements.get('ff-name-letters')) {
         );
 
         this.onSubmit = this.onSubmit.bind(this);
+        this.toggle.addEventListener('click', () => {
+          if (this.body.hidden) {
+            this.body.hidden = false;
+            this.render();
+            this.input.focus();
+          } else {
+            this.removeName();
+          }
+        });
+        this.removeButton.addEventListener('click', () => {
+          this.removeName();
+          this.toggle.focus();
+        });
         this.input.addEventListener('input', () => this.onInput());
         this.clearButton.addEventListener('click', () => {
           this.input.value = '';
@@ -143,6 +160,13 @@ if (!customElements.get('ff-name-letters')) {
         this.render();
       }
 
+      removeName() {
+        this.input.value = '';
+        this.onInput();
+        this.body.hidden = true;
+        this.render();
+      }
+
       setColor(value) {
         const slot = this.slots[this.active];
         if (!slot) return;
@@ -170,10 +194,10 @@ if (!customElements.get('ff-name-letters')) {
 
       render() {
         const hasSlots = this.slots.length > 0;
+        this.toggle.setAttribute('aria-expanded', String(!this.body.hidden));
         this.clearButton.hidden = !this.input.value;
         this.tiles.hidden = !hasSlots;
         this.colors.hidden = !hasSlots || !this.palette.length;
-        this.summary.hidden = !hasSlots;
 
         // Tiles are rebuilt only when the letters change, so a tapped tile
         // keeps focus while its colour changes.
@@ -206,7 +230,10 @@ if (!customElements.get('ff-name-letters')) {
           tile.setAttribute('aria-label', this.fill(this.dataset.tileLabel, slot, position));
         });
 
-        if (!hasSlots) return;
+        if (!hasSlots) {
+          this.summary.textContent = '';
+          return;
+        }
 
         const slot = this.slots[this.active];
         this.label.textContent = this.fill(this.dataset.colorLabel, slot, this.active);

@@ -3,25 +3,80 @@
    language. Scoped to .ff-name. */
 
 .ff-name {
-  display: grid;
-  gap: 1.2rem;
+  display: block;
   max-width: 44rem;
-  padding: 1.6rem 1.8rem 1.8rem;
   border-radius: var(--ff-pdp-radius, 1.6rem);
   background: var(--ff-pdp-media-bg, #f0f3f5);
 }
 
-.ff-name__head {
+/* Closed, the panel is one row: the heading, "Optional" and a plus. */
+.ff-name__toggle {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   gap: 1rem;
+  width: 100%;
+  min-height: 5.6rem;
+  padding: 1.2rem 1.4rem 1.2rem 1.8rem;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: rgb(var(--color-foreground));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ff-name__toggle:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.2rem;
 }
 
 .ff-name__title {
+  flex: 1 1 auto;
   font-size: 1.6rem;
   font-weight: 600;
-  color: rgb(var(--color-foreground));
+}
+
+/* A plus while closed, a minus while open. */
+.ff-name__icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgb(var(--color-background));
+}
+
+.ff-name__icon::before,
+.ff-name__icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.2rem;
+  height: 0.16rem;
+  border-radius: 0.1rem;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 150ms ease;
+}
+
+.ff-name__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.ff-name__toggle[aria-expanded='true'] .ff-name__icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.ff-name__body {
+  display: grid;
+  gap: 1.2rem;
+  padding: 0 1.8rem 1.8rem;
+}
+
+.ff-name__body[hidden] {
+  display: none;
 }
 
 .ff-name__optional,
@@ -33,7 +88,7 @@
 }
 
 .ff-name__text {
-  margin-top: -0.6rem;
+  margin-top: -0.4rem;
 }
 
 .ff-name__field {
@@ -102,8 +157,7 @@
 
 .ff-name__message[hidden],
 .ff-name__letters[hidden],
-.ff-name__colors[hidden],
-.ff-name__summary[hidden] {
+.ff-name__colors[hidden] {
   display: none;
 }
 
@@ -227,6 +281,14 @@
   cursor: pointer;
 }
 
+.ff-name__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.4rem;
+}
+
 .ff-name__summary {
   margin: 0;
   font-size: 1.4rem;
@@ -234,8 +296,22 @@
   color: rgb(var(--color-foreground));
 }
 
+.ff-name__remove {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.3rem;
+  text-underline-offset: 0.3rem;
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ff-name__tile {
+  .ff-name__tile,
+  .ff-name__icon::before,
+  .ff-name__icon::after {
     transition: none;
   }
 }

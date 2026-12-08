@@ -95,7 +95,8 @@
             "missing_message": "We don't have a charm for {letters} yet, so it's left out.",
             "clear_label": "Clear name",
             "name_property": "Name",
-            "layout_property": "Letter colours"
+            "layout_property": "Letter colours",
+            "remove_label": "Remove name"
           }
         }
       },
