@@ -89,7 +89,7 @@
                   {%- capture swatch_style -%}
                     {%- render 'ff-swatch-style', value: value, option: color_option, product: letter_product, variant_photo: true -%}
                   {%- endcapture -%}
-                  { "value": {{ value | json }}, "style": {{ swatch_style | strip | json }} }
+                  { "value": {{ value.name | json }}, "style": {{ swatch_style | strip | json }} }
                   {%- unless forloop.last -%},{%- endunless -%}
                 {%- endfor -%}
               ]
