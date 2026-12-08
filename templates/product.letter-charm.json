@@ -62,11 +62,16 @@
             "icon_3": "paw_print",
             "heading_3": "Mix with icon charms"
           }
+        },
+        "rating": {
+          "type": "ff_rating",
+          "settings": {}
         }
       },
       "block_order": [
         "breadcrumb",
         "title",
+        "rating",
         "price",
         "variant_picker",
         "letters",

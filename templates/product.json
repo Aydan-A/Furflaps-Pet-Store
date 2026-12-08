@@ -22,10 +22,6 @@
           "type": "title",
           "settings": {}
         },
-        "rating": {
-          "type": "rating",
-          "settings": {}
-        },
         "price": {
           "type": "price",
           "settings": {}
@@ -98,6 +94,10 @@
             "layout_property": "Letter colours",
             "remove_label": "Remove name"
           }
+        },
+        "rating": {
+          "type": "ff_rating",
+          "settings": {}
         }
       },
       "block_order": [

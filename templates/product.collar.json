@@ -68,11 +68,16 @@
             "layout_property": "Letter colours",
             "remove_label": "Remove name"
           }
+        },
+        "rating": {
+          "type": "ff_rating",
+          "settings": {}
         }
       },
       "block_order": [
         "breadcrumb",
         "title",
+        "rating",
         "price",
         "variant_picker",
         "name_letters",

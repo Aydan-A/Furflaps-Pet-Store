@@ -721,6 +721,45 @@
                   {% render 'ff-breadcrumb', product: product, block: block %}
                 {%- when 'ff_letter_switcher' -%}
                   {% render 'ff-letter-switcher', product: product, block: block %}
+                {%- when 'ff_rating' -%}
+                  {%- comment -%}
+                    Dawn's rating, shown even before a product has a review:
+                    five empty stars and (0) until the reviews app fills in
+                    the product's reviews.rating metafields.
+                  {%- endcomment -%}
+                  {%- liquid
+                    assign ff_rating = product.metafields.reviews.rating.value
+                    assign ff_rating_value = ff_rating.rating | default: 0
+                    assign ff_rating_max = ff_rating.scale_max | default: 5
+                    assign ff_rating_count = product.metafields.reviews.rating_count.value | default: 0
+                    assign ff_rating_decimal = 0
+                    assign ff_decimal = ff_rating_value | modulo: 1
+                    if ff_decimal >= 0.3 and ff_decimal <= 0.7
+                      assign ff_rating_decimal = 0.5
+                    elsif ff_decimal > 0.7
+                      assign ff_rating_decimal = 1
+                    endif
+                  -%}
+                  <div class="rating-wrapper ff-rating" {{ block.shopify_attributes }}>
+                    <div
+                      class="rating"
+                      role="img"
+                      aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: ff_rating_value, rating_max: ff_rating_max }}"
+                    >
+                      <span
+                        aria-hidden="true"
+                        class="rating-star"
+                        style="--rating: {{ ff_rating_value | floor }}; --rating-max: {{ ff_rating_max }}; --rating-decimal: {{ ff_rating_decimal }};"
+                      ></span>
+                    </div>
+                    <p class="rating-count caption">
+                      <span aria-hidden="true">({{ ff_rating_count }})</span>
+                      <span class="visually-hidden">
+                        {{- ff_rating_count }}
+                        {{ 'accessibility.total_reviews' | t -}}
+                      </span>
+                    </p>
+                  </div>
                 {%- when 'ff_name_letters' -%}
                   {% render 'ff-name-letters', product: product, block: block, section: section %}
                 {%- when 'ff_builder_link' -%}
@@ -2232,6 +2271,17 @@
           "id": "collection",
           "label": "Letters collection",
           "info": "Leave empty to use the product's collection whose handle contains letter. Each tile shows the part of the title before ' - '."
+        }
+      ]
+    },
+    {
+      "type": "ff_rating",
+      "name": "Furflaps star rating",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Stars from the product's reviews.rating metafields, which the reviews app fills in. Products without a review yet show five empty stars and (0)."
         }
       ]
     },

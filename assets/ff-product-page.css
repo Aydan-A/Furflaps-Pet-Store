@@ -205,6 +205,23 @@
   background: var(--ff-pdp-media-bg);
 }
 
+/* Star rating: the empty stars a shade darker than Dawn's, so five empty
+   stars still read as stars before the first review. */
+.ff-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ff-rating .rating-star::before {
+  background: linear-gradient(
+    90deg,
+    var(--color-rating-star) var(--percent),
+    rgba(var(--color-foreground), 0.25) var(--percent)
+  );
+  -webkit-background-clip: text;
+}
+
 /* --------------------------------------------------------------------------
    Breadcrumb
    -------------------------------------------------------------------------- */
