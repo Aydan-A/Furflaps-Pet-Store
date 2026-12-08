@@ -1,23 +1,318 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "intro": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Frequently asked questions",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Got a question about your pet's new look? Here are the answers we're asked most often.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
       "settings": {
-        "padding_top": 28,
-        "padding_bottom": 28
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 20
+      }
+    },
+    "products": {
+      "type": "collapsible-content",
+      "blocks": {
+        "products_q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I personalize my pet's collar?",
+            "icon": "star",
+            "row_content": "<p>Pick a collar in your favourite colour, add letter charms to spell your pet's name, then finish with a fun icon charm. You can build it step by step with our Pick – Pair – Play builder on the homepage.</p>"
+          }
+        },
+        "products_q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are your collars for dogs or cats?",
+            "icon": "paw_print",
+            "row_content": "<p>Both! Our personalized collars are made for dogs and cats.</p>"
+          }
+        },
+        "products_q3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What are the collars made of?",
+            "icon": "check_mark",
+            "row_content": "<p>Our collars have durable silicone straps with an adjustable buckle and multiple size holes, so it's easy to set the right fit for your pet.</p>"
+          }
+        },
+        "products_q4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Which colours are available?",
+            "icon": "heart",
+            "row_content": "<p>Collars and letter charms come in Sky Blue, Butter Yellow, Mint Green and Lilac. Mix and match colours to create a look that's uniquely theirs.</p>"
+          }
+        },
+        "products_q5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What size should I choose?",
+            "icon": "ruler",
+            "row_content": "<p>Our collars come in Small, Medium and Large. Not sure which size fits? Email us your pet's neck measurement at <a href=\"mailto:furflaps@gmail.com\" title=\"mailto:furflaps@gmail.com\">furflaps@gmail.com</a> and we'll help you choose.</p>"
+          }
+        },
+        "products_q6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is a Walk Set?",
+            "icon": "paw_print",
+            "row_content": "<p>A Walk Set pairs a personalized collar with a coordinating leash, so your pet is ready for walks in matching style.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "products_q1",
+        "products_q2",
+        "products_q3",
+        "products_q4",
+        "products_q5",
+        "products_q6"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Products & Personalization",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "orders": {
+      "type": "collapsible-content",
+      "blocks": {
+        "orders_q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I change or cancel my order?",
+            "icon": "clipboard",
+            "row_content": "<p>Orders can be cancelled before they ship, where possible. Personalized orders can only be cancelled before customization begins. Contact us at <a href=\"mailto:furflaps@gmail.com\" title=\"mailto:furflaps@gmail.com\">furflaps@gmail.com</a> as soon as possible.</p>"
+          }
+        },
+        "orders_q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "I entered the wrong shipping address. What should I do?",
+            "icon": "map_pin",
+            "row_content": "<p>Email us right away at <a href=\"mailto:furflaps@gmail.com\" title=\"mailto:furflaps@gmail.com\">furflaps@gmail.com</a>. We'll do our best to update it before your order ships, but changes can't be guaranteed once processing has started.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "orders_q1",
+        "orders_q2"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Orders",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "shipping": {
+      "type": "collapsible-content",
+      "blocks": {
+        "shipping_q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Where do you ship?",
+            "icon": "map_pin",
+            "row_content": "<p>We currently ship within Canada only.</p>"
+          }
+        },
+        "shipping_q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long will my order take?",
+            "icon": "stopwatch",
+            "row_content": "<p>Orders are usually processed within 3–5 business days. After shipping, standard delivery typically takes 2–8 business days, depending on your location.</p>"
+          }
+        },
+        "shipping_q3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer free shipping?",
+            "icon": "price_tag",
+            "row_content": "<p>Yes! Standard shipping is free on Canadian orders of CAD $50 or more (after discounts, before taxes). Express shipping options and rates are shown at checkout.</p>"
+          }
+        },
+        "shipping_q4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How can I track my order?",
+            "icon": "truck",
+            "row_content": "<p>Once your order ships, you'll receive a shipping confirmation email with your tracking details.</p>"
+          }
+        },
+        "shipping_q5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I pick up my order in Toronto?",
+            "icon": "box",
+            "row_content": "<p>Yes, free local pickup is available in the St. Clair area of Toronto. We'll email you the pickup details once your order is ready, usually within 1–3 business days.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "shipping_q1",
+        "shipping_q2",
+        "shipping_q3",
+        "shipping_q4",
+        "shipping_q5"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Shipping & Pickup",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "returns": {
+      "type": "collapsible-content",
+      "blocks": {
+        "returns_q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I return my order?",
+            "icon": "return",
+            "row_content": "<p>Eligible items can be returned within 14 days of delivery if they are unused, clean and in their original condition. Please email us before sending anything back.</p>"
+          }
+        },
+        "returns_q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I return a personalized item?",
+            "icon": "lock",
+            "row_content": "<p>Personalized and custom-made items are final sale, unless they arrive damaged, defective or incorrect due to our error.</p>"
+          }
+        },
+        "returns_q3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer exchanges?",
+            "icon": "recycle",
+            "row_content": "<p>We don't offer direct exchanges at this time. You can return an eligible item for a refund and place a new order for the size or colour you prefer.</p>"
+          }
+        },
+        "returns_q4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "My order arrived damaged or incorrect. What should I do?",
+            "icon": "chat_bubble",
+            "row_content": "<p>Email <a href=\"mailto:furflaps@gmail.com\" title=\"mailto:furflaps@gmail.com\">furflaps@gmail.com</a> within 7 days of delivery with your order number and photos, and we'll make it right.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "returns_q1",
+        "returns_q2",
+        "returns_q3",
+        "returns_q4"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Returns & Refunds",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "contact": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Still have questions?",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We're here to help! Send us a message and we'll get back to you.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Contact us",
+            "button_link": "shopify://pages/contact",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 32,
+        "padding_bottom": 52
       }
     }
   },
   "order": [
-    "main"
+    "intro",
+    "products",
+    "orders",
+    "shipping",
+    "returns",
+    "contact"
   ]
 }
