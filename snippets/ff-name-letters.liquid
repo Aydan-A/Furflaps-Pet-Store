@@ -1,0 +1,174 @@
+{% comment %}
+  "Add your pet's name" on the Furflaps product page: the builder's Match it
+  with letters step, sized for the product info column. The customer types a
+  name, each letter becomes a tile wearing its letter charm's photo, and each
+  tile can take its own colour. Add to cart then puts the letters in the cart
+  with the product (see ff-name-letters.js).
+
+  A letter charm carries its letter as a one-character tag ("A" on the A
+  charm), as in the builder.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+  - block: {Object} the ff_name_letters block
+  - section: {Object} the main-product section
+
+  Usage:
+  {% render 'ff-name-letters', product: product, block: block, section: section %}
+{% endcomment %}
+{%- liquid
+  assign letter_products = block.settings.collection.products
+  assign field_id = 'FfName-' | append: section.id
+  assign label_id = 'FfNameColorLabel-' | append: section.id
+  assign palette_done = false
+  assign letter_price = nil
+
+  # The colour of each of this product's variants, so a name's letters can
+  # start in a colour that stands out against the set being bought.
+  assign set_color_index = -1
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'colo'
+      assign set_color_index = option.position | minus: 1
+      break
+    endif
+  endfor
+-%}
+
+{%- if letter_products.size > 0 -%}
+  {{ 'ff-name-letters.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'ff-name-letters.js' | asset_url }}" defer="defer"></script>
+
+  {%- capture name_data -%}
+    {
+      "letters": [
+        {%- assign first_entry = true -%}
+        {%- for letter_product in letter_products limit: 60 -%}
+          {%- liquid
+            assign letter = ''
+            for tag in letter_product.tags
+              if tag.size == 1
+                assign letter = tag | upcase
+                break
+              endif
+            endfor
+
+            assign color_option = letter_product.options_with_values.first
+            for option in letter_product.options_with_values
+              assign option_name = option.name | downcase
+              if option_name contains 'colo'
+                assign color_option = option
+                break
+              endif
+            endfor
+            assign color_index = color_option.position | minus: 1
+          -%}
+          {%- if letter == blank -%}{%- continue -%}{%- endif -%}
+          {%- unless first_entry -%},{%- endunless -%}
+          {%- assign first_entry = false -%}
+          {%- if letter_price == nil -%}{%- assign letter_price = letter_product.price -%}{%- endif -%}
+          {
+            "letter": {{ letter | json }},
+            "variants": [
+              {%- for letter_variant in letter_product.variants -%}
+                {
+                  "id": {{ letter_variant.id }},
+                  "price": {{ letter_variant.price }},
+                  "available": {{ letter_variant.available }},
+                  "color": {{ letter_variant.options[color_index] | json }},
+                  "image": {% if letter_variant.featured_media %}{{ letter_variant.featured_media | image_url: width: 120 | json }}{% else %}null{% endif %}
+                }{%- unless forloop.last -%},{%- endunless -%}
+              {%- endfor -%}
+            ]
+          }
+          {%- unless palette_done -%}
+            {%- assign palette_done = true -%}
+            {%- capture palette_json -%}
+              [
+                {%- for value in color_option.values -%}
+                  {%- capture swatch_style -%}
+                    {%- render 'ff-swatch-style', value: value, option: color_option, product: letter_product, variant_photo: true -%}
+                  {%- endcapture -%}
+                  { "value": {{ value | json }}, "style": {{ swatch_style | strip | json }} }
+                  {%- unless forloop.last -%},{%- endunless -%}
+                {%- endfor -%}
+              ]
+            {%- endcapture -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      ],
+      "palette": {{ palette_json | default: '[]' }},
+      "setColors": {
+        {%- for product_variant in product.variants -%}
+          "{{ product_variant.id }}": {% if set_color_index >= 0 %}{{ product_variant.options[set_color_index] | json }}{% else %}null{% endif %}
+          {%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      }
+    }
+  {%- endcapture -%}
+
+  <ff-name-letters
+    class="ff-name quick-add-hidden"
+    data-form="product-form-{{ section.id }}"
+    data-cart-add-url="{{ routes.cart_add_url }}"
+    data-money-format="{{ shop.money_format | strip_html | escape }}"
+    data-name-property="{{ block.settings.name_property | default: 'Name' | escape }}"
+    data-layout-property="{{ block.settings.layout_property | default: 'Letter colours' | escape }}"
+    data-color-label="{{ block.settings.color_label | escape }}"
+    data-tile-label="{{ block.settings.tile_label | escape }}"
+    data-missing-message="{{ block.settings.missing_message | escape }}"
+    data-summary="{{ block.settings.summary | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <div class="ff-name__head">
+      <label class="ff-name__title" for="{{ field_id }}">{{ block.settings.heading | escape }}</label>
+      {%- if block.settings.optional_label != blank -%}
+        <span class="ff-name__optional">{{ block.settings.optional_label | escape }}</span>
+      {%- endif -%}
+    </div>
+    {%- if block.settings.text != blank -%}
+      {%- assign letter_price_text = letter_price | money -%}
+      <p class="ff-name__text">
+        {{- block.settings.text | escape | replace: '[price]', letter_price_text -}}
+      </p>
+    {%- endif -%}
+
+    <div class="ff-name__field">
+      <input
+        class="ff-name__input"
+        type="text"
+        id="{{ field_id }}"
+        placeholder="{{ block.settings.placeholder | escape }}"
+        maxlength="{{ block.settings.max_chars }}"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        data-name-input
+      >
+      <button class="ff-name__clear" type="button" data-name-clear hidden>
+        <span class="visually-hidden">{{ block.settings.clear_label | escape }}</span>
+        <svg viewBox="0 0 10 10" aria-hidden="true" focusable="false">
+          <path d="M1 1l8 8M9 1l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <p class="ff-name__message" role="status" data-name-message hidden></p>
+
+    <div class="ff-name__letters" role="group" aria-label="{{ block.settings.heading | escape }}" data-name-tiles hidden></div>
+
+    <div class="ff-name__colors" data-name-colors hidden>
+      <p class="ff-name__label" id="{{ label_id }}" data-name-label></p>
+      <div class="ff-name__swatches" role="group" aria-labelledby="{{ label_id }}" data-name-swatches></div>
+      {%- if block.settings.apply_all_label != blank -%}
+        <button class="ff-name__all link" type="button" data-name-all>{{ block.settings.apply_all_label | escape }}</button>
+      {%- endif -%}
+    </div>
+
+    <p class="ff-name__summary" aria-live="polite" data-name-summary hidden></p>
+
+    <script type="application/json" data-name-data>{{ name_data }}</script>
+  </ff-name-letters>
+{%- elsif request.design_mode -%}
+  <p class="ff-name__empty" {{ block.shopify_attributes }}>Choose the letter charms collection for this block.</p>
+{%- endif -%}

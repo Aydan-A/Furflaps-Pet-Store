@@ -109,6 +109,21 @@
   }
 }
 
+/* "Thumbnails: Left of the image" swaps the two columns. */
+@media screen and (min-width: 750px) {
+  .ff-pdp--thumbs-left .ff-gallery--with-thumbs {
+    grid-template-columns: var(--ff-thumbs-width) minmax(0, 1fr);
+  }
+
+  .ff-pdp--thumbs-left .ff-gallery--with-thumbs > [id^='GalleryViewer'] {
+    grid-column: 2;
+  }
+
+  .ff-pdp--thumbs-left .ff-gallery--with-thumbs > .thumbnail-slider {
+    grid-column: 1;
+  }
+}
+
 .ff-pdp .thumbnail-list {
   grid-gap: 0.8rem;
 }

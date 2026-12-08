@@ -100,7 +100,7 @@
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
     <div class="page-width">
-      <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}{% if section.settings.ff_style %} ff-pdp{% endif %}">
+      <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}{% if section.settings.ff_style %} ff-pdp{% if section.settings.ff_thumbnails_position == 'left' %} ff-pdp--thumbs-left{% endif %}{% endif %}">
         <div class="grid__item product__media-wrapper">
           {%- if section.settings.ff_style -%}
             {% render 'ff-product-media-gallery', product: product %}
@@ -721,6 +721,8 @@
                   {% render 'ff-breadcrumb', product: product, block: block %}
                 {%- when 'ff_letter_switcher' -%}
                   {% render 'ff-letter-switcher', product: product, block: block %}
+                {%- when 'ff_name_letters' -%}
+                  {% render 'ff-name-letters', product: product, block: block, section: section %}
                 {%- when 'ff_builder_link' -%}
                   <p class="quick-add-hidden" {{ block.shopify_attributes }}>
                     <a
@@ -2234,6 +2236,101 @@
       ]
     },
     {
+      "type": "ff_name_letters",
+      "name": "Furflaps pet name letters",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Letter charms collection",
+          "info": "Each charm needs its letter as a one-character tag, as in the builder."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Add your pet's name"
+        },
+        {
+          "type": "text",
+          "id": "optional_label",
+          "label": "Optional label",
+          "default": "Optional"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Snap-on letter charms, [price] each. Tap a letter to change its colour.",
+          "info": "[price] shows the price of one letter."
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder",
+          "default": "Type your pet's name"
+        },
+        {
+          "type": "range",
+          "id": "max_chars",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "label": "Maximum characters",
+          "default": 12
+        },
+        {
+          "type": "text",
+          "id": "color_label",
+          "label": "Colour label",
+          "default": "Colour for letter {position} ({letter})"
+        },
+        {
+          "type": "text",
+          "id": "tile_label",
+          "label": "Letter tile label (screen readers)",
+          "default": "Letter {position}, {letter}, {color}"
+        },
+        {
+          "type": "text",
+          "id": "apply_all_label",
+          "label": "Apply to all letters label",
+          "default": "Use this colour for every letter"
+        },
+        {
+          "type": "text",
+          "id": "summary",
+          "label": "Summary",
+          "default": "Letter charms: {count} · {price}"
+        },
+        {
+          "type": "text",
+          "id": "missing_message",
+          "label": "Missing letters message",
+          "default": "We don't have a charm for {letters} yet, so it's left out."
+        },
+        {
+          "type": "text",
+          "id": "clear_label",
+          "label": "Clear button label (screen readers)",
+          "default": "Clear name"
+        },
+        {
+          "type": "text",
+          "id": "name_property",
+          "label": "Cart property for the name",
+          "default": "Name"
+        },
+        {
+          "type": "text",
+          "id": "layout_property",
+          "label": "Cart property for mixed letter colours",
+          "default": "Letter colours"
+        }
+      ]
+    },
+    {
       "type": "ff_builder_link",
       "name": "Furflaps builder link",
       "limit": 1,
@@ -2414,6 +2511,22 @@
       "default": false,
       "label": "Use Furflaps product page style",
       "info": "Rounded image panels and pill buttons. The gallery shows only the selected colour's images: name the colour in each image's alt text, e.g. Letter R charm – Butter Yellow."
+    },
+    {
+      "type": "select",
+      "id": "ff_thumbnails_position",
+      "label": "Thumbnails",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right of the image"
+        },
+        {
+          "value": "left",
+          "label": "Left of the image"
+        }
+      ],
+      "default": "right"
     },
     {
       "type": "color",

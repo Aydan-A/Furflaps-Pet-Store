@@ -54,13 +54,6 @@
             "show_gift_card_recipient": true
           }
         },
-        "builder_link": {
-          "type": "ff_builder_link",
-          "settings": {
-            "text": "Add your pet's name in the builder",
-            "link": ""
-          }
-        },
         "highlights": {
           "type": "icon-with-text",
           "settings": {
@@ -85,6 +78,25 @@
             "image_ratio": "square",
             "enable_quick_add": true
           }
+        },
+        "name_letters": {
+          "type": "ff_name_letters",
+          "settings": {
+            "collection": "letter-charms-for-pet-collars",
+            "heading": "Add your pet's name",
+            "optional_label": "Optional",
+            "text": "Snap-on letter charms, [price] each. Tap a letter to change its colour.",
+            "placeholder": "Type your pet's name",
+            "max_chars": 12,
+            "color_label": "Colour for letter {position} ({letter})",
+            "tile_label": "Letter {position}, {letter}, {color}",
+            "apply_all_label": "Use this colour for every letter",
+            "summary": "Letter charms: {count} · {price}",
+            "missing_message": "We don't have a charm for {letters} yet, so it's left out.",
+            "clear_label": "Clear name",
+            "name_property": "Name",
+            "layout_property": "Letter colours"
+          }
         }
       },
       "block_order": [
@@ -94,9 +106,9 @@
         "price",
         "variant_picker",
         "size_guide_link",
+        "name_letters",
         "quantity_selector",
         "buy_buttons",
-        "builder_link",
         "highlights",
         "complementary_pQQ4XN"
       ],
@@ -114,11 +126,12 @@
         "enable_video_looping": false,
         "ff_style": true,
         "ff_media_background": "#f0f3f5",
-        "ff_accent": "#f96d4b",
+        "ff_accent": "#f71414",
         "ff_accent_text": "#ffffff",
         "ff_sticky_atc": true,
         "padding_top": 36,
-        "padding_bottom": 12
+        "padding_bottom": 12,
+        "ff_thumbnails_position": "left"
       }
     },
     "disclosures": {
@@ -153,22 +166,12 @@
             "heading": "Shipping & returns",
             "content": "<p>We ship within Canada. Orders are processed in 3–5 business days, and standard delivery usually takes 2–8 business days after shipment.</p><ul><li><strong>Free standard shipping</strong> on Canadian orders of CAD $50 or more.</li><li><strong>Free local pickup</strong> in the St. Clair area of Toronto.</li><li><strong>Returns:</strong> eligible items can be returned within 14 days of delivery. Personalized and custom items are final sale.</li></ul><p><a href=\"/pages/shipping-information\" title=\"Shipping Information\">Shipping information</a> · <a href=\"/pages/return-exchange\" title=\"Return &amp; Exchange\">Return &amp; Exchange</a></p>"
           }
-        },
-        "judge_me_reviews_review_widget_CFqUdz": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "real_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "other_products_reviews"
-          }
         }
       },
       "block_order": [
         "description",
         "size_guide",
-        "shipping",
-        "judge_me_reviews_review_widget_CFqUdz"
+        "shipping"
       ],
       "settings": {
         "app_heading": "Reviews",
