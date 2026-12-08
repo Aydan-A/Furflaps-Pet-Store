@@ -15,7 +15,7 @@
         "care": {
           "type": "slide",
           "settings": {
-            "heading": "Made for them. Personalizedby you.",
+            "heading": "Made for them. Personalized by you.",
             "description": "<p>Personalized collars made for cats and dogs, with playful colours, custom names, and a style that's uniquely theirs.</p>",
             "button_label": "Shop Sale",
             "button_link": "shopify://collections/dog-leashes",
@@ -780,7 +780,7 @@
         "mobile_heading_size": 15,
         "text_size": 14,
         "mobile_text_size": 15,
-        "background": "#FAFAFA",
+        "background": "#fafafa",
         "text_color": "#000000",
         "padding_top": 26,
         "padding_bottom": 26,
