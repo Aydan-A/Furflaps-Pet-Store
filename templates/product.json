@@ -270,6 +270,75 @@
       "settings": {
         "include_margins": true
       }
+    },
+    "feature_highlights_YyP3VX": {
+      "type": "feature-highlights",
+      "blocks": {
+        "highlight_nEBTjx": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/08_Dog.svg",
+            "title": "<strong>As Unique As Your Pet</strong>",
+            "text": "<p>Their name, their style, their very own collar.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "highlight_3wkmeT": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/14_Paw_Print.svg",
+            "title": "<strong>Comfort Comes First</strong>",
+            "text": "<p>Soft, lightweight comfort for every little adventure.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "highlight_TjMjXH": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/13_Pet_Adoption.svg",
+            "title": "<strong>Shipped from Canada 🇨🇦</strong>",
+            "text": "<p>Packed with care and shipped right here in Canada.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "highlight_nEBTjx",
+        "highlight_3wkmeT",
+        "highlight_TjMjXH"
+      ],
+      "name": "Feature highlights",
+      "settings": {
+        "heading": "",
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "alignment": "center",
+        "column_gap": 0,
+        "mobile_gap": 40,
+        "image_size": 80,
+        "mobile_image_size": 60,
+        "image_spacing": 18,
+        "heading_size": 18,
+        "mobile_heading_size": 15,
+        "text_size": 14,
+        "mobile_text_size": 15,
+        "background": "#fafafa",
+        "text_color": "#000000",
+        "padding_top": 26,
+        "padding_bottom": 26,
+        "padding_inline": 40,
+        "mobile_padding_top": 68,
+        "mobile_padding_bottom": 46,
+        "mobile_padding_inline": 30,
+        "show_on_desktop": true,
+        "show_on_mobile": true
+      }
     }
   },
   "order": [
@@ -281,6 +350,7 @@
     "17966554629e7a9568",
     "17966554967fc4381e",
     "17966555154cb07b49",
-    "1796655589e9e7ea6a"
+    "1796655589e9e7ea6a",
+    "feature_highlights_YyP3VX"
   ]
 }
