@@ -157,7 +157,7 @@
           "settings": {
             "letter": "M",
             "name": "Medium",
-            "width_cm": 2,
+            "width_cm": 1.9,
             "neck_min": 31,
             "neck_max": 50
           }
