@@ -12,14 +12,14 @@
     "sg_hero": {
       "type": "ff-size-guide-hero",
       "settings": {
-        "eyebrow": "",
-        "heading": "Size guide",
+        "eyebrow": "FURFLAPS",
+        "heading": "SIZE GUIDE",
         "intro": "",
         "photo_1": "shopify://shop_images/dog-neck-measurement_png_93f4f1eb-6cc8-4284-bf94-65926bc4a813.avif",
         "background": "#F2F2F2",
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
-        "padding_top": 40,
+        "padding_top": 24,
         "padding_bottom": 24,
         "mobile_padding_top": 32,
         "mobile_padding_bottom": 24,
