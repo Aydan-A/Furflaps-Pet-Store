@@ -30,6 +30,8 @@
             "illustration": "fingers",
             "image": "shopify://shop_images/images-11.jpg",
             "image_fit": "contain",
+            "image_position": "center",
+            "image_bg": "",
             "heading": "Two-finger check",
             "text": "Keep it snug but comfortable: you should be able to slide two fingers between the tape and your pet’s neck."
           }
@@ -38,7 +40,10 @@
           "type": "step",
           "settings": {
             "illustration": "ruler",
+            "image": "shopify://shop_images/dog-neck-measurement_png.avif",
             "image_fit": "contain",
+            "image_position": "center",
+            "image_bg": "",
             "heading": "Match your number",
             "text": "Choose the size whose neck range includes your number. Fits two? Pick the one where you sit closer to the middle."
           }
