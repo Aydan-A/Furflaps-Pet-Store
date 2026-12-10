@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "size_guide": {
@@ -35,7 +44,7 @@
             "width_cm": 1.5,
             "neck_min": 26,
             "neck_max": 42,
-            "strip_color": "#87CEEB"
+            "strip_color": "#87ceeb"
           }
         },
         "size_m": {
@@ -46,7 +55,7 @@
             "width_cm": 2,
             "neck_min": 31,
             "neck_max": 50,
-            "strip_color": "#FFE15A"
+            "strip_color": "#ffe15a"
           }
         },
         "size_l": {
@@ -57,11 +66,18 @@
             "width_cm": 2.5,
             "neck_min": 38,
             "neck_max": 60,
-            "strip_color": "#98E4C1"
+            "strip_color": "#98e4c1"
           }
         }
       },
-      "block_order": ["step_tape", "step_fingers", "step_match", "size_s", "size_m", "size_l"],
+      "block_order": [
+        "step_tape",
+        "step_fingers",
+        "step_match",
+        "size_s",
+        "size_m",
+        "size_l"
+      ],
       "settings": {
         "eyebrow": "Furflaps fit guide",
         "heading": "Size guide",
@@ -82,7 +98,79 @@
         "good_heading": "Good to know",
         "good_points": "Check the fit every now and then, especially for growing puppies and kittens.\nThe buckle has several holes, so each size adjusts across its whole range."
       }
+    },
+    "feature_highlights_CUNtit": {
+      "type": "feature-highlights",
+      "blocks": {
+        "highlight_GDFnYF": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/08_Dog.svg",
+            "title": "<strong>As Unique As Your Pet</strong>",
+            "text": "<p>Their name, their style, their very own collar.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "highlight_bPVFWq": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/14_Paw_Print.svg",
+            "title": "<strong>Comfort Comes First</strong>",
+            "text": "<p>Soft, lightweight comfort for every little adventure.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "highlight_Td9QHf": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/13_Pet_Adoption.svg",
+            "title": "<strong>Shipped from Canada 🇨🇦</strong>",
+            "text": "<p>Packed with care and shipped right here in Canada.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "highlight_GDFnYF",
+        "highlight_bPVFWq",
+        "highlight_Td9QHf"
+      ],
+      "name": "Feature highlights",
+      "settings": {
+        "heading": "",
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "alignment": "center",
+        "column_gap": 0,
+        "mobile_gap": 40,
+        "image_size": 80,
+        "mobile_image_size": 60,
+        "image_spacing": 18,
+        "heading_size": 18,
+        "mobile_heading_size": 15,
+        "text_size": 14,
+        "mobile_text_size": 15,
+        "background": "#fafafa",
+        "text_color": "#000000",
+        "padding_top": 26,
+        "padding_bottom": 26,
+        "padding_inline": 40,
+        "mobile_padding_top": 68,
+        "mobile_padding_bottom": 46,
+        "mobile_padding_inline": 30,
+        "show_on_desktop": true,
+        "show_on_mobile": true
+      }
     }
   },
-  "order": ["size_guide"]
+  "order": [
+    "size_guide",
+    "feature_highlights_CUNtit"
+  ]
 }
