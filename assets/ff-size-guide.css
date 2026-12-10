@@ -343,9 +343,13 @@
 
 .ff-sg__table th,
 .ff-sg__table td {
-  padding: 16px 20px;
+  padding: 14px 12px;
   border-bottom: 1px solid var(--sg-border);
   vertical-align: middle;
+}
+
+.ff-sg__table td {
+  white-space: nowrap;
 }
 
 .ff-sg__table tbody tr:last-child th,
@@ -520,5 +524,10 @@
 
   .ff-sg__block {
     gap: 20px;
+  }
+
+  .ff-sg__table th,
+  .ff-sg__table td {
+    padding: 16px 20px;
   }
 }
