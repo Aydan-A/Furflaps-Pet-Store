@@ -9,7 +9,103 @@
 {% endcomment %}
 {{ 'ff-size-guide.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'ff-size-guide.js' | asset_url }}" defer="defer"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&display=swap">
+{%- if section.settings.heading_font_source == 'bricolage' -%}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+{%- endif -%}
+
+{%- liquid
+  assign st = section.settings
+  if st.heading_font_source == 'bricolage'
+    assign display_family = "'Bricolage Grotesque', sans-serif"
+    assign display_weight = st.heading_weight
+    assign display_stretch = st.heading_stretch | append: '%'
+  else
+    assign display_family = st.heading_font.family | append: ', ' | append: st.heading_font.fallback_families
+    assign display_weight = st.heading_font.weight
+    assign display_stretch = 'normal'
+  endif
+  if st.body_font_source == 'custom'
+    assign body_family = st.body_font.family | append: ', ' | append: st.body_font.fallback_families
+  else
+    assign body_family = 'var(--font-body-family)'
+  endif
+  assign label_family = st.label_font.family | append: ', ' | append: st.label_font.fallback_families
+-%}
+
+{%- style -%}
+  {{ st.label_font | font_face: font_display: 'swap' }}
+  {%- if st.heading_font_source == 'custom' %}
+    {{ st.heading_font | font_face: font_display: 'swap' }}
+  {%- endif %}
+  {%- if st.body_font_source == 'custom' %}
+    {{ st.body_font | font_face: font_display: 'swap' }}
+    {{ st.body_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {%- endif %}
+
+  #FfSizeGuide-{{ section.id }} {
+    --sg-dark-bg: {{ st.dark_bg }};
+    --sg-dark-text: {{ st.dark_text }};
+    --sg-dark-label: {{ st.dark_label }};
+    --sg-finder-bg: {{ st.finder_bg }};
+    --sg-finder-text: {{ st.finder_text_color }};
+    --sg-input-bg: {{ st.input_bg }};
+    --sg-input-text: {{ st.input_text }};
+    --sg-light-bg: {{ st.light_bg }};
+    --sg-light-text: {{ st.light_text }};
+    --sg-accent: {{ st.accent }};
+    --sg-accent-text: {{ st.accent_text }};
+    --sg-step-bg: {{ st.step_bg }};
+    --sg-step-border: {{ st.step_border }};
+    --sg-art-bg: {{ st.art_bg }};
+    --sg-art-line: {{ st.art_line }};
+    --sg-card-bg: {{ st.card_bg }};
+    --sg-card-text: {{ st.card_text }};
+    --sg-fit-bg: {{ st.fit_bg }};
+    --sg-badge-bg: {{ st.badge_bg }};
+    --sg-badge-text: {{ st.badge_text }};
+    --sg-track: {{ st.track }};
+    --sg-range: {{ st.range }};
+    --sg-button-bg: {{ st.button_bg }};
+    --sg-button-text: {{ st.button_text }};
+    --sg-button-hover-bg: {{ st.button_hover_bg }};
+    --sg-button-hover-text: {{ st.button_hover_text }};
+    --sg-photo-frame: {{ st.photo_frame }};
+    --sg-display: {{ display_family }};
+    --sg-display-weight: {{ display_weight }};
+    --sg-display-stretch: {{ display_stretch }};
+    --sg-heading-case: {{ st.heading_case }};
+    --sg-label: {{ label_family }};
+    --sg-label-weight: {{ st.label_font.weight }};
+    --sg-body: {{ body_family }};
+    --sg-width: {{ st.content_width }}px;
+    --sg-pad: {{ st.mobile_padding }}px;
+    --sg-pad-small: {{ st.mobile_padding_small }}px;
+    --sg-title-min: {{ st.mobile_title_size }}px;
+    --sg-title-max: {{ st.title_size }}px;
+    --sg-h2-min: {{ st.mobile_heading_size }}px;
+    --sg-h2-max: {{ st.heading_size }}px;
+    --sg-step-title: {{ st.step_title_size }}px;
+    --sg-body-size: {{ st.mobile_body_size }}px;
+    --sg-label-size: {{ st.label_size }}px;
+    --sg-letter: {{ st.mobile_letter_size }}px;
+    --sg-neck: {{ st.mobile_neck_size }}px;
+    --sg-photo-width: {{ st.photo_width }}px;
+    --sg-art-height: {{ st.art_height }}px;
+    --sg-step-radius: {{ st.step_radius }}px;
+    --sg-card-radius: {{ st.card_radius }}px;
+    --sg-button-radius: {{ st.button_radius }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #FfSizeGuide-{{ section.id }} {
+      --sg-pad: {{ st.padding }}px;
+      --sg-pad-small: {{ st.padding_small }}px;
+      --sg-body-size: {{ st.body_size }}px;
+      --sg-letter: {{ st.letter_size }}px;
+      --sg-neck: {{ st.neck_size }}px;
+    }
+  }
+{%- endstyle -%}
 
 {%- liquid
   # The range bars share one scale: a little below the smallest size and
@@ -46,7 +142,7 @@
   assign good_points = section.settings.good_points | newline_to_br | split: '<br />'
 -%}
 
-<ff-size-guide class="ff-sg" data-unit="cm">
+<ff-size-guide id="FfSizeGuide-{{ section.id }}" class="ff-sg" data-unit="cm">
   <section class="ff-sg__band ff-sg__band--black ff-sg__hero">
     <div class="ff-sg__inner">
       <div class="ff-sg__hero-row">
@@ -80,6 +176,7 @@
     </div>
   </section>
 
+  {%- if section.settings.show_finder -%}
   <section class="ff-sg__band ff-sg__band--red" aria-labelledby="FfSgFinder-{{ section.id }}">
     <div class="ff-sg__inner ff-sg__finder">
       <div class="ff-sg__finder-copy">
@@ -115,7 +212,9 @@
       </div>
     </div>
   </section>
+  {%- endif -%}
 
+  {%- if section.settings.show_measure -%}
   <section class="ff-sg__band ff-sg__band--cream" aria-labelledby="FfSgMeasure-{{ section.id }}">
     <div class="ff-sg__inner ff-sg__stack">
       <h2 id="FfSgMeasure-{{ section.id }}" class="ff-sg__h2">{{ section.settings.measure_heading | escape }}</h2>
@@ -125,7 +224,15 @@
           {%- if block.type != 'step' -%}{%- continue -%}{%- endif -%}
           {%- assign step_number = step_number | plus: 1 -%}
           <li class="ff-sg__step" {{ block.shopify_attributes }}>
-            {%- if block.settings.illustration != 'none' -%}
+            {%- if block.settings.image != blank -%}
+              <div class="ff-sg__art" style="--sg-art-fit: {{ block.settings.image_fit }};">
+                {{
+                  block.settings.image
+                  | image_url: width: 900
+                  | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 400px, 90vw', widths: '300, 450, 600, 900'
+                }}
+              </div>
+            {%- elsif block.settings.illustration != 'none' -%}
               <div class="ff-sg__art" aria-hidden="true">
                 {%- case block.settings.illustration -%}
                   {%- when 'tape' -%}
@@ -145,7 +252,9 @@
       </ol>
     </div>
   </section>
+  {%- endif -%}
 
+  {%- if section.settings.show_sizes -%}
   <section class="ff-sg__band ff-sg__band--black" aria-labelledby="FfSgSizes-{{ section.id }}">
     <div class="ff-sg__inner ff-sg__stack">
       <h2 id="FfSgSizes-{{ section.id }}" class="ff-sg__h2">{{ section.settings.sizes_heading | escape }}</h2>
@@ -210,7 +319,9 @@
       </ul>
     </div>
   </section>
+  {%- endif -%}
 
+  {%- if section.settings.show_leash -%}
   <section class="ff-sg__band ff-sg__band--black ff-sg__leash" aria-labelledby="FfSgLeash-{{ section.id }}">
     <div class="ff-sg__inner ff-sg__leash-row">
       <div>
@@ -221,7 +332,9 @@
       <svg class="ff-sg__leash-art" viewBox="0 0 600 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="50" cy="34" rx="40" ry="22"/><path d="M90 34 H540"/><rect class="ff-sg__art-accent" x="540" y="24" width="40" height="20" rx="6"/><path d="M10 72 H580 M10 64 v16 M580 64 v16" stroke-width="2"/></svg>
     </div>
   </section>
+  {%- endif -%}
 
+  {%- if section.settings.show_help -%}
   <section class="ff-sg__band ff-sg__band--cream" aria-labelledby="FfSgHelp-{{ section.id }}">
     <div class="ff-sg__inner ff-sg__help">
       <div class="ff-sg__help-main">
@@ -246,6 +359,7 @@
       {%- endif -%}
     </div>
   </section>
+  {%- endif -%}
 </ff-size-guide>
 
 {% schema %}
@@ -254,7 +368,9 @@
   "tag": "div",
   "class": "ff-size-guide-section",
   "enabled_on": {
-    "templates": ["page"]
+    "templates": [
+      "page"
+    ]
   },
   "settings": [
     {
@@ -393,6 +509,560 @@
       "label": "Tips",
       "info": "One tip per line.",
       "default": "Check the fit every now and then, especially for growing puppies and kittens."
+    },
+    {
+      "type": "header",
+      "content": "Show sections"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_finder",
+      "label": "Show size finder",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_measure",
+      "label": "Show how to measure",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sizes",
+      "label": "Show collar sizes",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_leash",
+      "label": "Show leash",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_help",
+      "label": "Show help and tips",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Fonts"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_source",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "bricolage",
+          "label": "Bricolage Grotesque (footer wordmark)"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "bricolage"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font from the library",
+      "info": "Used when \"Choose from the font library\" is selected.",
+      "default": "archivo_black_n4"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Bricolage weight",
+      "options": [
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "800"
+    },
+    {
+      "type": "range",
+      "id": "heading_stretch",
+      "label": "Bricolage width",
+      "min": 75,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 75
+    },
+    {
+      "type": "select",
+      "id": "heading_case",
+      "label": "Heading letters",
+      "options": [
+        {
+          "value": "uppercase",
+          "label": "All capitals"
+        },
+        {
+          "value": "none",
+          "label": "As typed"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "font_picker",
+      "id": "label_font",
+      "label": "Label and button font",
+      "default": "archivo_n8"
+    },
+    {
+      "type": "select",
+      "id": "body_font_source",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme body font"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font from the library",
+      "info": "Used when \"Choose from the font library\" is selected.",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "header",
+      "content": "Text sizes"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Page title",
+      "min": 60,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "mobile_title_size",
+      "label": "Page title on mobile",
+      "min": 40,
+      "max": 140,
+      "step": 2,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Section headings",
+      "min": 32,
+      "max": 140,
+      "step": 2,
+      "unit": "px",
+      "default": 104
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Section headings on mobile",
+      "min": 24,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "step_title_size",
+      "label": "Step titles",
+      "min": 16,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_body_size",
+      "label": "Body text on mobile",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Small labels",
+      "min": 9,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "letter_size",
+      "label": "Size letter (S, M, L)",
+      "min": 48,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "mobile_letter_size",
+      "label": "Size letter on mobile",
+      "min": 48,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "neck_size",
+      "label": "Neck range",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "mobile_neck_size",
+      "label": "Neck range on mobile",
+      "min": 20,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 960,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1300
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Space above and below each band",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Space above and below each band on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_small",
+      "label": "Space in the finder and leash bands",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_small",
+      "label": "Space in the finder and leash bands on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "photo_width",
+      "label": "Photo width",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 360
+    },
+    {
+      "type": "range",
+      "id": "art_height",
+      "label": "Step picture height",
+      "min": 80,
+      "max": 320,
+      "step": 10,
+      "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "step_radius",
+      "label": "Step card corners",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Size card corners",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button corners",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "header",
+      "content": "Colours: dark bands"
+    },
+    {
+      "type": "color",
+      "id": "dark_bg",
+      "label": "Background",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "dark_text",
+      "label": "Text",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "dark_label",
+      "label": "Small labels and leash clip",
+      "default": "#e2453a"
+    },
+    {
+      "type": "color",
+      "id": "photo_frame",
+      "label": "Photo frame",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Colours: size finder"
+    },
+    {
+      "type": "color",
+      "id": "finder_bg",
+      "label": "Background",
+      "default": "#cc302a"
+    },
+    {
+      "type": "color",
+      "id": "finder_text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_bg",
+      "label": "Input and selected unit background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_text",
+      "label": "Input and selected unit text",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Colours: light bands"
+    },
+    {
+      "type": "color",
+      "id": "light_bg",
+      "label": "Background",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "light_text",
+      "label": "Text",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent (step numbers, drawings, tips heading)",
+      "default": "#cc302a"
+    },
+    {
+      "type": "color",
+      "id": "accent_text",
+      "label": "Text on accent",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Colours: how to measure"
+    },
+    {
+      "type": "color",
+      "id": "step_bg",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "step_border",
+      "label": "Card border",
+      "default": "#e2d5bb"
+    },
+    {
+      "type": "color",
+      "id": "art_bg",
+      "label": "Picture background",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "art_line",
+      "label": "Drawing lines",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Colours: size cards"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "card_text",
+      "label": "Card text",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "fit_bg",
+      "label": "Recommended card background",
+      "default": "#e2453a"
+    },
+    {
+      "type": "color",
+      "id": "badge_bg",
+      "label": "\"Your fit\" label background",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "badge_text",
+      "label": "\"Your fit\" label text",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "track",
+      "label": "Range bar track",
+      "default": "#d9ccb3"
+    },
+    {
+      "type": "color",
+      "id": "range",
+      "label": "Range bar fill",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Colours: button"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Background",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Text",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg",
+      "label": "Background on hover",
+      "default": "#cc302a"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text",
+      "label": "Text on hover",
+      "default": "#ffffff"
     }
   ],
   "blocks": [
@@ -406,12 +1076,46 @@
           "id": "illustration",
           "label": "Drawing",
           "options": [
-            { "value": "tape", "label": "Tape around the neck" },
-            { "value": "fingers", "label": "Two fingers under the collar" },
-            { "value": "ruler", "label": "Ruler" },
-            { "value": "none", "label": "None" }
+            {
+              "value": "tape",
+              "label": "Tape around the neck"
+            },
+            {
+              "value": "fingers",
+              "label": "Two fingers under the collar"
+            },
+            {
+              "value": "ruler",
+              "label": "Ruler"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
           ],
           "default": "tape"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture",
+          "info": "Shown in place of the drawing."
+        },
+        {
+          "type": "select",
+          "id": "image_fit",
+          "label": "Picture fit",
+          "options": [
+            {
+              "value": "contain",
+              "label": "Show whole picture"
+            },
+            {
+              "value": "cover",
+              "label": "Fill the box"
+            }
+          ],
+          "default": "contain"
         },
         {
           "type": "text",
