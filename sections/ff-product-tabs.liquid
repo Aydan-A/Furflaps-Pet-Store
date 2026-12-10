@@ -1,0 +1,276 @@
+{% comment %}
+  Full-width tabs under the product: description, size guide, shipping and
+  app blocks such as reviews. A tab with nothing to show (no description, no
+  size guide metafield, an empty content block) is left out, and the section
+  draws nothing when no tab is left.
+
+  The size guide tab's button has the fixed id "ff-tab-size-guide", so a
+  link to #ff-tab-size-guide anywhere on the page opens it.
+{% endcomment %}
+{{ 'ff-product-tabs.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ff-product-tabs.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #FfProductTabs-{{ section.id }} {
+    --fpt-shell: {{ section.settings.tab_background }};
+    --fpt-active: {{ section.settings.active_background }};
+    --fpt-active-text: {{ section.settings.active_text }};
+    --fpt-padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    --fpt-padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #FfProductTabs-{{ section.id }} {
+      --fpt-padding-top: {{ section.settings.padding_top }}px;
+      --fpt-padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  # Ids of the tabs that have something to show, comma-wrapped so one id
+  # cannot match inside another.
+  assign visible_ids = ','
+  assign first_id = ''
+  for block in section.blocks
+    assign has_content = true
+    case block.type
+      when 'description'
+        if product.description == blank
+          assign has_content = false
+        endif
+      when 'size_guide'
+        if product.metafields.custom.size_guide == blank
+          assign has_content = false
+        endif
+      when 'content'
+        if block.settings.content == blank and block.settings.page == blank
+          assign has_content = false
+        endif
+    endcase
+    if has_content
+      assign visible_ids = visible_ids | append: block.id | append: ','
+      if first_id == blank
+        assign first_id = block.id
+      endif
+    endif
+  endfor
+-%}
+
+{%- if first_id != blank -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <ff-product-tabs id="FfProductTabs-{{ section.id }}" class="ff-tabs page-width">
+      <div class="ff-tabs__bar">
+        <div class="ff-tabs__list" role="tablist" aria-label="{{ product.title | escape }}">
+          {%- for block in section.blocks -%}
+            {%- assign wrapped_id = ',' | append: block.id | append: ',' -%}
+            {%- unless visible_ids contains wrapped_id -%}
+              {%- continue -%}
+            {%- endunless -%}
+            {%- liquid
+              if block.type == '@app'
+                assign tab_heading = section.settings.app_heading
+              else
+                assign tab_heading = block.settings.heading
+              endif
+              if block.type == 'size_guide'
+                assign tab_id = 'ff-tab-size-guide'
+              else
+                assign tab_id = 'FfTab-' | append: block.id
+              endif
+            -%}
+            <button
+              type="button"
+              role="tab"
+              id="{{ tab_id }}"
+              class="ff-tabs__tab"
+              aria-controls="FfTabPanel-{{ block.id }}"
+              aria-selected="{% if block.id == first_id %}true{% else %}false{% endif %}"
+              tabindex="{% if block.id == first_id %}0{% else %}-1{% endif %}"
+            >
+              {{- tab_heading | escape -}}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- assign wrapped_id = ',' | append: block.id | append: ',' -%}
+        {%- unless visible_ids contains wrapped_id -%}
+          {%- continue -%}
+        {%- endunless -%}
+        {%- liquid
+          if block.type == 'size_guide'
+            assign tab_id = 'ff-tab-size-guide'
+          else
+            assign tab_id = 'FfTab-' | append: block.id
+          endif
+        -%}
+        <div
+          id="FfTabPanel-{{ block.id }}"
+          class="ff-tabs__panel{% unless block.type == '@app' %} ff-tabs__panel--text rte{% endunless %}"
+          role="tabpanel"
+          aria-labelledby="{{ tab_id }}"
+          tabindex="0"
+          {% unless block.id == first_id %}
+            hidden
+          {% endunless %}
+          {% unless block.type == '@app' %}
+            {{ block.shopify_attributes }}
+          {% endunless %}
+        >
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+            {%- when 'description' -%}
+              {{ product.description }}
+            {%- when 'size_guide' -%}
+              {{ product.metafields.custom.size_guide | metafield_tag }}
+            {%- when 'content' -%}
+              {{ block.settings.content }}
+              {{ block.settings.page.content }}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </ff-product-tabs>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Furflaps product tabs",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "app_heading",
+      "label": "App tab heading",
+      "default": "Reviews",
+      "info": "Used for each app block, such as product reviews."
+    },
+    {
+      "type": "color",
+      "id": "tab_background",
+      "label": "Tab bar background",
+      "default": "#f0f3f5"
+    },
+    {
+      "type": "color",
+      "id": "active_background",
+      "label": "Selected tab background",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "active_text",
+      "label": "Selected tab text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Description"
+        }
+      ]
+    },
+    {
+      "type": "size_guide",
+      "name": "Size guide",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Size guide"
+        },
+        {
+          "type": "paragraph",
+          "content": "Shows the product's Size guide metafield (custom.size_guide). Products without one skip this tab."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "name": "Content",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shipping & returns"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Page",
+          "info": "Shown after the content."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Furflaps product tabs",
+      "blocks": [
+        {
+          "type": "description"
+        },
+        {
+          "type": "size_guide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

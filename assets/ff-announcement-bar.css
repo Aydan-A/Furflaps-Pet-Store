@@ -1,0 +1,146 @@
+/*
+  Furflaps announcement bar. Overrides Dawn's base.css, which stays stock.
+  Loaded by sections/ff-announcement-bar.liquid ahead of Dawn's slider
+  stylesheets, so those keep winning ties exactly as they did when these
+  rules lived inside base.css.
+*/
+
+.announcement-bar-slider--no-navigation .slider {
+  flex: 1 1 100%;
+}
+
+.announcement-bar .slider-button {
+  flex: 0 0 44px;
+  min-width: 44px;
+}
+
+/* Dawn pulls the arrows 1.5rem into the gutter; the bar's own side padding
+   does that job here. */
+.announcement-bar .slider-button--next {
+  margin-right: 0;
+}
+
+.announcement-bar .slider-button--prev {
+  margin-left: 0;
+}
+
+@media screen and (min-width: 990px) {
+  .announcement-bar-slider {
+    width: 100%;
+  }
+
+  .announcement-bar .slider-button {
+    height: 100%;
+    min-height: 4.4rem;
+  }
+}
+
+.announcement-bar__link .icon-arrow {
+  margin-left: 0;
+}
+
+.announcement-bar__message {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--announcement-content-gap, 0.8rem);
+  padding: var(--announcement-padding, 0.7rem) 0;
+  min-height: 0;
+  font-size: var(--announcement-font-size, 1.2rem);
+  font-weight: var(--announcement-font-weight, 500);
+  letter-spacing: var(--announcement-letter-spacing, 0.1rem);
+  text-transform: var(--announcement-text-transform, none);
+  line-height: 1.35;
+}
+
+/* Font "Header menu font": the same family as the header links. */
+.announcement-bar--menu-font .announcement-bar__message {
+  font-family: var(--header-nav-font-family, var(--font-body-family));
+  font-style: var(--header-nav-font-style, normal);
+}
+
+.announcement-bar__prefix,
+.announcement-bar__text {
+  display: inline-block;
+}
+
+/* Scrolling ticker (Display: "Scrolling ticker"). */
+.announcement-ticker {
+  display: block;
+  overflow: hidden;
+}
+
+.announcement-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ff-announcement-ticker var(--ticker-duration, 20s) linear infinite;
+}
+
+.announcement-ticker:hover .announcement-ticker__track,
+.announcement-ticker:focus-within .announcement-ticker__track {
+  animation-play-state: paused;
+}
+
+.announcement-ticker__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.announcement-ticker__item {
+  white-space: nowrap;
+}
+
+.announcement-ticker__item .announcement-bar__link {
+  height: auto;
+}
+
+.announcement-ticker__dot {
+  flex-shrink: 0;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: 0 var(--announcement-ticker-gap, 2.4rem);
+  border-radius: 50%;
+  background: var(--announcement-dot-color, currentColor);
+}
+
+.announcement-ticker--no-dots .announcement-ticker__dot {
+  width: 0;
+  margin: 0 calc(var(--announcement-ticker-gap, 2.4rem) / 2);
+}
+
+@keyframes ff-announcement-ticker {
+  to {
+    transform: translateX(-12.5%); /* one of the eight identical copies */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-ticker__track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+
+  .announcement-ticker__group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .announcement-ticker__group[aria-hidden='true'],
+  .announcement-ticker__group > .announcement-ticker__dot:last-child {
+    display: none;
+  }
+}
+
+/* Floating header: the bar takes the same inset and rounded corners, so its
+   left and right edges line up with the header bar below it. */
+body:has(.section-header .header--floating) .utility-bar {
+  width: calc(100% - 2 * var(--header-floating-inset, 1.2rem));
+  margin: var(--header-floating-inset, 1.2rem) auto 0;
+  border-radius: var(--header-floating-radius, 1.2rem);
+  overflow: hidden;
+}

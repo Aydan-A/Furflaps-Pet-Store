@@ -12,11 +12,10 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
+        "breadcrumb": {
+          "type": "ff_breadcrumb",
           "settings": {
-            "text": "<strong>{{ product.vendor }}</strong>",
-            "text_style": "uppercase"
+            "home_label": "Home"
           }
         },
         "title": {
@@ -34,6 +33,12 @@
             "swatch_shape": "circle"
           }
         },
+        "size_guide_link": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- if product.metafields.custom.size_guide != blank -%}<p class=\"ff-size-guide\"><a class=\"link\" href=\"#ff-tab-size-guide\">Size guide</a></p>{%- endif -%}"
+          }
+        },
         "quantity_selector": {
           "type": "quantity_selector",
           "settings": {}
@@ -41,30 +46,72 @@
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": true,
+            "show_dynamic_checkout": false,
             "show_gift_card_recipient": true
           }
         },
-        "description": {
-          "type": "description",
-          "settings": {}
-        },
-        "share": {
-          "type": "share",
+        "highlights": {
+          "type": "icon-with-text",
           "settings": {
-            "share_label": "Share"
+            "layout": "horizontal",
+            "icon_1": "truck",
+            "heading_1": "Free shipping over $50",
+            "icon_2": "paw_print",
+            "heading_2": "Snap-on letter charms",
+            "icon_3": "map_pin",
+            "heading_3": "Free Toronto pickup"
           }
+        },
+        "complementary_pQQ4XN": {
+          "type": "complementary",
+          "settings": {
+            "block_heading": "Pairs well with",
+            "make_collapsible_row": true,
+            "icon": "heart",
+            "product_list_limit": 4,
+            "products_per_page": 2,
+            "pagination_style": "counter",
+            "image_ratio": "square",
+            "enable_quick_add": true
+          }
+        },
+        "name_letters": {
+          "type": "ff_name_letters",
+          "settings": {
+            "collection": "letter-charms-for-pet-collars",
+            "heading": "Add your pet's name",
+            "optional_label": "Optional",
+            "text": "Snap-on letter charms, [price] each. Tap a letter to change its colour.",
+            "placeholder": "Type your pet's name",
+            "max_chars": 12,
+            "color_label": "Colour for letter {position} ({letter})",
+            "tile_label": "Letter {position}, {letter}, {color}",
+            "apply_all_label": "Use this colour for every letter",
+            "summary": "Letter charms: {count} · {price}",
+            "missing_message": "We don't have a charm for {letters} yet, so it's left out.",
+            "clear_label": "Clear name",
+            "name_property": "Name",
+            "layout_property": "Letter colours",
+            "remove_label": "Remove name"
+          }
+        },
+        "rating": {
+          "type": "ff_rating",
+          "settings": {}
         }
       },
       "block_order": [
-        "vendor",
+        "breadcrumb",
         "title",
+        "rating",
         "price",
         "variant_picker",
+        "size_guide_link",
+        "name_letters",
         "quantity_selector",
         "buy_buttons",
-        "description",
-        "share"
+        "highlights",
+        "complementary_pQQ4XN"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -73,13 +120,19 @@
         "constrain_to_viewport": true,
         "media_fit": "contain",
         "gallery_layout": "thumbnail",
-        "mobile_thumbnails": "show",
+        "mobile_thumbnails": "hide",
         "media_position": "left",
         "image_zoom": "lightbox",
-        "hide_variants": true,
+        "hide_variants": false,
         "enable_video_looping": false,
+        "ff_style": true,
+        "ff_media_background": "#f0f3f5",
+        "ff_accent": "#f71414",
+        "ff_accent_text": "#ffffff",
+        "ff_sticky_atc": true,
         "padding_top": 36,
-        "padding_bottom": 12
+        "padding_bottom": 12,
+        "ff_thumbnails_position": "left"
       }
     },
     "disclosures": {
@@ -93,29 +146,134 @@
         "padding_bottom": 0
       }
     },
-    "related-products": {
-      "type": "related-products",
-      "disabled": true,
+    "product_tabs": {
+      "type": "ff-product-tabs",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {
+            "heading": "Description"
+          }
+        },
+        "size_guide": {
+          "type": "size_guide",
+          "settings": {
+            "heading": "Size guide"
+          }
+        },
+        "shipping": {
+          "type": "content",
+          "settings": {
+            "heading": "Shipping & returns",
+            "content": "<p>We ship within Canada. Orders are processed in 3–5 business days, and standard delivery usually takes 2–8 business days after shipment.</p><ul><li><strong>Free standard shipping</strong> on Canadian orders of CAD $50 or more.</li><li><strong>Free local pickup</strong> in the St. Clair area of Toronto.</li><li><strong>Returns:</strong> eligible items can be returned within 14 days of delivery. Personalized and custom items are final sale.</li></ul><p><a href=\"/pages/shipping-information\" title=\"Shipping Information\">Shipping information</a> · <a href=\"/pages/return-exchange\" title=\"Return &amp; Exchange\">Return &amp; Exchange</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "description",
+        "size_guide",
+        "shipping"
+      ],
       "settings": {
-        "heading": "<strong>You may also like</strong>",
+        "app_heading": "Reviews",
+        "tab_background": "#f0f3f5",
+        "active_background": "#121212",
+        "active_text": "#ffffff",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "complete_the_look": {
+      "type": "ff-complete-the-look",
+      "settings": {
+        "heading": "Complete the look",
         "heading_size": "h2",
+        "show_related": true,
+        "related_heading": "You may also like",
         "products_to_show": 4,
         "columns_desktop": 4,
-        "columns_mobile": "2",
+        "media_background": "#f0f3f5",
         "color_scheme": "scheme-1",
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
         "padding_top": 36,
-        "padding_bottom": 28
+        "padding_bottom": 36
+      }
+    },
+    "feature_highlights_YyP3VX": {
+      "type": "feature-highlights",
+      "blocks": {
+        "highlight_nEBTjx": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/08_Dog.svg",
+            "title": "<strong>As Unique As Your Pet</strong>",
+            "text": "<p>Their name, their style, their very own collar.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "highlight_3wkmeT": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/14_Paw_Print.svg",
+            "title": "<strong>Comfort Comes First</strong>",
+            "text": "<p>Soft, lightweight comfort for every little adventure.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "highlight_TjMjXH": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/13_Pet_Adoption.svg",
+            "title": "<strong>Shipped from Canada 🇨🇦</strong>",
+            "text": "<p>Packed with care and shipped right here in Canada.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "highlight_nEBTjx",
+        "highlight_3wkmeT",
+        "highlight_TjMjXH"
+      ],
+      "name": "Feature highlights",
+      "settings": {
+        "heading": "",
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "alignment": "center",
+        "column_gap": 0,
+        "mobile_gap": 40,
+        "image_size": 80,
+        "mobile_image_size": 60,
+        "image_spacing": 18,
+        "heading_size": 18,
+        "mobile_heading_size": 15,
+        "text_size": 14,
+        "mobile_text_size": 15,
+        "background": "#fafafa",
+        "text_color": "#000000",
+        "padding_top": 26,
+        "padding_bottom": 26,
+        "padding_inline": 40,
+        "mobile_padding_top": 68,
+        "mobile_padding_bottom": 46,
+        "mobile_padding_inline": 30,
+        "show_on_desktop": true,
+        "show_on_mobile": true
       }
     }
   },
   "order": [
     "main",
     "disclosures",
-    "related-products"
+    "product_tabs",
+    "complete_the_look",
+    "feature_highlights_YyP3VX"
   ]
 }

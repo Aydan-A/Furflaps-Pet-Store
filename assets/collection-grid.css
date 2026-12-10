@@ -1,0 +1,744 @@
+/* ==========================================================================
+   Collection product grid
+   Scoped to `.collection-grid` so the collection listing can be styled on its
+   own without leaking into the product page, search results or any other
+   section that renders facets, cards or pagination.
+   Loaded after component-facets.css / component-pagination.css so the
+   overrides below win on ordering alone; the only `!important` rules are the
+   ones that have to beat Dawn's `!important` responsive hide utilities.
+   ========================================================================== */
+
+.collection-grid {
+  display: block;
+}
+
+.collection-grid__inner {
+  max-width: none;
+  margin: 0 auto;
+  padding-inline: var(--cg-content-padding-mobile);
+}
+
+@media screen and (min-width: 750px) {
+  .collection-grid__inner {
+    padding-inline: var(--cg-content-padding);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Layout: toolbar, sidebar, results
+   The toolbar sits in the product column rather than spanning the page, so
+   the count and the sorting read as belonging to the grid beneath them.
+   -------------------------------------------------------------------------- */
+
+.collection-grid .cg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cg-block-gap);
+}
+
+@media screen and (min-width: 990px) {
+  .collection-grid .cg-layout--sidebar {
+    grid-template-columns: var(--cg-sidebar-width) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: var(--cg-sidebar-gap);
+    row-gap: 1.6rem;
+    align-items: start;
+  }
+
+  .collection-grid .cg-layout--sidebar .cg-toolbar {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .collection-grid .cg-layout--sidebar .cg-sidebar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .collection-grid .cg-layout--sidebar .product-grid-container {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+.collection-grid .cg-sidebar {
+  min-width: 0;
+}
+
+@media screen and (min-width: 990px) {
+  .collection-grid .cg-layout--sidebar .cg-sidebar--sticky {
+    position: sticky;
+    top: 2rem;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+.collection-grid .product-grid-container {
+  min-width: 0;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Toolbar: product count + sorting
+   -------------------------------------------------------------------------- */
+
+.collection-grid .cg-toolbar {
+  display: none;
+  margin: 0;
+}
+
+@media screen and (min-width: 990px) {
+  .collection-grid .cg-toolbar {
+    display: block;
+  }
+}
+
+.collection-grid .cg-toolbar__form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  width: 100%;
+  min-height: var(--cg-control-height);
+  margin: 0;
+  padding-bottom: 1.2rem;
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+}
+
+.collection-grid .cg-count {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.collection-grid .cg-count__text {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+.collection-grid .cg-count .loading__spinner {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1.6rem;
+  height: 1.6rem;
+  transform: translateY(-50%);
+}
+
+.collection-grid .cg-sort {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.collection-grid .cg-sort__label {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+.collection-grid .cg-sort__label label {
+  cursor: pointer;
+}
+
+.collection-grid .cg-sort__field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.collection-grid .cg-sort__select,
+.collection-grid .facet-filters__sort {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: var(--cg-control-height);
+  margin: 0;
+  padding: 0 3.6rem 0 1.6rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.14);
+  border-radius: var(--cg-control-radius);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.collection-grid .cg-sort__select:hover {
+  border-color: rgba(var(--color-foreground), 0.35);
+}
+
+.collection-grid .cg-sort__select:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.2rem;
+}
+
+.collection-grid .cg-sort__caret {
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  width: 1.2rem;
+  height: 1.2rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.collection-grid .cg-sort__caret svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Facets — quieter than the products: no rules between groups, lighter
+   secondary text, more air, and rounded controls instead of admin checkboxes.
+   -------------------------------------------------------------------------- */
+
+.collection-grid .facets-container {
+  display: block;
+}
+
+/* Dawn switches to the drawer at 750px because that is where its sidebar
+   fits. A 240px sidebar next to a 3-up grid does not, so this layout keeps
+   the drawer all the way to 990px. Dawn's hide utilities are `!important`,
+   which is why these overrides have to be too. */
+@media screen and (max-width: 989px) {
+  .collection-grid .cg-sidebar .facets.small-hide {
+    display: none;
+  }
+
+  .collection-grid .cg-sidebar .mobile-facets__wrapper.medium-hide {
+    display: flex !important;
+  }
+
+  .collection-grid .cg-sidebar .product-count.medium-hide {
+    display: block !important;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .collection-grid .facets__form-vertical {
+    width: 100%;
+  }
+
+  /* Nothing left to show once filtering is off: the toolbar already carries
+     the count and the sorting. */
+  .collection-grid .cg-sidebar.facets-wrapper--no-filters {
+    display: none;
+  }
+}
+
+.collection-grid .facets__heading--vertical {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Dawn hides "Remove all" via `.facets-vertical`, a class this layout does
+   not use — keep the behaviour so the link only shows with active filters. */
+.collection-grid .active-facets .active-facets-vertical-filter:only-child > facet-remove {
+  display: none;
+}
+
+.collection-grid .active-facets-vertical-filter {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2rem;
+  width: 100%;
+  margin-bottom: 1.2rem;
+}
+
+.collection-grid .active-facets__button-remove {
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.6);
+  text-underline-offset: 0.3rem;
+}
+
+.collection-grid .active-facets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0 0 0.8rem;
+}
+
+.collection-grid .active-facets facet-remove,
+.collection-grid .active-facets__button {
+  margin: 0;
+}
+
+.collection-grid .active-facets__button-inner {
+  min-height: 0;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+/* Groups are separated by air, not by rules. */
+.collection-grid .facets__disclosure-vertical {
+  margin: 0 0 0.4rem;
+  border: 0;
+}
+
+.collection-grid .facets__summary {
+  padding: 1.2rem 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.collection-grid .facets__summary:hover {
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.collection-grid .facets__selected,
+.collection-grid .facets__and-helptext {
+  font-weight: 400;
+  color: rgba(var(--color-foreground), 0.55);
+}
+
+.collection-grid .facets__display-vertical {
+  padding-bottom: 1.8rem;
+}
+
+.collection-grid .facets-wrap-vertical {
+  padding: 0;
+}
+
+/* Round selection controls in place of Dawn's square checkboxes. The square
+   SVG is dropped and the control is drawn on the label, so `:has()` is what
+   reflects the checked state. */
+.collection-grid .facets-layout-list--text .facet-checkbox {
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.7rem 0;
+  font-size: 1.4rem;
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+.collection-grid .facets-layout-list--text .facet-checkbox > svg {
+  display: none;
+}
+
+.collection-grid .facets-layout-list--text .facet-checkbox::before {
+  content: '';
+  flex: 0 0 auto;
+  width: var(--cg-facet-control-size);
+  height: var(--cg-facet-control-size);
+  border: 0.1rem solid rgba(var(--color-foreground), 0.3);
+  border-radius: 50%;
+  background: rgb(var(--color-background));
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.collection-grid .facets-layout-list--text .facet-checkbox:hover::before {
+  border-color: rgba(var(--color-foreground), 0.6);
+}
+
+.collection-grid .facets-layout-list--text .facet-checkbox:has(input:checked)::before {
+  background: rgb(var(--color-foreground));
+  border-color: rgb(var(--color-foreground));
+}
+
+.collection-grid .facets-layout-list--text .facet-checkbox:has(input:focus-visible)::before {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0.2rem;
+}
+
+.collection-grid .facets-layout-list--text .facet-checkbox .svg-wrapper {
+  top: 50%;
+  left: calc(var(--cg-facet-control-size) * 0.25);
+  width: calc(var(--cg-facet-control-size) * 0.5);
+  height: auto;
+  margin: 0;
+  background: transparent;
+  color: rgb(var(--color-background));
+  transform: translateY(-50%);
+}
+
+/* The value count is a bare text node next to the label, so the row is
+   dimmed and the label alone is brought back to full strength. */
+.collection-grid .facets-layout-list--text .facet-checkbox__text {
+  color: rgba(var(--color-foreground), 0.45);
+}
+
+.collection-grid .facets-layout-list--text .facet-checkbox__text-label {
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+.collection-grid .facets-layout-list--text .facets__label:hover .facet-checkbox__text-label {
+  text-decoration: none;
+}
+
+/* Colour filters are a row of filled circles, not checkbox rows. */
+.collection-grid .facets-layout-list--swatch {
+  --swatch-input--size: var(--cg-facet-swatch-size);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  padding: 0.4rem 0 0.2rem;
+}
+
+.collection-grid .facets-layout-list--swatch .facets__item {
+  display: block;
+}
+
+.collection-grid .facets-layout-list--swatch .facets__label {
+  gap: 0;
+  padding: 0;
+}
+
+.collection-grid .facets-layout-list--swatch .facet-checkbox__text {
+  display: none;
+}
+
+.collection-grid .facets-layout-list--swatch .swatch {
+  border-color: rgba(var(--color-foreground), 0.12);
+}
+
+.collection-grid .facets-layout-list--swatch .swatch-input__input:checked + .swatch-input__label {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.25rem;
+}
+
+.collection-grid .facets-layout-list--swatch .swatch-input__input:hover + .swatch-input__label,
+.collection-grid .facets-layout-list--swatch .swatch-input__label:hover {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.35);
+  outline-offset: 0.25rem;
+}
+
+.collection-grid .facets__price {
+  gap: 1rem;
+  padding: 0.6rem 0 0.4rem;
+}
+
+.collection-grid .facets__price .field__input {
+  border-radius: var(--cg-control-radius);
+}
+
+.collection-grid .button-show-more {
+  padding: 0.6rem 0;
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+/* The drawer trigger, sorting and the count share one row: always in the
+   drawer layout, and below 990px in the sidebar layout. Active filter pills
+   wrap onto a line of their own underneath. */
+.collection-grid .cg-filterbar .facets-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+}
+
+@media screen and (max-width: 989px) {
+  .collection-grid .cg-sidebar .facets-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  }
+
+  /* Dawn hides the pills between 750px and 989px because it expects the
+     desktop sidebar there; this layout still uses the drawer, so keep them. */
+  .collection-grid .cg-sidebar .active-facets-mobile.medium-hide {
+    display: flex !important;
+  }
+}
+
+.collection-grid .cg-filterbar .mobile-facets__wrapper,
+.collection-grid .cg-sidebar .mobile-facets__wrapper {
+  order: 1;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.collection-grid .cg-filterbar .facets:not(.facets-pill) {
+  order: 2;
+}
+
+.collection-grid .cg-filterbar .product-count,
+.collection-grid .cg-sidebar .product-count {
+  order: 3;
+  flex: 0 0 auto;
+  margin: 0 0 0 auto;
+}
+
+.collection-grid .cg-filterbar .active-facets-mobile,
+.collection-grid .cg-sidebar .active-facets-mobile,
+.collection-grid .cg-filterbar .facets-pill {
+  order: 4;
+  flex: 1 0 100%;
+  margin: 0;
+}
+
+.collection-grid .mobile-facets__open {
+  min-height: var(--cg-control-height);
+  gap: 0.8rem;
+  padding: 0 1.6rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.14);
+  border-radius: var(--cg-control-radius);
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.collection-grid .mobile-facets__open-label {
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.collection-grid .product-count__text {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+.collection-grid .facet-filters.sorting {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.collection-grid .facet-filters__field {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: auto;
+}
+
+.collection-grid .facet-filters__label {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+  white-space: nowrap;
+  color: rgba(var(--color-foreground), 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   Results + grid
+   -------------------------------------------------------------------------- */
+
+.collection-grid .cg-results {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cg-block-gap);
+}
+
+/* facets.js toggles `.loading` on the results while it swaps the grid; the
+   overlay is the theme's own background veiling the stale results. */
+.collection-grid .cg-results .loading-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: none;
+  width: 100%;
+  padding: 0;
+  opacity: 0.6;
+}
+
+.collection-grid .cg-results.loading .loading-overlay {
+  display: block;
+}
+
+.collection-grid .cg-results.loading .cg-grid {
+  pointer-events: none;
+}
+
+.collection-grid .cg-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cg-columns-mobile), minmax(0, 1fr));
+  column-gap: var(--cg-column-gap-mobile);
+  row-gap: var(--cg-row-gap-mobile);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media screen and (min-width: 750px) {
+  .collection-grid .cg-grid {
+    grid-template-columns: repeat(var(--cg-columns-tablet), minmax(0, 1fr));
+    column-gap: var(--cg-column-gap);
+    row-gap: var(--cg-row-gap);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .collection-grid .cg-grid {
+    grid-template-columns: repeat(var(--cg-columns), minmax(0, 1fr));
+  }
+}
+
+.collection-grid .cg-grid__item {
+  display: flex;
+  min-width: 0;
+}
+
+/* Wraps the toolbar and grid so the card size and colour radios keep working
+   after filtering re-renders the grid (see collection-card-picks.js). */
+.collection-grid hot-card-picks {
+  display: block;
+}
+
+/* Add to cart on the collection cards: the red text pill of the Shop by
+   Collections cards, in the bottom-right corner of the whole card beside the
+   price, instead of a round icon over the image. The media wrap stops being
+   the positioning box, so the button anchors to the card. */
+.collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__media-wrap {
+  position: static;
+}
+
+.collection-grid .hot-card__cart--labelled {
+  right: 1.6rem;
+  bottom: 1.6rem;
+  width: auto;
+  height: 4rem;
+  gap: 0.6rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: none;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.collection-grid .hot-card__cart--labelled:hover {
+  transform: none;
+  filter: brightness(0.92);
+}
+
+.collection-grid .hot-card__cart--labelled .hot-card__cart-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Text only: the cart icon is hidden. The loading spinner is not a direct
+   child, so it still shows while the product is being added. */
+.collection-grid .hot-card__cart--labelled > svg,
+.collection-grid .hot-card__cart--labelled .hot-card__cart-icon > svg {
+  display: none;
+}
+
+.collection-grid .hot-card__cart--labelled .loading__spinner {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* A little more room under the text, and the price keeps clear of the button. */
+.collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__info {
+  padding-bottom: 2rem;
+}
+
+.collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__prices {
+  padding-right: 14rem;
+}
+
+/* The discount pill sits in the image's top-left corner, as on the homepage's
+   Our Favourite Sets cards, below the custom badge when the card has one. */
+.collection-grid .hot-card__discount {
+  position: absolute;
+  z-index: 2;
+  top: var(--hot-badge-offset);
+  left: var(--hot-badge-offset);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  padding: 0.4rem 1rem;
+}
+
+.collection-grid .hot-week-picks__card:has(.hot-card__badge) .hot-card__discount {
+  top: calc(var(--hot-badge-offset) + 3rem);
+}
+
+/* Two columns on a phone leave no room for the button beside the price, so it
+   runs across the bottom of the card and the text sits above it. */
+@media screen and (max-width: 749px) {
+  .collection-grid .hot-card__cart--labelled {
+    left: 1.2rem;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    width: auto;
+    height: 4.4rem;
+    justify-content: center;
+  }
+
+  .collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__info {
+    padding-bottom: 6.8rem;
+  }
+
+  .collection-grid .hot-week-picks__card:has(.hot-card__cart--labelled) .hot-card__prices {
+    padding-right: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Empty state + pagination
+   -------------------------------------------------------------------------- */
+
+.collection-grid .cg-empty {
+  padding: 6rem 2rem;
+  border-radius: var(--cg-card-radius);
+  background: var(--cg-image-background);
+  text-align: center;
+}
+
+.collection-grid .cg-empty__title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.collection-grid .cg-empty__text {
+  margin: 0.8rem 0 0;
+  font-size: 1.4rem;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.collection-grid .pagination-wrapper {
+  margin: 0;
+  padding-top: 1.2rem;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.08);
+}
+
+.collection-grid .pagination__item {
+  border-radius: 50%;
+  font-size: 1.4rem;
+}
+
+.collection-grid .pagination__item--current::after {
+  display: none;
+}
+
+.collection-grid .pagination__item--current {
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+  opacity: 1;
+}

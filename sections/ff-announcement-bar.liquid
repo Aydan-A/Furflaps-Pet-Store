@@ -1,13 +1,41 @@
+{% comment %}
+  Furflaps announcement bar: a copy of Dawn's announcement-bar, customised for this store and
+  used by sections/header-group.json. Dawn's own file is kept untouched so a Dawn upgrade can
+  replace it without overwriting this one.
+{% endcomment %}
+{{ 'ff-announcement-bar.css' | asset_url | stylesheet_tag }}
 {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
+  {%- comment -%}
+    The theme only loads the body font at 400 and 700 and the heading font at
+    one weight, so other weights picked below had nothing to render with.
+    Load the chosen weight for the body and heading fonts here (the header
+    section loads the menu font's weights).
+  {%- endcomment -%}
+  {%- assign ff_ann_weight = section.settings.message_font_weight | default: '500' | append: '' -%}
+  {%- if section.settings.font_source == 'heading' -%}
+    {%- assign ff_ann_font = settings.type_header_font | font_modify: 'weight', ff_ann_weight -%}
+  {%- elsif section.settings.font_source == 'body' -%}
+    {%- assign ff_ann_font = settings.type_body_font | font_modify: 'weight', ff_ann_weight -%}
+  {%- endif -%}
+  {%- if ff_ann_font -%}
+    {{ ff_ann_font | font_face: font_display: 'swap' }}
+  {%- endif %}
+
   #shopify-section-{{ section.id }} {
     --announcement-font-size: {{ section.settings.message_font_size | default: 12 }}px;
     --announcement-font-weight: {{ section.settings.message_font_weight | default: 500 }};
     --announcement-padding: {{ section.settings.message_vertical_padding | default: 7 }}px;
-    --announcement-side-padding: {{ section.settings.side_padding | default: 32 }}px;
+    --announcement-side-padding: {{ section.settings.side_padding | default: 48 }}px;
     --announcement-content-gap: {{ section.settings.content_gap | default: 8 }}px;
+    --announcement-ticker-gap: {{ section.settings.ticker_gap | default: 24 }}px;
+    --announcement-letter-spacing: {{ section.settings.letter_spacing | divided_by: 100.0 }}em;
+    --announcement-text-transform: {% if section.settings.uppercase %}uppercase{% else %}none{% endif %};
+    {%- if section.settings.dot_color != blank and section.settings.dot_color.alpha > 0 %}
+    --announcement-dot-color: {{ section.settings.dot_color }};
+    {%- endif %}
     --announcement-content-max-width: {% if section.settings.content_width == 'full' %}none{% else %}var(--page-width){% endif %};
   }
 
@@ -64,13 +92,58 @@
 {% endif %}
 
 <div
-  class="utility-bar color-{{ section.settings.color_scheme }} gradient{% if section.settings.use_custom_colors %} utility-bar--custom-colors{% endif %}{% if section.settings.show_line_separator and section.blocks.size > 0 %} utility-bar--bottom-border{% elsif section.settings.show_line_separator and section.settings.show_social and social_icons%} utility-bar--bottom-border-social-only{% endif %}{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header-localization{% endif %}"
+  class="utility-bar color-{{ section.settings.color_scheme }} gradient{% if section.settings.font_source == 'menu' %} announcement-bar--menu-font{% endif %}{% if section.settings.use_custom_colors %} utility-bar--custom-colors{% endif %}{% if section.settings.show_line_separator and section.blocks.size > 0 %} utility-bar--bottom-border{% elsif section.settings.show_line_separator and section.settings.show_social and social_icons%} utility-bar--bottom-border-social-only{% endif %}{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header-localization{% endif %}"
 >
   <div class="page-width utility-bar__grid{% if announcement_bar and language_country_selector or section.settings.show_social and social_icons %} utility-bar__grid--3-col{% elsif language_country_selector or section.settings.show_social and social_icons %} utility-bar__grid--2-col{% endif %}">
     {%- if section.settings.show_social and social_icons -%}
       {%- render 'social-icons' -%}
     {%- endif -%}
-    {%- if section.blocks.size == 1 -%}
+    {%- if section.settings.display_mode == 'ticker' and section.blocks.size > 0 -%}
+      {%- comment -%}
+        A continuous ticker. The messages are drawn once for screen readers,
+        then repeated (hidden from them) so the strip is always wider than the
+        screen and loops without a gap: the track slides left by exactly one
+        copy, which looks identical to where it started.
+      {%- endcomment -%}
+      {%- capture ticker_messages -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.text != blank -%}
+            <li class="announcement-ticker__item" {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}" class="announcement-bar__link link link--text focus-inset">
+              {%- endif -%}
+              <p class="announcement-bar__message{% if section.settings.font_source == 'heading' %} h5{% endif %}">
+                {%- if block.settings.prefix != blank -%}
+                  <span class="announcement-bar__prefix">{{ block.settings.prefix | escape }}</span>
+                {%- endif -%}
+                <span class="announcement-bar__text">{{ block.settings.text | escape }}</span>
+              </p>
+              {%- if block.settings.link != blank -%}
+                </a>
+              {%- endif -%}
+            </li>
+            <li class="announcement-ticker__dot" aria-hidden="true"></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      <div
+        class="announcement-bar announcement-ticker{% unless section.settings.show_ticker_dots %} announcement-ticker--no-dots{% endunless %}"
+        role="region"
+        aria-label="{{ 'sections.announcements.announcement_bar' | t }}"
+        style="--ticker-duration: {{ section.settings.ticker_speed }}s;"
+      >
+        <div class="announcement-ticker__track">
+          <ul class="announcement-ticker__group" role="list">
+            {{- ticker_messages -}}
+          </ul>
+          {%- for i in (1..7) -%}
+            <ul class="announcement-ticker__group" role="list" aria-hidden="true" inert>
+              {{- ticker_messages -}}
+            </ul>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- elsif section.blocks.size == 1 -%}
       <div
         class="announcement-bar{% if section.settings.show_social %} announcement-bar--one-announcement{% endif %}"
         role="region"
@@ -215,7 +288,7 @@
 
 {% schema %}
 {
-  "name": "t:sections.announcement-bar.name",
+  "name": "Furflaps announcement bar",
   "max_blocks": 12,
   "class": "announcement-bar-section",
   "enabled_on": {
@@ -245,15 +318,64 @@
     {
       "type": "range",
       "id": "side_padding",
-      "min": 16,
-      "max": 64,
+      "min": 0,
+      "max": 80,
       "step": 4,
       "unit": "px",
       "label": "Desktop side spacing",
-      "default": 32
+      "info": "With the floating header, match the header's side padding to line the text up.",
+      "default": 48
+    },
+    {
+      "type": "select",
+      "id": "display_mode",
+      "label": "Display",
+      "options": [
+        { "value": "ticker", "label": "Scrolling ticker" },
+        { "value": "slider", "label": "One message at a time" }
+      ],
+      "default": "slider"
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "s",
+      "label": "Ticker speed",
+      "info": "Time for all messages to pass once. Lower is faster.",
+      "default": 20,
+      "visible_if": "{{ section.settings.display_mode == 'ticker' }}"
+    },
+    {
+      "type": "range",
+      "id": "ticker_gap",
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Space between messages",
+      "default": 24,
+      "visible_if": "{{ section.settings.display_mode == 'ticker' }}"
     },
     {
       "type": "checkbox",
+      "id": "show_ticker_dots",
+      "default": true,
+      "label": "Show dots between messages",
+      "visible_if": "{{ section.settings.display_mode == 'ticker' }}"
+    },
+    {
+      "type": "color",
+      "id": "dot_color",
+      "label": "Dot color",
+      "default": "#FFFFFF",
+      "visible_if": "{{ section.settings.display_mode == 'ticker' and section.settings.show_ticker_dots }}"
+    },
+    {
+      "type": "checkbox",
+      "visible_if": "{{ section.settings.display_mode == 'slider' }}",
       "id": "show_navigation",
       "default": true,
       "label": "Show previous and next buttons",
@@ -265,12 +387,14 @@
     },
     {
       "type": "checkbox",
+      "visible_if": "{{ section.settings.display_mode == 'slider' }}",
       "id": "auto_rotate",
       "label": "t:sections.announcement-bar.settings.auto_rotate.label",
       "default": false
     },
     {
       "type": "range",
+      "visible_if": "{{ section.settings.display_mode == 'slider' }}",
       "id": "change_slides_speed",
       "min": 3,
       "max": 10,
@@ -330,6 +454,10 @@
         {
           "value": "heading",
           "label": "Heading font"
+        },
+        {
+          "value": "menu",
+          "label": "Header menu font"
         }
       ],
       "default": "body",
@@ -370,13 +498,30 @@
       "label": "Font weight"
     },
     {
+      "type": "checkbox",
+      "id": "uppercase",
+      "default": false,
+      "label": "Uppercase"
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "min": -5,
+      "max": 20,
+      "step": 1,
+      "unit": "%",
+      "label": "Letter spacing",
+      "default": 0
+    },
+    {
       "type": "range",
       "id": "message_vertical_padding",
-      "min": 4,
-      "max": 16,
+      "min": 2,
+      "max": 24,
       "step": 1,
       "unit": "px",
       "label": "Vertical padding",
+      "info": "Sets the bar's height.",
       "default": 7
     },
     {
@@ -452,7 +597,7 @@
   ],
   "presets": [
     {
-      "name": "t:sections.announcement-bar.presets.name",
+      "name": "Furflaps announcement bar",
       "blocks": [
         {
           "type": "announcement"

@@ -1,0 +1,54 @@
+{% comment %}
+  The Furflaps product page lightbox: Dawn's product-media-modal, limited to
+  the selected colour's media, in the same order as 'ff-product-media-gallery'.
+  product-info.js already replaces the modal content when the colour changes.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+
+  Usage:
+  {% render 'ff-product-media-modal', product: product %}
+{% endcomment %}
+
+{%- liquid
+  capture ff_media_ids
+    render 'ff-color-media', product: product
+  endcapture
+  assign ff_media_list = ff_media_ids | strip | split: ','
+-%}
+
+<product-modal id="ProductModal-{{ section.id }}" class="product-media-modal media-modal">
+  <div
+    class="product-media-modal__dialog color-{{ section.settings.color_scheme }} gradient"
+    role="dialog"
+    aria-label="{{ 'products.modal.label' | t }}"
+    aria-modal="true"
+    tabindex="-1"
+  >
+    <button
+      id="ModalClose-{{ section.id }}"
+      type="button"
+      class="product-media-modal__toggle"
+      aria-label="{{ 'accessibility.close' | t }}"
+    >
+      {{ 'icon-close.svg' | inline_asset_content }}
+    </button>
+
+    <div
+      class="product-media-modal__content color-{{ section.settings.color_scheme }} gradient"
+      role="document"
+      aria-label="{{ 'products.modal.label' | t }}"
+      tabindex="0"
+    >
+      {%- for media_id in ff_media_list -%}
+        {%- for media in product.media -%}
+          {%- assign candidate_id = media.id | append: '' -%}
+          {%- if candidate_id == media_id -%}
+            {%- render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: false -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</product-modal>

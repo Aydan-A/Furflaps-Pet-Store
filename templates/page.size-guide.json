@@ -1,0 +1,250 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "size_guide": {
+      "type": "ff-size-guide",
+      "blocks": {
+        "step_tape": {
+          "type": "step",
+          "settings": {
+            "illustration": "tape",
+            "image": "shopify://shop_images/size-guide-collar-position.jpg",
+            "image_fit": "contain",
+            "image_position": "center",
+            "image_bg": "#ffffff",
+            "heading": "Wrap the tape",
+            "text": "Wrap a soft measuring tape around your pet’s neck, where the collar will sit. No tape? Use string, then measure it against a ruler."
+          }
+        },
+        "step_fingers": {
+          "type": "step",
+          "settings": {
+            "illustration": "fingers",
+            "image": "shopify://shop_images/images-11.jpg",
+            "image_fit": "cover",
+            "image_position": "center",
+            "image_bg": "",
+            "heading": "Two-finger check",
+            "text": "Keep it snug but comfortable: you should be able to slide two fingers between the tape and your pet’s neck."
+          }
+        },
+        "step_match": {
+          "type": "step",
+          "settings": {
+            "illustration": "none",
+            "image": "shopify://shop_images/dog-neck-measurement_png.avif",
+            "image_fit": "cover",
+            "image_position": "top",
+            "image_bg": "",
+            "heading": "Match your number",
+            "text": "Choose the size whose neck range includes your number. Fits two? Pick the one where you sit closer to the middle."
+          }
+        },
+        "size_s": {
+          "type": "size",
+          "settings": {
+            "letter": "S",
+            "name": "Small",
+            "width_cm": 1.5,
+            "neck_min": 26,
+            "neck_max": 42,
+            "strip_color": "#87ceeb"
+          }
+        },
+        "size_m": {
+          "type": "size",
+          "settings": {
+            "letter": "M",
+            "name": "Medium",
+            "width_cm": 2,
+            "neck_min": 31,
+            "neck_max": 50,
+            "strip_color": "#ffe15a"
+          }
+        },
+        "size_l": {
+          "type": "size",
+          "settings": {
+            "letter": "L",
+            "name": "Large",
+            "width_cm": 2.5,
+            "neck_min": 38,
+            "neck_max": 60,
+            "strip_color": "#98e4c1"
+          }
+        }
+      },
+      "block_order": [
+        "step_tape",
+        "step_fingers",
+        "step_match",
+        "size_s",
+        "size_m",
+        "size_l"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Size guide",
+        "intro": "Every collar has an adjustable buckle and several size holes. Measure once, find your size, and get back to the fun part: the charms.",
+        "photo_1": "shopify://shop_images/dog-neck-measurement_png_93f4f1eb-6cc8-4284-bf94-65926bc4a813.avif",
+        "finder_heading": "What’s the neck size?",
+        "finder_text": "Type it in and we’ll tell you which size to pick.",
+        "finder_hint": "Falls in two sizes? We pick the one where you sit closest to the middle, so there’s room to adjust either way.",
+        "measure_heading": "How to measure",
+        "sizes_heading": "Collar sizes",
+        "leash_label": "Leash · one size",
+        "leash_heading": "150 cm",
+        "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long",
+        "help_heading": "Between sizes?",
+        "help_text": "Send us your pet’s neck measurement and we’ll help you choose.",
+        "help_button": "Contact us",
+        "help_link": "shopify://pages/contact",
+        "good_heading": "Good to know",
+        "good_points": "Check the fit every now and then, especially for growing puppies and kittens.\nThe buckle has several holes, so each size adjusts across its whole range.",
+        "show_finder": true,
+        "show_measure": true,
+        "show_sizes": true,
+        "show_leash": true,
+        "show_help": true,
+        "heading_font_source": "bricolage",
+        "heading_font": "archivo_black_n4",
+        "heading_weight": "800",
+        "heading_stretch": 75,
+        "heading_case": "uppercase",
+        "label_font": "archivo_n8",
+        "body_font_source": "theme",
+        "body_font": "assistant_n4",
+        "title_size": 200,
+        "mobile_title_size": 88,
+        "heading_size": 104,
+        "mobile_heading_size": 56,
+        "step_title_size": 26,
+        "body_size": 16,
+        "mobile_body_size": 16,
+        "label_size": 12,
+        "letter_size": 160,
+        "mobile_letter_size": 160,
+        "neck_size": 44,
+        "mobile_neck_size": 44,
+        "content_width": 1300,
+        "padding": 80,
+        "mobile_padding": 56,
+        "padding_small": 56,
+        "mobile_padding_small": 56,
+        "photo_width": 360,
+        "art_height": 240,
+        "step_radius": 20,
+        "card_radius": 8,
+        "button_radius": 28,
+        "dark_bg": "#050505",
+        "dark_text": "#f6ecd8",
+        "dark_label": "#e2453a",
+        "photo_frame": "#ffffff",
+        "finder_bg": "#cc302a",
+        "finder_text_color": "#ffffff",
+        "input_bg": "#ffffff",
+        "input_text": "#121212",
+        "light_bg": "#f6ecd8",
+        "light_text": "#121212",
+        "accent": "#cc302a",
+        "accent_text": "#ffffff",
+        "step_bg": "#ffffff",
+        "step_border": "#e2d5bb",
+        "art_bg": "#f6ecd8",
+        "art_line": "#121212",
+        "card_bg": "#f6ecd8",
+        "card_text": "#121212",
+        "fit_bg": "#e2453a",
+        "badge_bg": "#121212",
+        "badge_text": "#f6ecd8",
+        "track": "#d9ccb3",
+        "range": "#121212",
+        "button_bg": "#121212",
+        "button_text": "#f6ecd8",
+        "button_hover_bg": "#cc302a",
+        "button_hover_text": "#ffffff"
+      }
+    },
+    "feature_highlights_CUNtit": {
+      "type": "feature-highlights",
+      "blocks": {
+        "highlight_GDFnYF": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/08_Dog.svg",
+            "title": "<strong>As Unique As Your Pet</strong>",
+            "text": "<p>Their name, their style, their very own collar.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "highlight_bPVFWq": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/14_Paw_Print.svg",
+            "title": "<strong>Comfort Comes First</strong>",
+            "text": "<p>Soft, lightweight comfort for every little adventure.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "highlight_Td9QHf": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/13_Pet_Adoption.svg",
+            "title": "<strong>Shipped from Canada 🇨🇦</strong>",
+            "text": "<p>Packed with care and shipped right here in Canada.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "highlight_GDFnYF",
+        "highlight_bPVFWq",
+        "highlight_Td9QHf"
+      ],
+      "name": "Feature highlights",
+      "settings": {
+        "heading": "",
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "alignment": "center",
+        "column_gap": 0,
+        "mobile_gap": 40,
+        "image_size": 80,
+        "mobile_image_size": 60,
+        "image_spacing": 18,
+        "heading_size": 18,
+        "mobile_heading_size": 15,
+        "text_size": 14,
+        "mobile_text_size": 15,
+        "background": "#fafafa",
+        "text_color": "#000000",
+        "padding_top": 26,
+        "padding_bottom": 26,
+        "padding_inline": 40,
+        "mobile_padding_top": 68,
+        "mobile_padding_bottom": 46,
+        "mobile_padding_inline": 30,
+        "show_on_desktop": true,
+        "show_on_mobile": true
+      }
+    }
+  },
+  "order": [
+    "size_guide",
+    "feature_highlights_CUNtit"
+  ]
+}

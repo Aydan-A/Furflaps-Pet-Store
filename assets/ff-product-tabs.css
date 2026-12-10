@@ -1,0 +1,113 @@
+/* Furflaps product tabs: a pill bar across the page under the product, in
+   the homepage tabs' language (rounded shell, filled selected tab). Scoped to
+   .ff-tabs, plus the "Size guide" link the product info column points here
+   with. */
+
+.ff-tabs {
+  display: block;
+  padding-top: var(--fpt-padding-top);
+  padding-bottom: var(--fpt-padding-bottom);
+  scroll-margin-top: 10rem;
+}
+
+/* Phones scroll the bar sideways when the tabs do not fit. */
+.ff-tabs__bar {
+  display: flex;
+  margin-bottom: 2.8rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.ff-tabs__bar::-webkit-scrollbar {
+  display: none;
+}
+
+.ff-tabs__list {
+  display: flex;
+  flex: 1 0 auto;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  border-radius: 99rem;
+  background: var(--fpt-shell);
+}
+
+.ff-tabs__tab {
+  flex: 1 0 auto;
+  min-height: 4.4rem;
+  padding: 0 1.8rem;
+  border: 0;
+  border-radius: 99rem;
+  background: transparent;
+  color: rgba(var(--color-foreground), 0.75);
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.04rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ff-tabs__tab:hover {
+  color: rgb(var(--color-foreground));
+}
+
+.ff-tabs__tab[aria-selected='true'] {
+  background: var(--fpt-active);
+  color: var(--fpt-active-text);
+}
+
+.ff-tabs__tab:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.2rem;
+}
+
+/* Desktop: the tabs share the bar's width evenly. */
+@media screen and (min-width: 750px) {
+  .ff-tabs__bar {
+    margin-bottom: 3.6rem;
+  }
+
+  .ff-tabs__tab {
+    flex: 1 1 0;
+    font-size: 1.5rem;
+  }
+}
+
+.ff-tabs__panel[hidden] {
+  display: none;
+}
+
+.ff-tabs__panel:focus-visible {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0.4rem;
+}
+
+.ff-tabs__panel--text {
+  max-width: 76rem;
+}
+
+.ff-tabs__panel--text > :first-child {
+  margin-top: 0;
+}
+
+.ff-tabs__panel--text > :last-child {
+  margin-bottom: 0;
+}
+
+/* "Size guide" under the size picker. */
+.ff-size-guide {
+  margin-top: -0.4rem;
+  font-size: 1.4rem;
+}
+
+.ff-size-guide .link {
+  text-underline-offset: 0.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-tabs__tab {
+    transition: none;
+  }
+}

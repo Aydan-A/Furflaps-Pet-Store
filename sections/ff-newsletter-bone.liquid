@@ -1,0 +1,465 @@
+{% comment %}
+  Bone newsletter (Furflaps).
+
+  A full-width photo with a dog-bone panel over it holding the newsletter
+  signup. The form is Shopify's native customer form tagged `newsletter`, so
+  signups land in Customers with email marketing consent, the same as Dawn's
+  own newsletter section.
+
+  The bone is drawn as two SVG caps (lobes, notch and the dip into the shaft)
+  with a plain shaft between them. The caps keep their proportions and only
+  the shaft stretches, so longer copy or larger type makes the bone taller
+  without squashing its curves. Desktop and mobile each get their own cap
+  geometry: a long bone on wide screens, a chunkier one on phones.
+{% endcomment %}
+
+{{ 'ff-newsletter-bone.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign loading = 'lazy'
+  assign fetch_priority = 'auto'
+  if section.index <= 2
+    assign loading = 'eager'
+    assign fetch_priority = 'high'
+  endif
+
+  assign heading_font = section.settings.heading_font
+  assign body_font = section.settings.body_font
+  assign body_font_bold = body_font | font_modify: 'weight', 'bold'
+
+  assign field_border_alpha = section.settings.field_border_opacity | divided_by: 100.0
+  assign field_fill_alpha = section.settings.field_fill_opacity | divided_by: 100.0
+  assign icon_background_alpha = section.settings.icon_background_opacity | divided_by: 100.0
+  assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0
+  assign field_border = section.settings.field_border | color_modify: 'alpha', field_border_alpha
+  assign field_fill = section.settings.field_fill | color_modify: 'alpha', field_fill_alpha
+  assign icon_background = section.settings.icon_background | color_modify: 'alpha', icon_background_alpha
+  assign overlay = section.settings.overlay_color | color_modify: 'alpha', overlay_alpha
+
+  assign benefit_count = 0
+  for block in section.blocks
+    if block.type == 'benefit' and block.settings.show_item
+      assign benefit_count = benefit_count | plus: 1
+    endif
+  endfor
+
+  assign privacy_url = section.settings.privacy_link
+  if privacy_url == blank
+    assign privacy_url = shop.privacy_policy.url
+  endif
+
+  assign form_id = 'BoneNewsletter-' | append: section.id
+  assign desktop_image = section.settings.image
+  assign mobile_image = section.settings.mobile_image | default: desktop_image
+-%}
+
+{%- style -%}
+  {{ heading_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ body_font_bold | font_face: font_display: 'swap' }}
+
+  #shopify-section-{{ section.id }} {
+    --bone-section-background: {{ section.settings.section_background | default: 'transparent' }};
+    --bone-section-padding-top: {{ section.settings.padding_top }}px;
+    --bone-section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --bone-section-padding-inline: {% if section.settings.full_width %}{{ section.settings.padding_inline }}px{% else %}max({{ section.settings.padding_inline }}px, calc((100% - var(--page-width)) / 2 + 5rem)){% endif %};
+    --bone-media-radius: {{ section.settings.media_radius }}px;
+    --bone-media-fallback: {{ section.settings.media_fallback }};
+    --bone-overlay: {{ overlay }};
+    --bone-inner-padding-top: {{ section.settings.inner_padding_top }}px;
+    --bone-inner-padding-bottom: {{ section.settings.inner_padding_bottom }}px;
+    --bone-inner-padding-inline: {{ section.settings.inner_padding_inline }}px;
+
+    --bone-color: {{ section.settings.bone_color }};
+    --bone-text: {{ section.settings.text_color }};
+    --bone-width: min(100%, max({{ section.settings.bone_width }}%, {{ section.settings.bone_min_width }}px), {{ section.settings.bone_max_width }}px);
+    --bone-shaft-inset: 1.6%;
+    --bone-content-width: max({{ section.settings.content_width }}%, {{ section.settings.content_min_width }}px);
+    --bone-content-padding-top: {{ section.settings.content_padding_top }}%;
+    --bone-content-padding-bottom: {{ section.settings.content_padding_bottom }}%;
+
+    --bone-heading-font: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --bone-heading-font-style: {{ heading_font.style }};
+    --bone-heading-font-weight: {{ heading_font.weight }};
+    --bone-heading-size: {{ section.settings.heading_size }}px;
+    --bone-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    --bone-heading-transform: {% if section.settings.heading_uppercase %}uppercase{% else %}none{% endif %};
+    --bone-body-font: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --bone-body-font-style: {{ body_font.style }};
+    --bone-body-font-weight: {{ body_font.weight }};
+    --bone-strong-weight: {{ section.settings.strong_weight }};
+    --bone-text-size: {{ section.settings.text_size }}px;
+    --bone-field-text-size: {{ section.settings.field_text_size }}px;
+    --bone-benefit-size: {{ section.settings.benefit_size }}px;
+    --bone-benefit-transform: {% if section.settings.benefit_uppercase %}uppercase{% else %}none{% endif %};
+    --bone-small-size: {{ section.settings.small_size }}px;
+
+    --bone-field-height: {{ section.settings.field_height }}px;
+    --bone-field-border: {{ field_border }};
+    --bone-field-fill: {{ field_fill }};
+    --bone-button-inset: {{ section.settings.button_inset }}px;
+    --bone-button-background: {{ section.settings.button_background }};
+    --bone-button-icon: {{ section.settings.button_icon }};
+    --bone-icon-tile: {{ section.settings.icon_tile_size }}px;
+    --bone-icon-radius: {{ section.settings.icon_tile_radius }}px;
+    --bone-icon-background: {{ icon_background }};
+    --bone-icon-color: {{ section.settings.icon_color }};
+    --bone-benefit-count: {{ benefit_count | at_least: 1 }};
+    --bone-benefit-gap: {{ section.settings.benefit_gap }}px;
+
+    --bone-text-spacing: {{ section.settings.text_spacing }}px;
+    --bone-form-spacing: {{ section.settings.form_spacing }}px;
+    --bone-benefits-spacing: {{ section.settings.benefits_spacing }}px;
+    --bone-privacy-spacing: {{ section.settings.privacy_spacing }}px;
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} {
+      --bone-section-padding-top: {{ section.settings.mobile_padding_top }}px;
+      --bone-section-padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+      --bone-section-padding-inline: {{ section.settings.mobile_padding_inline }}px;
+      --bone-media-radius: {{ section.settings.mobile_media_radius }}px;
+      --bone-inner-padding-top: {{ section.settings.mobile_inner_padding_top }}px;
+      --bone-inner-padding-bottom: {{ section.settings.mobile_inner_padding_bottom }}px;
+      --bone-inner-padding-inline: {{ section.settings.mobile_inner_padding_inline }}px;
+
+      --bone-width: {{ section.settings.mobile_bone_width }}%;
+      --bone-shaft-inset: 4%;
+      --bone-content-width: {{ section.settings.mobile_content_width }}%;
+      --bone-content-padding-top: {{ section.settings.mobile_content_padding_top }}%;
+      --bone-content-padding-bottom: {{ section.settings.mobile_content_padding_bottom }}%;
+
+      --bone-heading-size: {{ section.settings.mobile_heading_size }}px;
+      --bone-text-size: {{ section.settings.mobile_text_size }}px;
+      --bone-field-text-size: {{ section.settings.mobile_field_text_size }}px;
+      --bone-benefit-size: {{ section.settings.mobile_benefit_size }}px;
+      --bone-small-size: {{ section.settings.mobile_small_size }}px;
+      --bone-field-height: {{ section.settings.mobile_field_height }}px;
+      --bone-icon-tile: {{ section.settings.mobile_icon_tile_size }}px;
+      --bone-benefit-gap: {{ section.settings.mobile_benefit_gap }}px;
+
+      --bone-text-spacing: {{ section.settings.mobile_text_spacing }}px;
+      --bone-form-spacing: {{ section.settings.mobile_form_spacing }}px;
+      --bone-benefits-spacing: {{ section.settings.mobile_benefits_spacing }}px;
+      --bone-privacy-spacing: {{ section.settings.mobile_privacy_spacing }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="ff-bone-signup{% unless section.settings.show_on_desktop %} ff-bone-signup--hide-desktop{% endunless %}{% unless section.settings.show_on_mobile %} ff-bone-signup--hide-mobile{% endunless %}">
+  <div class="ff-bone-signup__media">
+    {%- if desktop_image != blank or section.settings.mobile_image != blank -%}
+      <picture class="ff-bone-signup__picture">
+        {%- if section.settings.mobile_image != blank -%}
+          {%- liquid
+            # Stepped widths no wider than the upload, then the upload itself
+            # so a small image still gets a source.
+            assign mobile_srcset = ''
+            assign mobile_widths = '375,550,750,1100,1500' | split: ','
+            for w in mobile_widths
+              assign width = w | plus: 0
+              if width < mobile_image.width
+                assign url = mobile_image | image_url: width: width
+                assign mobile_srcset = mobile_srcset | append: url | append: ' ' | append: width | append: 'w, '
+              endif
+            endfor
+            assign url = mobile_image | image_url: width: mobile_image.width
+            assign mobile_srcset = mobile_srcset | append: url | append: ' ' | append: mobile_image.width | append: 'w'
+          -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ mobile_srcset }}"
+            sizes="100vw"
+          >
+        {%- endif -%}
+        {%- liquid
+          assign main_image = desktop_image | default: mobile_image
+          assign focal = main_image.presentation.focal_point | default: '50% 50%'
+          assign image_style = 'object-position: ' | append: focal
+        -%}
+        {{
+          main_image
+          | image_url: width: 3000
+          | image_tag:
+            widths: '750, 1100, 1500, 1800, 2200, 3000',
+            sizes: '100vw',
+            loading: loading,
+            fetchpriority: fetch_priority,
+            class: 'ff-bone-signup__image',
+            style: image_style,
+            alt: main_image.alt
+        }}
+      </picture>
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'ff-bone-signup__placeholder' }}
+    {%- endif -%}
+
+    <div class="ff-bone-signup__bone">
+      <div class="ff-bone-signup__shape" aria-hidden="true">
+        {%- comment -%} Generated arcs: lobes r150 on a 1000-wide bone, shaft edge at y60, side notch at x16. {%- endcomment -%}
+        <svg class="ff-bone-signup__cap ff-bone-signup__cap--desktop" viewBox="0 0 1000 232" focusable="false"><path d="M16 232V228.38A50 50 0 0 0 12 208.79A150 150 0 0 1 251.03 39.13A80 80 0 0 0 304.92 60H695.08A80 80 0 0 0 748.97 39.13A150 150 0 0 1 988 208.79A50 50 0 0 0 984 228.38V232Z"/></svg>
+        {%- comment -%} Phones: lobes r210, shaft edge at y100, side at x40. {%- endcomment -%}
+        <svg class="ff-bone-signup__cap ff-bone-signup__cap--mobile" viewBox="0 0 1000 380" focusable="false"><path d="M40 380V372.48A140 140 0 0 0 24 307.49A210 210 0 0 1 362.5 65.62A110 110 0 0 0 442.38 100H557.62A110 110 0 0 0 637.5 65.62A210 210 0 0 1 976 307.49A140 140 0 0 0 960 372.48V380Z"/></svg>
+        <span class="ff-bone-signup__shaft"></span>
+        <svg class="ff-bone-signup__cap ff-bone-signup__cap--desktop ff-bone-signup__cap--bottom" viewBox="0 0 1000 232" focusable="false"><path d="M16 232V228.38A50 50 0 0 0 12 208.79A150 150 0 0 1 251.03 39.13A80 80 0 0 0 304.92 60H695.08A80 80 0 0 0 748.97 39.13A150 150 0 0 1 988 208.79A50 50 0 0 0 984 228.38V232Z"/></svg>
+        <svg class="ff-bone-signup__cap ff-bone-signup__cap--mobile ff-bone-signup__cap--bottom" viewBox="0 0 1000 380" focusable="false"><path d="M40 380V372.48A140 140 0 0 0 24 307.49A210 210 0 0 1 362.5 65.62A110 110 0 0 0 442.38 100H557.62A110 110 0 0 0 637.5 65.62A210 210 0 0 1 976 307.49A140 140 0 0 0 960 372.48V380Z"/></svg>
+      </div>
+
+      <div class="ff-bone-signup__content">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="ff-bone-signup__heading inline-richtext">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="ff-bone-signup__text inline-richtext">{{ section.settings.text }}</p>
+        {%- endif -%}
+
+        {%- form 'customer', id: form_id, class: 'ff-bone-signup__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- comment -%} After a signup the page reloads on this form; the field gives way to the thank-you so it reads as the arrow's answer. {%- endcomment -%}
+          {%- if form.posted_successfully? -%}
+            <p class="ff-bone-signup__success" id="BoneNewsletterSuccess-{{ section.id }}" role="status" tabindex="-1" autofocus>
+              <span class="ff-bone-signup__success-icon">{% render 'ff-newsletter-icon', icon: 'check' %}</span>
+              {{ section.settings.success_message | escape }}
+            </p>
+          {%- else -%}
+            <div class="ff-bone-signup__field">
+              {%- if section.settings.show_field_icon -%}
+                <span class="ff-bone-signup__field-icon">{% render 'ff-newsletter-icon', icon: 'mail' %}</span>
+              {%- endif -%}
+              <label class="visually-hidden" for="BoneNewsletterEmail-{{ section.id }}">{{ section.settings.placeholder | escape }}</label>
+              <input
+                id="BoneNewsletterEmail-{{ section.id }}"
+                class="ff-bone-signup__input"
+                type="email"
+                name="contact[email]"
+                value="{{ form.email }}"
+                placeholder="{{ section.settings.placeholder | escape }}"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-required="true"
+                required
+                {% if form.errors %}aria-invalid="true" aria-describedby="BoneNewsletterError-{{ section.id }}"{% endif %}
+              >
+              <button class="ff-bone-signup__submit" type="submit" name="commit" aria-label="{{ section.settings.button_label | escape }}">
+                {%- render 'ff-newsletter-icon', icon: 'chevron' -%}
+              </button>
+            </div>
+            {%- if form.errors -%}
+              <p class="ff-bone-signup__message" id="BoneNewsletterError-{{ section.id }}" role="alert">
+                {{ form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email }}
+              </p>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+
+        {%- if benefit_count > 0 -%}
+          <ul class="ff-bone-signup__benefits{% if section.settings.mobile_benefits_stacked %} ff-bone-signup__benefits--stacked{% endif %}" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'benefit' and block.settings.show_item -%}
+                <li class="ff-bone-signup__benefit" {{ block.shopify_attributes }}>
+                  {%- if block.settings.custom_icon != blank or block.settings.icon != 'none' -%}
+                    <span class="ff-bone-signup__tile">
+                      {%- if block.settings.custom_icon != blank -%}
+                        {{
+                          block.settings.custom_icon
+                          | image_url: width: 120
+                          | image_tag: widths: '60, 120', sizes: '40px', loading: 'lazy', class: 'ff-bone-signup__tile-image', alt: ''
+                        }}
+                      {%- else -%}
+                        {%- render 'ff-newsletter-icon', icon: block.settings.icon -%}
+                      {%- endif -%}
+                    </span>
+                  {%- endif -%}
+                  {%- if block.settings.text != blank -%}
+                    <span class="ff-bone-signup__benefit-text">{{ block.settings.text }}</span>
+                  {%- endif -%}
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if section.settings.privacy_text != blank or section.settings.privacy_link_label != blank -%}
+          <p class="ff-bone-signup__privacy">
+            {%- if section.settings.show_privacy_icon -%}
+              <span class="ff-bone-signup__privacy-icon">{% render 'ff-newsletter-icon', icon: 'lock' %}</span>
+            {%- endif -%}
+            {%- if section.settings.privacy_text != blank -%}
+              <span>{{ section.settings.privacy_text | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.privacy_link_label != blank -%}
+              {%- if privacy_url != blank -%}
+                <a href="{{ privacy_url }}">{{ section.settings.privacy_link_label | escape }}</a>
+              {%- else -%}
+                <span>{{ section.settings.privacy_link_label | escape }}</span>
+              {%- endif -%}
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Bone newsletter",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header"] },
+  "max_blocks": 4,
+  "settings": [
+    { "type": "header", "content": "Background image" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "Optional. Uses the main image when empty." },
+    { "type": "color", "id": "media_fallback", "label": "Color behind image", "default": "#DCE5D3" },
+    { "type": "color", "id": "overlay_color", "label": "Overlay", "default": "#000000" },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 80, "step": 2, "unit": "%", "default": 0 },
+
+    { "type": "header", "content": "Content" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Join our pet club" },
+    { "type": "inline_richtext", "id": "text", "label": "Description", "default": "Subscribe to our newsletter and be the first to receive" },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Enter your email" },
+    { "type": "text", "id": "button_label", "label": "Button label for screen readers", "default": "Subscribe" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you for joining!" },
+    { "type": "checkbox", "id": "show_field_icon", "label": "Show envelope icon in field", "default": true },
+    { "type": "text", "id": "privacy_text", "label": "Privacy text", "default": "By subscribing you agree to our" },
+    { "type": "text", "id": "privacy_link_label", "label": "Privacy link label", "default": "Privacy Policy" },
+    { "type": "url", "id": "privacy_link", "label": "Privacy link", "info": "Uses the store's privacy policy when empty." },
+    { "type": "checkbox", "id": "show_privacy_icon", "label": "Show lock icon", "default": true },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bone_color", "label": "Bone", "default": "#F96D4B" },
+    { "type": "color", "id": "text_color", "label": "Text and icons", "default": "#FFFFFF" },
+    { "type": "color", "id": "field_border", "label": "Field border", "default": "#FFFFFF" },
+    { "type": "range", "id": "field_border_opacity", "label": "Field border opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 70 },
+    { "type": "color", "id": "field_fill", "label": "Field fill", "default": "#000000" },
+    { "type": "range", "id": "field_fill_opacity", "label": "Field fill opacity", "min": 0, "max": 40, "step": 1, "unit": "%", "default": 3 },
+    { "type": "color", "id": "button_background", "label": "Arrow button", "default": "#FFFFFF" },
+    { "type": "color", "id": "button_icon", "label": "Arrow", "default": "#F96D4B" },
+    { "type": "color", "id": "icon_background", "label": "Benefit icon tile", "default": "#000000" },
+    { "type": "range", "id": "icon_background_opacity", "label": "Benefit icon tile opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 10 },
+    { "type": "color", "id": "icon_color", "label": "Benefit icon", "default": "#FFFFFF" },
+    { "type": "color", "id": "section_background", "label": "Section background", "info": "Behind the rounded image. Transparent when empty." },
+
+    { "type": "header", "content": "Typography" },
+    { "type": "font_picker", "id": "heading_font", "label": "Heading font", "default": "oswald_n5" },
+    { "type": "checkbox", "id": "heading_uppercase", "label": "Uppercase heading", "default": true },
+    { "type": "range", "id": "heading_letter_spacing", "label": "Heading letter spacing", "min": -10, "max": 20, "step": 1, "unit": "%", "default": -1 },
+    { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" },
+    { "type": "select", "id": "strong_weight", "label": "Field, benefit and privacy weight", "default": "700", "options": [{ "value": "400", "label": "Regular" }, { "value": "600", "label": "Semibold" }, { "value": "700", "label": "Bold" }] },
+    { "type": "checkbox", "id": "benefit_uppercase", "label": "Uppercase benefits", "default": true },
+    { "type": "range", "id": "heading_size", "label": "Desktop heading", "min": 20, "max": 80, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "text_size", "label": "Desktop description", "min": 11, "max": 28, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "field_text_size", "label": "Desktop field text", "min": 11, "max": 24, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "benefit_size", "label": "Desktop benefit text", "min": 9, "max": 20, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "small_size", "label": "Desktop privacy and message text", "min": 9, "max": 20, "step": 1, "unit": "px", "default": 13 },
+    { "type": "range", "id": "mobile_heading_size", "label": "Mobile heading", "min": 18, "max": 56, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "mobile_text_size", "label": "Mobile description", "min": 11, "max": 22, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "mobile_field_text_size", "label": "Mobile field text", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 16, "info": "16px or more stops iPhones zooming in on the field." },
+    { "type": "range", "id": "mobile_benefit_size", "label": "Mobile benefit text", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 11 },
+    { "type": "range", "id": "mobile_small_size", "label": "Mobile privacy and message text", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 12 },
+
+    { "type": "header", "content": "Bone" },
+    { "type": "range", "id": "bone_width", "label": "Desktop width", "min": 50, "max": 100, "step": 1, "unit": "%", "default": 80 },
+    { "type": "range", "id": "bone_min_width", "label": "Desktop minimum width", "min": 600, "max": 900, "step": 10, "unit": "px", "default": 680 },
+    { "type": "range", "id": "bone_max_width", "label": "Desktop maximum width", "min": 700, "max": 1600, "step": 10, "unit": "px", "default": 820 },
+    { "type": "range", "id": "content_width", "label": "Desktop content width", "min": 40, "max": 80, "step": 1, "unit": "%", "default": 60 },
+    { "type": "range", "id": "content_min_width", "label": "Desktop content minimum width", "min": 300, "max": 600, "step": 10, "unit": "px", "default": 380 },
+    { "type": "range", "id": "content_padding_top", "label": "Desktop space above content", "min": 4, "max": 20, "step": 0.5, "unit": "%", "default": 9 },
+    { "type": "range", "id": "content_padding_bottom", "label": "Desktop space below content", "min": 4, "max": 20, "step": 0.5, "unit": "%", "default": 7.5 },
+    { "type": "range", "id": "mobile_bone_width", "label": "Mobile width", "min": 80, "max": 100, "step": 1, "unit": "%", "default": 100 },
+    { "type": "range", "id": "mobile_content_width", "label": "Mobile content width", "min": 70, "max": 92, "step": 1, "unit": "%", "default": 84 },
+    { "type": "range", "id": "mobile_content_padding_top", "label": "Mobile space above content", "min": 10, "max": 30, "step": 1, "unit": "%", "default": 17 },
+    { "type": "range", "id": "mobile_content_padding_bottom", "label": "Mobile space below content", "min": 10, "max": 30, "step": 1, "unit": "%", "default": 16 },
+
+    { "type": "header", "content": "Field and benefits" },
+    { "type": "range", "id": "field_height", "label": "Desktop field height", "min": 40, "max": 80, "step": 2, "unit": "px", "default": 52 },
+    { "type": "range", "id": "mobile_field_height", "label": "Mobile field height", "min": 40, "max": 64, "step": 2, "unit": "px", "default": 48 },
+    { "type": "range", "id": "button_inset", "label": "Arrow button inset", "min": 2, "max": 12, "step": 1, "unit": "px", "default": 5 },
+    { "type": "range", "id": "icon_tile_size", "label": "Desktop icon tile", "min": 24, "max": 72, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "mobile_icon_tile_size", "label": "Mobile icon tile", "min": 24, "max": 56, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "icon_tile_radius", "label": "Icon tile corner radius", "min": 0, "max": 36, "step": 1, "unit": "px", "default": 7 },
+    { "type": "range", "id": "benefit_gap", "label": "Desktop gap between benefits", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "mobile_benefit_gap", "label": "Mobile gap between benefits", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 10 },
+    { "type": "checkbox", "id": "mobile_benefits_stacked", "label": "Stack benefit icon above text on tablet and mobile", "default": true },
+
+    { "type": "header", "content": "Content spacing" },
+    { "type": "range", "id": "text_spacing", "label": "Desktop above description", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 6 },
+    { "type": "range", "id": "form_spacing", "label": "Desktop above field", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 22 },
+    { "type": "range", "id": "benefits_spacing", "label": "Desktop above benefits", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "privacy_spacing", "label": "Desktop above privacy", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "mobile_text_spacing", "label": "Mobile above description", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 6 },
+    { "type": "range", "id": "mobile_form_spacing", "label": "Mobile above field", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
+    { "type": "range", "id": "mobile_benefits_spacing", "label": "Mobile above benefits", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
+    { "type": "range", "id": "mobile_privacy_spacing", "label": "Mobile above privacy", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
+
+    { "type": "header", "content": "Desktop section spacing" },
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Outer top padding", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 14 },
+    { "type": "range", "id": "padding_bottom", "label": "Outer bottom padding", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 14 },
+    { "type": "range", "id": "padding_inline", "label": "Outer side padding", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 14 },
+    { "type": "range", "id": "media_radius", "label": "Image corner radius", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "inner_padding_top", "label": "Image space above bone", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "inner_padding_bottom", "label": "Image space below bone", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "inner_padding_inline", "label": "Image space beside bone", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+
+    { "type": "header", "content": "Mobile section spacing" },
+    { "type": "range", "id": "mobile_padding_top", "label": "Outer top padding", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "mobile_padding_bottom", "label": "Outer bottom padding", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "mobile_padding_inline", "label": "Outer side padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "mobile_media_radius", "label": "Image corner radius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "mobile_inner_padding_top", "label": "Image space above bone", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "mobile_inner_padding_bottom", "label": "Image space below bone", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "mobile_inner_padding_inline", "label": "Image space beside bone", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 12 },
+
+    { "type": "header", "content": "Visibility" },
+    { "type": "checkbox", "id": "show_on_desktop", "label": "Show on desktop and tablet", "default": true },
+    { "type": "checkbox", "id": "show_on_mobile", "label": "Show on mobile", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "checkbox", "id": "show_item", "label": "Show benefit", "default": true },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "smile",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "smile", "label": "Smile" },
+            { "value": "ticket", "label": "Ticket" },
+            { "value": "discount", "label": "Discount badge" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "paw", "label": "Paw" },
+            { "value": "truck", "label": "Delivery truck" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "star", "label": "Star" },
+            { "value": "bell", "label": "Bell" },
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "mail", "label": "Envelope" }
+          ]
+        },
+        { "type": "image_picker", "id": "custom_icon", "label": "Custom icon", "info": "Replaces the icon above. A simple white icon on a transparent background works best." },
+        { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Invites to community events" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bone newsletter",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "smile", "text": "Invites to community events" } },
+        { "type": "benefit", "settings": { "icon": "ticket", "text": "Early access to new products" } },
+        { "type": "benefit", "settings": { "icon": "discount", "text": "Exclusive offers" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

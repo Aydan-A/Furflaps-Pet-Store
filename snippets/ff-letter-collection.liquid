@@ -1,0 +1,37 @@
+{% comment %}
+  Finds the collection a letter charm belongs to, for the breadcrumb and the
+  letter switcher on the Furflaps product page.
+
+  Order: the block's own collection setting, then the product's first
+  collection whose handle contains "letter", then (only when `fallback_first`
+  is true) the product's first collection.
+
+  Outputs the collection handle, or nothing.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+  - chosen: {Object} the block's collection setting (may be blank)
+  - fallback_first: {Boolean} fall back to the product's first collection
+
+  Usage:
+  {%- capture letter_handle -%}
+    {%- render 'ff-letter-collection', product: product, chosen: block.settings.collection -%}
+  {%- endcapture -%}
+{% endcomment %}
+{%- liquid
+  assign found = ''
+  if chosen != blank
+    assign found = chosen.handle
+  else
+    for product_collection in product.collections
+      if product_collection.handle contains 'letter'
+        assign found = product_collection.handle
+        break
+      endif
+    endfor
+    if found == blank and fallback_first
+      assign found = product.collections.first.handle
+    endif
+  endif
+  echo found
+-%}

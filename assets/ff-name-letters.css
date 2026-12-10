@@ -1,0 +1,317 @@
+/* "Add your pet's name" on the Furflaps product page: the builder's letter
+   tiles and swatches in a soft panel, in the product page's radius and pill
+   language. Scoped to .ff-name. */
+
+.ff-name {
+  display: block;
+  max-width: 44rem;
+  border-radius: var(--ff-pdp-radius, 1.6rem);
+  background: var(--ff-pdp-media-bg, #f0f3f5);
+}
+
+/* Closed, the panel is one row: the heading, "Optional" and a plus. */
+.ff-name__toggle {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 5.6rem;
+  padding: 1.2rem 1.4rem 1.2rem 1.8rem;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: rgb(var(--color-foreground));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ff-name__toggle:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.2rem;
+}
+
+.ff-name__title {
+  flex: 1 1 auto;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* A plus while closed, a minus while open. */
+.ff-name__icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgb(var(--color-background));
+}
+
+.ff-name__icon::before,
+.ff-name__icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.2rem;
+  height: 0.16rem;
+  border-radius: 0.1rem;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 150ms ease;
+}
+
+.ff-name__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.ff-name__toggle[aria-expanded='true'] .ff-name__icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.ff-name__body {
+  display: grid;
+  gap: 1.2rem;
+  padding: 0 1.8rem 1.8rem;
+}
+
+.ff-name__body[hidden] {
+  display: none;
+}
+
+.ff-name__optional,
+.ff-name__text {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.ff-name__text {
+  margin-top: -0.4rem;
+}
+
+.ff-name__field {
+  position: relative;
+}
+
+.ff-name__input {
+  width: 100%;
+  min-height: 4.8rem;
+  padding: 0 4.8rem 0 2rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.2);
+  border-radius: 99rem;
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font: inherit;
+  font-size: 1.6rem;
+  letter-spacing: 0.08rem;
+}
+
+.ff-name__input::placeholder {
+  color: rgba(var(--color-foreground), 0.5);
+  letter-spacing: 0.04rem;
+}
+
+.ff-name__input:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.2rem;
+  box-shadow: none;
+}
+
+.ff-name__clear {
+  position: absolute;
+  top: 50%;
+  right: 0.8rem;
+  display: grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(var(--color-foreground), 0.6);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.ff-name__clear[hidden] {
+  display: none;
+}
+
+.ff-name__clear svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ff-name__clear:hover {
+  color: rgb(var(--color-foreground));
+}
+
+.ff-name__message {
+  margin: 0;
+  font-size: 1.3rem;
+  color: rgb(var(--color-foreground));
+}
+
+.ff-name__message[hidden],
+.ff-name__letters[hidden],
+.ff-name__colors[hidden] {
+  display: none;
+}
+
+/* The name, a tile per letter wearing that letter charm's photo. The tile
+   being edited wears the accent ring. */
+.ff-name__letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ff-name__tile {
+  position: relative;
+  display: grid;
+  width: 4.6rem;
+  height: 4.6rem;
+  padding: 0;
+  place-items: center;
+  overflow: hidden;
+  border: 0.2rem solid transparent;
+  border-radius: var(--ff-pdp-radius-small, 1.2rem);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-heading-family);
+  font-size: 1.7rem;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.ff-name__tile[aria-pressed='true'] {
+  border-color: rgb(var(--ff-pdp-accent, 247, 20, 20));
+}
+
+.ff-name__tile:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.2rem;
+}
+
+.ff-name__image {
+  width: 100%;
+  height: 100%;
+  padding: 0.3rem;
+  object-fit: contain;
+}
+
+.ff-name__image[hidden] {
+  display: none;
+}
+
+/* The photo already shows the letter; the character stands in without one. */
+.ff-name__image:not([hidden]) + .ff-name__char {
+  display: none;
+}
+
+.ff-name__dot {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.3rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 0.15rem solid rgb(var(--color-background));
+  border-radius: 50%;
+  background-position: center;
+  background-size: cover;
+}
+
+.ff-name__colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+}
+
+.ff-name__label {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.ff-name__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.ff-name__swatch {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0.2rem solid rgb(var(--color-background));
+  border-radius: 50%;
+  background-color: rgba(var(--color-foreground), 0.1);
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 0 0 0.1rem rgba(var(--color-foreground), 0.2);
+  cursor: pointer;
+}
+
+.ff-name__swatch[aria-pressed='true'] {
+  box-shadow: 0 0 0 0.2rem rgb(var(--color-foreground));
+}
+
+.ff-name__swatch:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ff-name__swatch:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+}
+
+.ff-name__all {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.3rem;
+  text-underline-offset: 0.3rem;
+  cursor: pointer;
+}
+
+.ff-name__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.4rem;
+}
+
+.ff-name__summary {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: rgb(var(--color-foreground));
+}
+
+.ff-name__remove {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.3rem;
+  text-underline-offset: 0.3rem;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-name__tile,
+  .ff-name__icon::before,
+  .ff-name__icon::after {
+    transition: none;
+  }
+}

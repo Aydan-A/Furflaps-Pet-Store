@@ -1,0 +1,1211 @@
+{% comment %}
+  Furflaps size guide page, used by templates/page.size-guide.json. Bands in
+  the footer's colours (black, red, cream), a neck-size finder, illustrated
+  "how to measure" steps and one card per collar size.
+
+  Each size block holds its numbers in cm; inches are worked out here, and the
+  finder in ff-size-guide.js reads the cm values from the cards' data
+  attributes, so a size is only ever typed in once.
+{% endcomment %}
+{{ 'ff-size-guide.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ff-size-guide.js' | asset_url }}" defer="defer"></script>
+{%- if section.settings.heading_font_source == 'bricolage' -%}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+{%- endif -%}
+
+{%- liquid
+  assign st = section.settings
+  if st.heading_font_source == 'bricolage'
+    assign display_family = "'Bricolage Grotesque', sans-serif"
+    assign display_weight = st.heading_weight
+    assign display_stretch = st.heading_stretch | append: '%'
+  else
+    assign display_family = st.heading_font.family | append: ', ' | append: st.heading_font.fallback_families
+    assign display_weight = st.heading_font.weight
+    assign display_stretch = 'normal'
+  endif
+  if st.body_font_source == 'custom'
+    assign body_family = st.body_font.family | append: ', ' | append: st.body_font.fallback_families
+  else
+    assign body_family = 'var(--font-body-family)'
+  endif
+  assign label_family = st.label_font.family | append: ', ' | append: st.label_font.fallback_families
+-%}
+
+{%- style -%}
+  {{ st.label_font | font_face: font_display: 'swap' }}
+  {%- if st.heading_font_source == 'custom' %}
+    {{ st.heading_font | font_face: font_display: 'swap' }}
+  {%- endif %}
+  {%- if st.body_font_source == 'custom' %}
+    {{ st.body_font | font_face: font_display: 'swap' }}
+    {{ st.body_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {%- endif %}
+
+  #FfSizeGuide-{{ section.id }} {
+    --sg-dark-bg: {{ st.dark_bg }};
+    --sg-dark-text: {{ st.dark_text }};
+    --sg-dark-label: {{ st.dark_label }};
+    --sg-finder-bg: {{ st.finder_bg }};
+    --sg-finder-text: {{ st.finder_text_color }};
+    --sg-input-bg: {{ st.input_bg }};
+    --sg-input-text: {{ st.input_text }};
+    --sg-light-bg: {{ st.light_bg }};
+    --sg-light-text: {{ st.light_text }};
+    --sg-accent: {{ st.accent }};
+    --sg-accent-text: {{ st.accent_text }};
+    --sg-step-bg: {{ st.step_bg }};
+    --sg-step-border: {{ st.step_border }};
+    --sg-art-bg: {{ st.art_bg }};
+    --sg-art-line: {{ st.art_line }};
+    --sg-card-bg: {{ st.card_bg }};
+    --sg-card-text: {{ st.card_text }};
+    --sg-fit-bg: {{ st.fit_bg }};
+    --sg-badge-bg: {{ st.badge_bg }};
+    --sg-badge-text: {{ st.badge_text }};
+    --sg-track: {{ st.track }};
+    --sg-range: {{ st.range }};
+    --sg-button-bg: {{ st.button_bg }};
+    --sg-button-text: {{ st.button_text }};
+    --sg-button-hover-bg: {{ st.button_hover_bg }};
+    --sg-button-hover-text: {{ st.button_hover_text }};
+    --sg-photo-frame: {{ st.photo_frame }};
+    --sg-display: {{ display_family }};
+    --sg-display-weight: {{ display_weight }};
+    --sg-display-stretch: {{ display_stretch }};
+    --sg-heading-case: {{ st.heading_case }};
+    --sg-label: {{ label_family }};
+    --sg-label-weight: {{ st.label_font.weight }};
+    --sg-body: {{ body_family }};
+    --sg-width: {{ st.content_width }}px;
+    --sg-pad: {{ st.mobile_padding }}px;
+    --sg-pad-small: {{ st.mobile_padding_small }}px;
+    --sg-title-min: {{ st.mobile_title_size }}px;
+    --sg-title-max: {{ st.title_size }}px;
+    --sg-h2-min: {{ st.mobile_heading_size }}px;
+    --sg-h2-max: {{ st.heading_size }}px;
+    --sg-step-title: {{ st.step_title_size }}px;
+    --sg-body-size: {{ st.mobile_body_size }}px;
+    --sg-label-size: {{ st.label_size }}px;
+    --sg-letter: {{ st.mobile_letter_size }}px;
+    --sg-neck: {{ st.mobile_neck_size }}px;
+    --sg-photo-width: {{ st.photo_width }}px;
+    --sg-art-height: {{ st.art_height }}px;
+    --sg-step-radius: {{ st.step_radius }}px;
+    --sg-card-radius: {{ st.card_radius }}px;
+    --sg-button-radius: {{ st.button_radius }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #FfSizeGuide-{{ section.id }} {
+      --sg-pad: {{ st.padding }}px;
+      --sg-pad-small: {{ st.padding_small }}px;
+      --sg-body-size: {{ st.body_size }}px;
+      --sg-letter: {{ st.letter_size }}px;
+      --sg-neck: {{ st.neck_size }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  # The range bars share one scale: a little below the smallest size and
+  # a little above the largest.
+  assign scale_lo = 1000
+  assign scale_hi = 0
+  for block in section.blocks
+    if block.type == 'size'
+      if block.settings.neck_min < scale_lo
+        assign scale_lo = block.settings.neck_min
+      endif
+      if block.settings.neck_max > scale_hi
+        assign scale_hi = block.settings.neck_max
+      endif
+    endif
+  endfor
+  assign scale_lo = scale_lo | minus: 6 | at_least: 0
+  assign scale_hi = scale_hi | plus: 5
+  assign scale_span = scale_hi | minus: scale_lo
+  assign scale_lo_in = scale_lo | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+  assign scale_hi_in = scale_hi | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+
+  assign photos = ''
+  if section.settings.photo_1 != blank
+    assign photos = photos | append: '1,'
+  endif
+  if section.settings.photo_2 != blank
+    assign photos = photos | append: '2,'
+  endif
+  if section.settings.photo_3 != blank
+    assign photos = photos | append: '3,'
+  endif
+  assign photo_count = photos | split: ',' | size
+  assign good_points = section.settings.good_points | newline_to_br | split: '<br />'
+-%}
+
+<ff-size-guide id="FfSizeGuide-{{ section.id }}" class="ff-sg" data-unit="cm">
+  <section class="ff-sg__band ff-sg__band--black ff-sg__hero">
+    <div class="ff-sg__inner">
+      <div class="ff-sg__hero-row">
+        <div class="ff-sg__hero-copy">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="ff-sg__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h1 class="ff-sg__title">{{ section.settings.heading | escape }}</h1>
+          {%- if section.settings.intro != blank -%}
+            <p class="ff-sg__intro">{{ section.settings.intro | escape }}</p>
+          {%- endif -%}
+        </div>
+        {%- if photo_count > 0 -%}
+          <div class="ff-sg__photos ff-sg__photos--{{ photo_count }}">
+            {%- for i in (1..3) -%}
+              {%- assign photo_key = 'photo_' | append: i -%}
+              {%- assign photo = section.settings[photo_key] -%}
+              {%- if photo != blank -%}
+                <div class="ff-sg__polaroid">
+                  {{
+                    photo
+                    | image_url: width: 900
+                    | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 360px, 45vw', widths: '300, 450, 600, 900'
+                  }}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- if section.settings.show_finder -%}
+  <section class="ff-sg__band ff-sg__band--red" aria-labelledby="FfSgFinder-{{ section.id }}">
+    <div class="ff-sg__inner ff-sg__finder">
+      <div class="ff-sg__finder-copy">
+        <h2 id="FfSgFinder-{{ section.id }}" class="ff-sg__h2 ff-sg__h2--finder">{{ section.settings.finder_heading | escape }}</h2>
+        {%- if section.settings.finder_text != blank -%}
+          <p class="ff-sg__lead">{{ section.settings.finder_text | escape }}</p>
+        {%- endif -%}
+      </div>
+      <div class="ff-sg__finder-tool">
+        <div class="ff-sg__controls">
+          <div class="ff-sg__field">
+            <label class="ff-sg__label" for="FfSgNeck-{{ section.id }}">Neck size</label>
+            <input
+              id="FfSgNeck-{{ section.id }}"
+              class="ff-sg__input"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="0.1"
+              placeholder="e.g. 38"
+              data-neck
+            >
+          </div>
+          <div class="ff-sg__units" role="group" aria-label="Units">
+            <button type="button" class="ff-sg__unit" data-unit-button="cm" aria-pressed="true">cm</button>
+            <button type="button" class="ff-sg__unit" data-unit-button="in" aria-pressed="false">in</button>
+          </div>
+        </div>
+        <div class="ff-sg__result" aria-live="polite">
+          <p class="ff-sg__result-title" data-result-title hidden></p>
+          <p class="ff-sg__result-body" data-result-body>{{ section.settings.finder_hint | escape }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- if section.settings.show_measure -%}
+  <section class="ff-sg__band ff-sg__band--cream" aria-labelledby="FfSgMeasure-{{ section.id }}">
+    <div class="ff-sg__inner ff-sg__stack">
+      <h2 id="FfSgMeasure-{{ section.id }}" class="ff-sg__h2">{{ section.settings.measure_heading | escape }}</h2>
+      <ol class="ff-sg__steps" role="list">
+        {%- assign step_number = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'step' -%}{%- continue -%}{%- endif -%}
+          {%- assign step_number = step_number | plus: 1 -%}
+          <li class="ff-sg__step" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <div class="ff-sg__art" style="--sg-art-fit: {{ block.settings.image_fit }}; --sg-art-position: {{ block.settings.image_position }};{% if block.settings.image_bg != blank %} background: {{ block.settings.image_bg }};{% endif %}">
+                {{
+                  block.settings.image
+                  | image_url: width: 900
+                  | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 400px, 90vw', widths: '300, 450, 600, 900'
+                }}
+              </div>
+            {%- elsif block.settings.illustration != 'none' -%}
+              <div class="ff-sg__art" aria-hidden="true">
+                {%- case block.settings.illustration -%}
+                  {%- when 'tape' -%}
+                    <svg viewBox="0 0 200 140" width="200" height="140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M76 38 L66 14 L92 30"/><path d="M124 38 L134 14 L108 30"/><circle cx="100" cy="62" r="34"/><circle cx="88" cy="58" r="2.5" fill="currentColor"/><circle cx="112" cy="58" r="2.5" fill="currentColor"/><path d="M94 74 Q100 80 106 74"/><path d="M80 90 L76 136"/><path d="M120 90 L124 136"/><ellipse class="ff-sg__art-accent" cx="100" cy="112" rx="32" ry="9" stroke-dasharray="6 6"/></svg>
+                  {%- when 'fingers' -%}
+                    <svg viewBox="0 0 200 140" width="200" height="140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="82" y="26" width="17" height="88" rx="8.5"/><rect x="102" y="22" width="17" height="92" rx="8.5"/><rect class="ff-sg__art-accent ff-sg__art-cover" x="20" y="58" width="160" height="24" rx="12"/><path d="M28 104 Q100 92 172 104"/></svg>
+                  {%- when 'ruler' -%}
+                    <svg viewBox="0 0 200 140" width="200" height="140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="16" y="70" width="168" height="36" rx="6"/><path d="M28 70 v16 M40 70 v9 M52 70 v16 M64 70 v9 M76 70 v16 M88 70 v9 M100 70 v16 M112 70 v9 M124 70 v16 M136 70 v9 M148 70 v16 M160 70 v9 M172 70 v16" stroke-width="2.5"/><path class="ff-sg__art-accent ff-sg__art-fill" d="M112 34 L124 34 L118 58 Z"/></svg>
+                {%- endcase -%}
+              </div>
+            {%- endif -%}
+            <span class="ff-sg__step-number" aria-hidden="true">{{ step_number }}</span>
+            <h3 class="ff-sg__h3">{{ block.settings.heading | escape }}</h3>
+            <p class="ff-sg__text">{{ block.settings.text | escape }}</p>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- if section.settings.show_sizes -%}
+  <section class="ff-sg__band ff-sg__band--black" aria-labelledby="FfSgSizes-{{ section.id }}">
+    <div class="ff-sg__inner ff-sg__stack">
+      <h2 id="FfSgSizes-{{ section.id }}" class="ff-sg__h2">{{ section.settings.sizes_heading | escape }}</h2>
+      <ul class="ff-sg__sizes" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'size' -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign s = block.settings
+            assign width_in = s.width_cm | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+            assign min_in = s.neck_min | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+            assign max_in = s.neck_max | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+            assign cm_range = s.neck_min | append: '–' | append: s.neck_max | append: ' cm'
+            assign in_range = min_in | append: '–' | append: max_in | append: ' in'
+            assign bar_left = s.neck_min | minus: scale_lo | times: 100.0 | divided_by: scale_span
+            assign bar_width = s.neck_max | minus: s.neck_min | times: 100.0 | divided_by: scale_span
+          -%}
+          <li
+            class="ff-sg__size"
+            data-size
+            data-letter="{{ s.letter | escape }}"
+            data-name="{{ s.name | escape }}"
+            data-min="{{ s.neck_min }}"
+            data-max="{{ s.neck_max }}"
+            {{ block.shopify_attributes }}
+          >
+            <span class="ff-sg__fit-badge">Your fit</span>
+            <p class="ff-sg__size-head">
+              <span class="ff-sg__letter">{{ s.letter | escape }}</span>
+              <span class="ff-sg__label">{{ s.name | escape }}</span>
+            </p>
+            <div>
+              <p class="ff-sg__label">Collar width</p>
+              <span class="ff-sg__strip" style="--strip-height: {{ s.width_cm }}rem; --strip-color: {{ s.strip_color }};"></span>
+              <p class="ff-sg__text">
+                <span data-show="cm">{{ s.width_cm }} cm ({{ width_in }} in)</span>
+                <span data-show="in">{{ width_in }} in ({{ s.width_cm }} cm)</span>
+              </p>
+            </div>
+            <div>
+              <p class="ff-sg__label">Fits neck</p>
+              <p class="ff-sg__neck">
+                <span data-show="cm">{{ cm_range }}</span>
+                <span data-show="in">{{ in_range }}</span>
+              </p>
+              <p class="ff-sg__neck-alt">
+                <span data-show="cm">{{ in_range }}</span>
+                <span data-show="in">{{ cm_range }}</span>
+              </p>
+            </div>
+            <div aria-hidden="true">
+              <div class="ff-sg__bar" data-lo="{{ scale_lo }}" data-span="{{ scale_span }}">
+                <span class="ff-sg__bar-range" style="left: {{ bar_left | round: 2 }}%; width: {{ bar_width | round: 2 }}%;"></span>
+                <span class="ff-sg__bar-marker" data-marker hidden></span>
+              </div>
+              <p class="ff-sg__scale">
+                <span data-show="cm">{{ scale_lo }} cm</span><span data-show="in">{{ scale_lo_in }} in</span>
+                <span data-show="cm">{{ scale_hi }} cm</span><span data-show="in">{{ scale_hi_in }} in</span>
+              </p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- if section.settings.show_leash -%}
+  <section class="ff-sg__band ff-sg__band--black ff-sg__leash" aria-labelledby="FfSgLeash-{{ section.id }}">
+    <div class="ff-sg__inner ff-sg__leash-row">
+      <div>
+        <p class="ff-sg__eyebrow">{{ section.settings.leash_label | escape }}</p>
+        <h2 id="FfSgLeash-{{ section.id }}" class="ff-sg__h2 ff-sg__h2--leash">{{ section.settings.leash_heading | escape }}</h2>
+        <p class="ff-sg__lead">{{ section.settings.leash_text | escape }}</p>
+      </div>
+      <svg class="ff-sg__leash-art" viewBox="0 0 600 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="50" cy="34" rx="40" ry="22"/><path d="M90 34 H540"/><rect class="ff-sg__art-accent" x="540" y="24" width="40" height="20" rx="6"/><path d="M10 72 H580 M10 64 v16 M580 64 v16" stroke-width="2"/></svg>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- if section.settings.show_help -%}
+  <section class="ff-sg__band ff-sg__band--cream" aria-labelledby="FfSgHelp-{{ section.id }}">
+    <div class="ff-sg__inner ff-sg__help">
+      <div class="ff-sg__help-main">
+        <h2 id="FfSgHelp-{{ section.id }}" class="ff-sg__h2">{{ section.settings.help_heading | escape }}</h2>
+        {%- if section.settings.help_text != blank -%}
+          <p class="ff-sg__lead">{{ section.settings.help_text | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.help_link != blank and section.settings.help_button != blank -%}
+          <a class="ff-sg__button" href="{{ section.settings.help_link }}">{{ section.settings.help_button | escape }}</a>
+        {%- endif -%}
+      </div>
+      {%- if good_points.size > 0 and section.settings.good_points != blank -%}
+        <div class="ff-sg__good">
+          <h3 class="ff-sg__good-title">{{ section.settings.good_heading | escape }}</h3>
+          {%- for point in good_points -%}
+            {%- assign tip = point | strip -%}
+            {%- if tip != blank -%}
+              <p class="ff-sg__good-point">{{ tip | escape }}</p>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+  {%- endif -%}
+</ff-size-guide>
+
+{% schema %}
+{
+  "name": "Furflaps size guide",
+  "tag": "div",
+  "class": "ff-size-guide-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Top"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "Furflaps fit guide"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Size guide"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Every collar has an adjustable buckle and several size holes. Measure once, find your size, and get back to the fun part: the charms."
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_1",
+      "label": "Photo 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_2",
+      "label": "Photo 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_3",
+      "label": "Photo 3"
+    },
+    {
+      "type": "header",
+      "content": "Size finder"
+    },
+    {
+      "type": "text",
+      "id": "finder_heading",
+      "label": "Heading",
+      "default": "What’s the neck size?"
+    },
+    {
+      "type": "text",
+      "id": "finder_text",
+      "label": "Text",
+      "default": "Type it in and we’ll tell you which size to pick."
+    },
+    {
+      "type": "textarea",
+      "id": "finder_hint",
+      "label": "Text before a size is typed",
+      "default": "Falls in two sizes? We pick the one where you sit closest to the middle, so there’s room to adjust either way."
+    },
+    {
+      "type": "header",
+      "content": "Sections"
+    },
+    {
+      "type": "text",
+      "id": "measure_heading",
+      "label": "How to measure heading",
+      "default": "How to measure"
+    },
+    {
+      "type": "text",
+      "id": "sizes_heading",
+      "label": "Sizes heading",
+      "default": "Collar sizes"
+    },
+    {
+      "type": "header",
+      "content": "Leash"
+    },
+    {
+      "type": "text",
+      "id": "leash_label",
+      "label": "Small label",
+      "default": "Leash · one size"
+    },
+    {
+      "type": "text",
+      "id": "leash_heading",
+      "label": "Heading",
+      "default": "150 cm"
+    },
+    {
+      "type": "text",
+      "id": "leash_text",
+      "label": "Text",
+      "default": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long"
+    },
+    {
+      "type": "header",
+      "content": "Help"
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Heading",
+      "default": "Between sizes?"
+    },
+    {
+      "type": "textarea",
+      "id": "help_text",
+      "label": "Text",
+      "default": "Send us your pet’s neck measurement and we’ll help you choose."
+    },
+    {
+      "type": "text",
+      "id": "help_button",
+      "label": "Button label",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "help_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "good_heading",
+      "label": "Tips heading",
+      "default": "Good to know"
+    },
+    {
+      "type": "textarea",
+      "id": "good_points",
+      "label": "Tips",
+      "info": "One tip per line.",
+      "default": "Check the fit every now and then, especially for growing puppies and kittens."
+    },
+    {
+      "type": "header",
+      "content": "Show sections"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_finder",
+      "label": "Show size finder",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_measure",
+      "label": "Show how to measure",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sizes",
+      "label": "Show collar sizes",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_leash",
+      "label": "Show leash",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_help",
+      "label": "Show help and tips",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Fonts"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_source",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "bricolage",
+          "label": "Bricolage Grotesque (footer wordmark)"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "bricolage"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font from the library",
+      "info": "Used when \"Choose from the font library\" is selected.",
+      "default": "archivo_black_n4"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Bricolage weight",
+      "options": [
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "800"
+    },
+    {
+      "type": "range",
+      "id": "heading_stretch",
+      "label": "Bricolage width",
+      "min": 75,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 75
+    },
+    {
+      "type": "select",
+      "id": "heading_case",
+      "label": "Heading letters",
+      "options": [
+        {
+          "value": "uppercase",
+          "label": "All capitals"
+        },
+        {
+          "value": "none",
+          "label": "As typed"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "font_picker",
+      "id": "label_font",
+      "label": "Label and button font",
+      "default": "archivo_n8"
+    },
+    {
+      "type": "select",
+      "id": "body_font_source",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme body font"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font from the library",
+      "info": "Used when \"Choose from the font library\" is selected.",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "header",
+      "content": "Text sizes"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Page title",
+      "min": 60,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "mobile_title_size",
+      "label": "Page title on mobile",
+      "min": 40,
+      "max": 140,
+      "step": 2,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Section headings",
+      "min": 32,
+      "max": 140,
+      "step": 2,
+      "unit": "px",
+      "default": 104
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Section headings on mobile",
+      "min": 24,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "step_title_size",
+      "label": "Step titles",
+      "min": 16,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_body_size",
+      "label": "Body text on mobile",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Small labels",
+      "min": 9,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "letter_size",
+      "label": "Size letter (S, M, L)",
+      "min": 48,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "mobile_letter_size",
+      "label": "Size letter on mobile",
+      "min": 48,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "neck_size",
+      "label": "Neck range",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "mobile_neck_size",
+      "label": "Neck range on mobile",
+      "min": 20,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 960,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1300
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Space above and below each band",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Space above and below each band on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_small",
+      "label": "Space in the finder and leash bands",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_small",
+      "label": "Space in the finder and leash bands on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "photo_width",
+      "label": "Photo width",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 360
+    },
+    {
+      "type": "range",
+      "id": "art_height",
+      "label": "Step picture height",
+      "min": 80,
+      "max": 320,
+      "step": 10,
+      "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "step_radius",
+      "label": "Step card corners",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Size card corners",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button corners",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "header",
+      "content": "Colours: dark bands"
+    },
+    {
+      "type": "color",
+      "id": "dark_bg",
+      "label": "Background",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "dark_text",
+      "label": "Text",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "dark_label",
+      "label": "Small labels and leash clip",
+      "default": "#e2453a"
+    },
+    {
+      "type": "color",
+      "id": "photo_frame",
+      "label": "Photo frame",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Colours: size finder"
+    },
+    {
+      "type": "color",
+      "id": "finder_bg",
+      "label": "Background",
+      "default": "#cc302a"
+    },
+    {
+      "type": "color",
+      "id": "finder_text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_bg",
+      "label": "Input and selected unit background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_text",
+      "label": "Input and selected unit text",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Colours: light bands"
+    },
+    {
+      "type": "color",
+      "id": "light_bg",
+      "label": "Background",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "light_text",
+      "label": "Text",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent (step numbers, drawings, tips heading)",
+      "default": "#cc302a"
+    },
+    {
+      "type": "color",
+      "id": "accent_text",
+      "label": "Text on accent",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Colours: how to measure"
+    },
+    {
+      "type": "color",
+      "id": "step_bg",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "step_border",
+      "label": "Card border",
+      "default": "#e2d5bb"
+    },
+    {
+      "type": "color",
+      "id": "art_bg",
+      "label": "Picture background",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "art_line",
+      "label": "Drawing lines",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Colours: size cards"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "card_text",
+      "label": "Card text",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "fit_bg",
+      "label": "Recommended card background",
+      "default": "#e2453a"
+    },
+    {
+      "type": "color",
+      "id": "badge_bg",
+      "label": "\"Your fit\" label background",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "badge_text",
+      "label": "\"Your fit\" label text",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "track",
+      "label": "Range bar track",
+      "default": "#d9ccb3"
+    },
+    {
+      "type": "color",
+      "id": "range",
+      "label": "Range bar fill",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Colours: button"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Background",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Text",
+      "default": "#f6ecd8"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg",
+      "label": "Background on hover",
+      "default": "#cc302a"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text",
+      "label": "Text on hover",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Measuring step",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select",
+          "id": "illustration",
+          "label": "Drawing",
+          "options": [
+            {
+              "value": "tape",
+              "label": "Tape around the neck"
+            },
+            {
+              "value": "fingers",
+              "label": "Two fingers under the collar"
+            },
+            {
+              "value": "ruler",
+              "label": "Ruler"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "tape"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture",
+          "info": "Shown in place of the drawing."
+        },
+        {
+          "type": "select",
+          "id": "image_fit",
+          "label": "Picture fit",
+          "options": [
+            {
+              "value": "contain",
+              "label": "Show whole picture"
+            },
+            {
+              "value": "cover",
+              "label": "Fill the box"
+            }
+          ],
+          "default": "contain"
+        },
+        {
+          "type": "select",
+          "id": "image_position",
+          "label": "Picture position",
+          "info": "Which part stays in view when the picture fills the box.",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Middle"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "color",
+          "id": "image_bg",
+          "label": "Picture background",
+          "info": "Fills the space around a picture shown whole. Leave empty for the drawing background colour."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Wrap the tape"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Wrap a soft measuring tape around your pet’s neck, where the collar will sit."
+        }
+      ]
+    },
+    {
+      "type": "size",
+      "name": "Collar size",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "letter",
+          "label": "Size",
+          "default": "M"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Medium"
+        },
+        {
+          "type": "number",
+          "id": "width_cm",
+          "label": "Collar width (cm)",
+          "default": 2
+        },
+        {
+          "type": "number",
+          "id": "neck_min",
+          "label": "Smallest neck (cm)",
+          "default": 31
+        },
+        {
+          "type": "number",
+          "id": "neck_max",
+          "label": "Largest neck (cm)",
+          "default": 50
+        },
+        {
+          "type": "color",
+          "id": "strip_color",
+          "label": "Width strip colour",
+          "default": "#FFE15A"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Furflaps size guide"
+    }
+  ]
+}
+{% endschema %}
