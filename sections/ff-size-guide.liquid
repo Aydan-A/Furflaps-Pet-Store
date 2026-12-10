@@ -225,7 +225,7 @@
           {%- assign step_number = step_number | plus: 1 -%}
           <li class="ff-sg__step" {{ block.shopify_attributes }}>
             {%- if block.settings.image != blank -%}
-              <div class="ff-sg__art" style="--sg-art-fit: {{ block.settings.image_fit }};">
+              <div class="ff-sg__art" style="--sg-art-fit: {{ block.settings.image_fit }}; --sg-art-position: {{ block.settings.image_position }};">
                 {{
                   block.settings.image
                   | image_url: width: 900
@@ -1116,6 +1116,27 @@
             }
           ],
           "default": "contain"
+        },
+        {
+          "type": "select",
+          "id": "image_position",
+          "label": "Picture position",
+          "info": "Which part stays in view when the picture fills the box.",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Middle"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ],
+          "default": "center"
         },
         {
           "type": "text",

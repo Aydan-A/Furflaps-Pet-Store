@@ -16,6 +16,9 @@
           "type": "step",
           "settings": {
             "illustration": "tape",
+            "image": "shopify://shop_images/size-guide-collar-position.webp",
+            "image_fit": "cover",
+            "image_position": "top",
             "heading": "Wrap the tape",
             "text": "Wrap a soft measuring tape around your pet’s neck, where the collar will sit. No tape? Use string, then measure it against a ruler."
           }
@@ -96,7 +99,8 @@
         "help_button": "Contact us",
         "help_link": "shopify://pages/contact",
         "good_heading": "Good to know",
-        "good_points": "Check the fit every now and then, especially for growing puppies and kittens.\nThe buckle has several holes, so each size adjusts across its whole range."
+        "good_points": "Check the fit every now and then, especially for growing puppies and kittens.\nThe buckle has several holes, so each size adjusts across its whole range.",
+        "art_height": 260
       }
     },
     "feature_highlights_CUNtit": {
