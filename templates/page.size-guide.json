@@ -1,0 +1,88 @@
+{
+  "sections": {
+    "size_guide": {
+      "type": "ff-size-guide",
+      "blocks": {
+        "step_tape": {
+          "type": "step",
+          "settings": {
+            "illustration": "tape",
+            "heading": "Wrap the tape",
+            "text": "Wrap a soft measuring tape around your pet’s neck, where the collar will sit. No tape? Use string, then measure it against a ruler."
+          }
+        },
+        "step_fingers": {
+          "type": "step",
+          "settings": {
+            "illustration": "fingers",
+            "heading": "Two-finger check",
+            "text": "Keep it snug but comfortable: you should be able to slide two fingers between the tape and your pet’s neck."
+          }
+        },
+        "step_match": {
+          "type": "step",
+          "settings": {
+            "illustration": "ruler",
+            "heading": "Match your number",
+            "text": "Choose the size whose neck range includes your number. Fits two? Pick the one where you sit closer to the middle."
+          }
+        },
+        "size_s": {
+          "type": "size",
+          "settings": {
+            "letter": "S",
+            "name": "Small",
+            "width_cm": 1.5,
+            "neck_min": 26,
+            "neck_max": 42,
+            "strip_color": "#87CEEB"
+          }
+        },
+        "size_m": {
+          "type": "size",
+          "settings": {
+            "letter": "M",
+            "name": "Medium",
+            "width_cm": 2,
+            "neck_min": 31,
+            "neck_max": 50,
+            "strip_color": "#FFE15A"
+          }
+        },
+        "size_l": {
+          "type": "size",
+          "settings": {
+            "letter": "L",
+            "name": "Large",
+            "width_cm": 2.5,
+            "neck_min": 38,
+            "neck_max": 60,
+            "strip_color": "#98E4C1"
+          }
+        }
+      },
+      "block_order": ["step_tape", "step_fingers", "step_match", "size_s", "size_m", "size_l"],
+      "settings": {
+        "eyebrow": "Furflaps fit guide",
+        "heading": "Size guide",
+        "intro": "Every collar has an adjustable buckle and several size holes. Measure once, find your size, and get back to the fun part: the charms.",
+        "photo_1": "shopify://shop_images/9418dcff-48bc-4c2a-afba-e1e2eacbcaf7_1.png",
+        "finder_heading": "What’s the neck size?",
+        "finder_text": "Type it in and we’ll tell you which size to pick.",
+        "finder_hint": "Falls in two sizes? We pick the one where you sit closest to the middle, so there’s room to adjust either way.",
+        "measure_heading": "How to measure",
+        "sizes_heading": "Collar sizes",
+        "leash_label": "Leash · one size",
+        "leash_heading": "150 cm",
+        "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long",
+        "help_heading": "Between sizes?",
+        "help_text": "Send us your pet’s neck measurement and we’ll help you choose.",
+        "help_button": "Contact us",
+        "help_link": "shopify://pages/contact",
+        "good_heading": "Good to know",
+        "good_points": "Check the fit every now and then, especially for growing puppies and kittens.\nThe buckle has several holes, so each size adjusts across its whole range."
+      }
+    }
+  },
+  "order": ["size_guide"]
+}
