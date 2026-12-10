@@ -16,8 +16,10 @@
           "type": "step",
           "settings": {
             "illustration": "tape",
-            "image": "shopify://shop_images/112e33589bf4a3750d02a626fed5109c31f74408.webp",
-            "image_fit": "cover",
+            "image": "shopify://shop_images/size-guide-collar-position.jpg",
+            "image_fit": "contain",
+            "image_position": "center",
+            "image_bg": "#ffffff",
             "heading": "Wrap the tape",
             "text": "Wrap a soft measuring tape around your pet’s neck, where the collar will sit. No tape? Use string, then measure it against a ruler."
           }
@@ -133,7 +135,7 @@
         "padding_small": 56,
         "mobile_padding_small": 56,
         "photo_width": 360,
-        "art_height": 150,
+        "art_height": 240,
         "step_radius": 20,
         "card_radius": 8,
         "button_radius": 28,

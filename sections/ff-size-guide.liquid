@@ -225,7 +225,7 @@
           {%- assign step_number = step_number | plus: 1 -%}
           <li class="ff-sg__step" {{ block.shopify_attributes }}>
             {%- if block.settings.image != blank -%}
-              <div class="ff-sg__art" style="--sg-art-fit: {{ block.settings.image_fit }}; --sg-art-position: {{ block.settings.image_position }};">
+              <div class="ff-sg__art" style="--sg-art-fit: {{ block.settings.image_fit }}; --sg-art-position: {{ block.settings.image_position }};{% if block.settings.image_bg != blank %} background: {{ block.settings.image_bg }};{% endif %}">
                 {{
                   block.settings.image
                   | image_url: width: 900
@@ -1137,6 +1137,12 @@
             }
           ],
           "default": "center"
+        },
+        {
+          "type": "color",
+          "id": "image_bg",
+          "label": "Picture background",
+          "info": "Fills the space around a picture shown whole. Leave empty for the drawing background colour."
         },
         {
           "type": "text",
