@@ -1,5 +1,5 @@
-/* Furflaps size guide finder. Reads each size card's neck range (in cm) from
-   its data attributes, recommends the size whose range holds the typed
+/* Furflaps size guide finder. Reads each size row's neck range (in cm) from
+   its data attributes, highlights the size whose range holds the typed
    number, preferring the one where it sits closest to the middle, and
    switches every number on the page between cm and in. */
 
@@ -13,21 +13,18 @@ if (!customElements.get('ff-size-guide')) {
         this.resultTitle = this.querySelector('[data-result-title]');
         this.resultBody = this.querySelector('[data-result-body]');
         this.hint = this.resultBody ? this.resultBody.textContent : '';
-        this.sizes = Array.from(this.querySelectorAll('[data-size]')).map((card) => ({
-          card,
-          letter: card.dataset.letter,
-          name: card.dataset.name,
-          min: parseFloat(card.dataset.min),
-          max: parseFloat(card.dataset.max),
-          marker: card.querySelector('[data-marker]'),
-          bar: card.querySelector('.ff-sg__bar'),
+        this.sizes = Array.from(this.querySelectorAll('[data-size]')).map((row) => ({
+          row,
+          letter: row.dataset.letter,
+          name: row.dataset.name,
+          min: parseFloat(row.dataset.min),
+          max: parseFloat(row.dataset.max),
         }));
-        if (!this.input) return;
 
-        this.input.addEventListener('input', () => this.update());
         this.unitButtons.forEach((button) => {
           button.addEventListener('click', () => this.setUnit(button.dataset.unitButton));
         });
+        if (this.input) this.input.addEventListener('input', () => this.update());
       }
 
       get unit() {
@@ -36,7 +33,7 @@ if (!customElements.get('ff-size-guide')) {
 
       setUnit(unit) {
         if (unit === this.unit) return;
-        const value = parseFloat(this.input.value);
+        const value = this.input ? parseFloat(this.input.value) : NaN;
         if (!Number.isNaN(value)) {
           const converted = unit === 'in' ? value / 2.54 : value * 2.54;
           this.input.value = String(Math.round(converted * 10) / 10);
@@ -49,6 +46,7 @@ if (!customElements.get('ff-size-guide')) {
       }
 
       update() {
+        if (!this.input) return;
         const raw = parseFloat(this.input.value);
         const has = !Number.isNaN(raw) && raw > 0;
         const cm = has ? (this.unit === 'in' ? raw * 2.54 : raw) : null;
@@ -61,16 +59,7 @@ if (!customElements.get('ff-size-guide')) {
         });
         const best = pick ? pick.size : null;
 
-        this.sizes.forEach((size) => {
-          size.card.classList.toggle('is-fit', size === best);
-          if (!size.marker || !size.bar) return;
-          const lo = parseFloat(size.bar.dataset.lo);
-          const span = parseFloat(size.bar.dataset.span);
-          const onScale = has && cm >= lo && cm <= lo + span;
-          size.marker.hidden = !onScale;
-          if (onScale) size.marker.style.left = `${((cm - lo) / span) * 100}%`;
-        });
-
+        this.sizes.forEach((size) => size.row.classList.toggle('is-fit', size === best));
         this.showResult(has, raw, cm, best, fits);
       }
 
@@ -90,7 +79,7 @@ if (!customElements.get('ff-size-guide')) {
 
         if (best) {
           const others = fits.filter((size) => size !== best).map((size) => size.letter);
-          title = `Size ${best.letter} · ${best.name}`;
+          title = `Your size: ${best.name} (${best.letter})`;
           body = others.length
             ? `${shown} also fits ${others.join(' and ')}, but you sit closest to the middle of ${best.letter}, so there’s room to adjust either way.`
             : `${shown} sits inside the ${best.letter} range.`;

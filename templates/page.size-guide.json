@@ -19,7 +19,6 @@
             "image": "shopify://shop_images/size-guide-collar-position.jpg",
             "image_fit": "contain",
             "image_position": "center",
-            "image_bg": "#ffffff",
             "heading": "Wrap the tape",
             "text": "Wrap a soft measuring tape around your pet’s neck, where the collar will sit. No tape? Use string, then measure it against a ruler."
           }
@@ -31,7 +30,6 @@
             "image": "shopify://shop_images/images-11.jpg",
             "image_fit": "cover",
             "image_position": "center",
-            "image_bg": "",
             "heading": "Two-finger check",
             "text": "Keep it snug but comfortable: you should be able to slide two fingers between the tape and your pet’s neck."
           }
@@ -43,7 +41,6 @@
             "image": "shopify://shop_images/dog-neck-measurement_png.avif",
             "image_fit": "cover",
             "image_position": "top",
-            "image_bg": "",
             "heading": "Match your number",
             "text": "Choose the size whose neck range includes your number. Fits two? Pick the one where you sit closer to the middle."
           }
@@ -55,8 +52,7 @@
             "name": "Small",
             "width_cm": 1.5,
             "neck_min": 26,
-            "neck_max": 42,
-            "strip_color": "#87ceeb"
+            "neck_max": 42
           }
         },
         "size_m": {
@@ -66,8 +62,7 @@
             "name": "Medium",
             "width_cm": 2,
             "neck_min": 31,
-            "neck_max": 50,
-            "strip_color": "#ffe15a"
+            "neck_max": 50
           }
         },
         "size_l": {
@@ -77,8 +72,7 @@
             "name": "Large",
             "width_cm": 2.5,
             "neck_min": 38,
-            "neck_max": 60,
-            "strip_color": "#98e4c1"
+            "neck_max": 60
           }
         }
       },
@@ -113,64 +107,7 @@
         "show_measure": true,
         "show_sizes": true,
         "show_leash": true,
-        "show_help": true,
-        "heading_font_source": "bricolage",
-        "heading_font": "archivo_black_n4",
-        "heading_weight": "800",
-        "heading_stretch": 75,
-        "heading_case": "uppercase",
-        "label_font": "archivo_n8",
-        "body_font_source": "theme",
-        "body_font": "assistant_n4",
-        "title_size": 200,
-        "mobile_title_size": 88,
-        "heading_size": 104,
-        "mobile_heading_size": 56,
-        "step_title_size": 26,
-        "body_size": 16,
-        "mobile_body_size": 16,
-        "label_size": 12,
-        "letter_size": 160,
-        "mobile_letter_size": 160,
-        "neck_size": 44,
-        "mobile_neck_size": 44,
-        "content_width": 1300,
-        "padding": 80,
-        "mobile_padding": 56,
-        "padding_small": 56,
-        "mobile_padding_small": 56,
-        "photo_width": 360,
-        "art_height": 240,
-        "step_radius": 20,
-        "card_radius": 8,
-        "button_radius": 28,
-        "dark_bg": "#F2F2F2",
-        "dark_text": "#000000",
-        "dark_label": "#e2453a",
-        "photo_frame": "#ffffff",
-        "finder_bg": "#cc302a",
-        "finder_text_color": "#ffffff",
-        "input_bg": "#ffffff",
-        "input_text": "#121212",
-        "light_bg": "#f6ecd8",
-        "light_text": "#121212",
-        "accent": "#cc302a",
-        "accent_text": "#ffffff",
-        "step_bg": "#ffffff",
-        "step_border": "#e2d5bb",
-        "art_bg": "#f6ecd8",
-        "art_line": "#121212",
-        "card_bg": "#f6ecd8",
-        "card_text": "#121212",
-        "fit_bg": "#e2453a",
-        "badge_bg": "#121212",
-        "badge_text": "#f6ecd8",
-        "track": "#d9ccb3",
-        "range": "#121212",
-        "button_bg": "#121212",
-        "button_text": "#f6ecd8",
-        "button_hover_bg": "#cc302a",
-        "button_hover_text": "#ffffff"
+        "show_help": true
       }
     },
     "feature_highlights_CUNtit": {
