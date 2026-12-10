@@ -112,7 +112,7 @@
       "settings": {
         "measure_heading": "How to measure",
         "art_shape": "square",
-        "background": "#ffffff",
+        "background": "#FFFFFF",
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
         "padding_top": 40,
@@ -215,7 +215,7 @@
         "leash_label": "Leash",
         "leash_heading": "150 cm",
         "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long",
-        "background": "#ffffff",
+        "background": "#F2F2F2",
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
         "padding_top": 24,
@@ -233,7 +233,7 @@
         "mobile_heading_size": 26,
         "body_size": 16,
         "eyebrow_size": 11,
-        "panel_background": "#f4f4f4"
+        "panel_background": "#FFFFFF"
       }
     },
     "sg_help": {
