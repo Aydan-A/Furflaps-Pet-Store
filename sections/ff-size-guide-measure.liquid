@@ -1,0 +1,428 @@
+{% comment %}
+  Furflaps size guide: the "how to measure" steps. Part of templates/page.size-guide.json; each part
+  of the page is its own section so it can be styled and moved on its own.
+{% endcomment %}
+{%- render 'ff-size-guide-style', section: section -%}
+
+<div id="FfSg-{{ section.id }}" class="ff-sg">
+  <div class="ff-sg__inner ff-sg__block">
+    <h2 class="ff-sg__h2">{{ section.settings.measure_heading | escape }}</h2>
+    <ol class="ff-sg__steps" role="list">
+      {%- for block in section.blocks -%}
+        <li class="ff-sg__step" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <div class="ff-sg__art" style="--sg-art-fit: {{ block.settings.image_fit }}; --sg-art-position: {{ block.settings.image_position }};">
+              {{
+                block.settings.image
+                | image_url: width: 1000
+                | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 400px, 100vw', widths: '400, 600, 800, 1000'
+              }}
+            </div>
+          {%- elsif block.settings.illustration != 'none' -%}
+                <div class="ff-sg__art ff-sg__art--drawing" aria-hidden="true">
+                  {%- case block.settings.illustration -%}
+                    {%- when 'tape' -%}
+                      <svg viewBox="0 0 200 140" width="200" height="140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M76 38 L66 14 L92 30"/><path d="M124 38 L134 14 L108 30"/><circle cx="100" cy="62" r="34"/><circle cx="88" cy="58" r="2.5" fill="currentColor"/><circle cx="112" cy="58" r="2.5" fill="currentColor"/><path d="M94 74 Q100 80 106 74"/><path d="M80 90 L76 136"/><path d="M120 90 L124 136"/><ellipse class="ff-sg__art-accent" cx="100" cy="112" rx="32" ry="9" stroke-dasharray="6 6"/></svg>
+                    {%- when 'fingers' -%}
+                      <svg viewBox="0 0 200 140" width="200" height="140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="82" y="26" width="17" height="88" rx="8.5"/><rect x="102" y="22" width="17" height="92" rx="8.5"/><rect class="ff-sg__art-accent ff-sg__art-cover" x="20" y="58" width="160" height="24" rx="12"/><path d="M28 104 Q100 92 172 104"/></svg>
+                    {%- when 'ruler' -%}
+                      <svg viewBox="0 0 200 140" width="200" height="140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="16" y="70" width="168" height="36" rx="6"/><path d="M28 70 v16 M40 70 v9 M52 70 v16 M64 70 v9 M76 70 v16 M88 70 v9 M100 70 v16 M112 70 v9 M124 70 v16 M136 70 v9 M148 70 v16 M160 70 v9 M172 70 v16" stroke-width="2.5"/><path class="ff-sg__art-accent ff-sg__art-fill" d="M112 34 L124 34 L118 58 Z"/></svg>
+                  {%- endcase -%}
+                </div>
+              {%- endif -%}
+          <h3 class="ff-sg__step-title">
+            <span class="ff-sg__step-number" aria-hidden="true">{{ forloop.index }}</span>
+            {{ block.settings.heading | escape }}
+          </h3>
+          <p class="ff-sg__text ff-sg__muted">{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Size guide: measuring",
+  "tag": "section",
+  "class": "ff-size-guide-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "measure_heading",
+      "label": "Heading",
+      "default": "How to measure"
+    },
+    {
+      "type": "select",
+      "id": "art_shape",
+      "label": "Picture shape",
+      "options": [
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "tall",
+          "label": "Tall (3:4)"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape (4:3)"
+        },
+        {
+          "value": "natural",
+          "label": "Each picture’s own shape"
+        }
+      ],
+      "default": "square",
+      "info": "One shape for every step keeps the step titles in line."
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Secondary text",
+      "default": "#5c5c5c"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Space above on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Space below on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 960,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Corner roundness",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Fonts"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_source",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme heading font"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font from the library",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "body_font_source",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme body font"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font from the library",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "header",
+      "content": "Text sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading",
+      "min": 18,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Heading on mobile",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "step_title_size",
+      "label": "Step titles",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Card border",
+      "default": "#e2e2e2"
+    },
+    {
+      "type": "color",
+      "id": "art_background",
+      "label": "Picture background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "panel_background",
+      "label": "Drawing background",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Drawing accent",
+      "default": "#df1212"
+    },
+    {
+      "type": "color",
+      "id": "number_background",
+      "label": "Step number background",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "number_text",
+      "label": "Step number text",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Measuring step",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture"
+        },
+        {
+          "type": "select",
+          "id": "image_fit",
+          "label": "Picture fit",
+          "options": [
+            {
+              "value": "contain",
+              "label": "Show whole picture"
+            },
+            {
+              "value": "cover",
+              "label": "Fill the box"
+            }
+          ],
+          "default": "contain"
+        },
+        {
+          "type": "select",
+          "id": "image_position",
+          "label": "Picture position",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Middle"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ],
+          "default": "center",
+          "info": "Which part stays in view when the picture fills the box."
+        },
+        {
+          "type": "select",
+          "id": "illustration",
+          "label": "Drawing when there is no picture",
+          "options": [
+            {
+              "value": "tape",
+              "label": "Tape around the neck"
+            },
+            {
+              "value": "fingers",
+              "label": "Two fingers under the collar"
+            },
+            {
+              "value": "ruler",
+              "label": "Ruler"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "tape"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Wrap the tape"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Wrap a soft measuring tape around your pet’s neck, where the collar will sit."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Size guide: measuring"
+    }
+  ]
+}
+{% endschema %}

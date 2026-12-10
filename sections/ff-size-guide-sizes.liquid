@@ -1,0 +1,374 @@
+{% comment %}
+  Furflaps size guide: the collar size table. Each size is typed once in cm; inches are worked
+  out here, and the finder reads the cm values from the rows. Part of templates/page.size-guide.json; each part
+  of the page is its own section so it can be styled and moved on its own.
+{% endcomment %}
+{%- render 'ff-size-guide-style', section: section -%}
+
+<div id="FfSg-{{ section.id }}" class="ff-sg">
+  <div class="ff-sg__inner ff-sg__block">
+    <h2 class="ff-sg__h2">{{ section.settings.sizes_heading | escape }}</h2>
+    {%- if section.settings.sizes_text != blank -%}
+      <p class="ff-sg__text ff-sg__muted">{{ section.settings.sizes_text | escape }}</p>
+    {%- endif -%}
+    <div class="ff-sg__table-wrap">
+      <table class="ff-sg__table">
+        <thead>
+          <tr>
+            <th scope="col">{{ section.settings.size_column | escape }}</th>
+            <th scope="col">{{ section.settings.neck_column | escape }}</th>
+            <th scope="col">{{ section.settings.width_column | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign s = block.settings
+              assign width_in = s.width_cm | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+              assign min_in = s.neck_min | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+              assign max_in = s.neck_max | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+            -%}
+            <tr
+              class="ff-sg__row"
+              data-size
+              data-letter="{{ s.letter | escape }}"
+              data-name="{{ s.name | escape }}"
+              data-min="{{ s.neck_min }}"
+              data-max="{{ s.neck_max }}"
+              {{ block.shopify_attributes }}
+            >
+              <th scope="row">
+                <span>{{ s.name | escape }} ({{ s.letter | escape }})</span>
+                <span class="ff-sg__fit-tag">Your fit</span>
+              </th>
+              <td>
+                <span data-show="cm">{{ s.neck_min }}–{{ s.neck_max }} cm</span>
+                <span data-show="in">{{ min_in }}–{{ max_in }} in</span>
+              </td>
+              <td>
+                <span data-show="cm">{{ s.width_cm }} cm</span>
+                <span data-show="in">{{ width_in }} in</span>
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Size guide: sizes",
+  "tag": "section",
+  "class": "ff-size-guide-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "sizes_heading",
+      "label": "Heading",
+      "default": "Collar sizes"
+    },
+    {
+      "type": "textarea",
+      "id": "sizes_text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "size_column",
+      "label": "Size column",
+      "default": "Size"
+    },
+    {
+      "type": "text",
+      "id": "neck_column",
+      "label": "Neck column",
+      "default": "Fits neck"
+    },
+    {
+      "type": "text",
+      "id": "width_column",
+      "label": "Width column",
+      "default": "Collar width"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Secondary text",
+      "default": "#5c5c5c"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Space above on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Space below on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 960,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Corner roundness",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Fonts"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_source",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme heading font"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font from the library",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "body_font_source",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme body font"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font from the library",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "header",
+      "content": "Text sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading",
+      "min": 18,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Heading on mobile",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Table background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "panel_background",
+      "label": "Header row background",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Lines",
+      "default": "#e2e2e2"
+    },
+    {
+      "type": "color",
+      "id": "fit_background",
+      "label": "Recommended row background",
+      "default": "#ffe9e8"
+    },
+    {
+      "type": "color",
+      "id": "fit_text",
+      "label": "\"Your fit\" label background",
+      "default": "#df1212"
+    },
+    {
+      "type": "color",
+      "id": "accent_text",
+      "label": "\"Your fit\" label text",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "size",
+      "name": "Collar size",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "letter",
+          "label": "Size",
+          "default": "M"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Medium"
+        },
+        {
+          "type": "number",
+          "id": "width_cm",
+          "label": "Collar width (cm)",
+          "default": 2
+        },
+        {
+          "type": "number",
+          "id": "neck_min",
+          "label": "Smallest neck (cm)",
+          "default": 31
+        },
+        {
+          "type": "number",
+          "id": "neck_max",
+          "label": "Largest neck (cm)",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Size guide: sizes"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,281 @@
+{% comment %}
+  Furflaps size guide: the leash, with an optional picture. Part of templates/page.size-guide.json; each part
+  of the page is its own section so it can be styled and moved on its own.
+{% endcomment %}
+{%- render 'ff-size-guide-style', section: section -%}
+
+<div id="FfSg-{{ section.id }}" class="ff-sg">
+  <div class="ff-sg__inner">
+    <div class="ff-sg__panel ff-sg__leash">
+      {%- if section.settings.leash_image != blank -%}
+        <div class="ff-sg__leash-media">
+          {{
+            section.settings.leash_image
+            | image_url: width: 1000
+            | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 480px, 100vw', widths: '400, 600, 800, 1000'
+          }}
+        </div>
+      {%- endif -%}
+      <div class="ff-sg__leash-copy">
+        {%- if section.settings.leash_label != blank -%}
+          <p class="ff-sg__eyebrow">{{ section.settings.leash_label | escape }}</p>
+        {%- endif -%}
+        <h2 class="ff-sg__h2">{{ section.settings.leash_heading | escape }}</h2>
+        {%- if section.settings.leash_text != blank -%}
+          <p class="ff-sg__text ff-sg__muted">{{ section.settings.leash_text | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Size guide: leash",
+  "tag": "section",
+  "class": "ff-size-guide-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "leash_image",
+      "label": "Picture"
+    },
+    {
+      "type": "text",
+      "id": "leash_label",
+      "label": "Small label",
+      "default": "One size"
+    },
+    {
+      "type": "text",
+      "id": "leash_heading",
+      "label": "Heading",
+      "default": "Leash"
+    },
+    {
+      "type": "textarea",
+      "id": "leash_text",
+      "label": "Text",
+      "default": "150 cm long (about 59 in / 4.9 ft) and 1.5 cm wide (0.6 in)."
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Secondary text",
+      "default": "#5c5c5c"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Space above on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Space below on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 960,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Corner roundness",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Fonts"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_source",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme heading font"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font from the library",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "body_font_source",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme body font"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font from the library",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "header",
+      "content": "Text sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading",
+      "min": 18,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Heading on mobile",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size",
+      "label": "Small label",
+      "min": 9,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "panel_background",
+      "label": "Panel background",
+      "default": "#f4f4f4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Size guide: leash"
+    }
+  ]
+}
+{% endschema %}

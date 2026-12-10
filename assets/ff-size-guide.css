@@ -1,7 +1,8 @@
 /* Furflaps size guide page, in the homepage's language: theme fonts, a white
    page, light grey panels, black step numbers and red for what is selected.
-   Colours, fonts and sizes are custom properties the section sets from its
-   settings; the values here are the defaults. Scoped to .ff-sg. */
+   Each part of the page is its own ff-size-guide-* section; the snippet
+   ff-size-guide-style sets these custom properties from that section's
+   settings, and the values here are the defaults. Scoped to .ff-sg. */
 
 .ff-sg {
   --sg-bg: #ffffff;
@@ -22,14 +23,15 @@
   --sg-heading-weight: 700;
   --sg-body-font: var(--font-body-family);
   --sg-width: 1200px;
-  --sg-pad: 44px;
-  --sg-title: 32px;
+  --sg-pad-top: 32px;
+  --sg-pad-bottom: 32px;
   --sg-heading: 26px;
   --sg-step-title: 20px;
   --sg-body: 16px;
   --sg-eyebrow: 11px;
   --sg-radius: 16px;
   display: block;
+  padding: var(--sg-pad-top) 0 var(--sg-pad-bottom);
   background: var(--sg-bg);
   color: var(--sg-text);
   font-family: var(--sg-body-font);
@@ -41,12 +43,9 @@
 }
 
 .ff-sg__inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sg-pad);
   max-width: var(--sg-width);
   margin: 0 auto;
-  padding: calc(var(--sg-pad) * 0.75) 16px var(--sg-pad);
+  padding: 0 16px;
   box-sizing: border-box;
 }
 
@@ -57,18 +56,12 @@
   text-transform: uppercase;
 }
 
-.ff-sg__title,
 .ff-sg__h2,
 .ff-sg__step-title,
 .ff-sg__result-title {
   font-family: var(--sg-heading-font);
   font-weight: var(--sg-heading-weight);
   letter-spacing: 0;
-}
-
-.ff-sg__title {
-  font-size: var(--sg-title);
-  line-height: 1.1;
 }
 
 .ff-sg__h2 {
@@ -393,9 +386,10 @@
   display: inline-block;
 }
 
-/* The unit switch shows one set of numbers at a time. */
-.ff-sg[data-unit='cm'] [data-show='in'],
-.ff-sg[data-unit='in'] [data-show='cm'] {
+/* The finder's unit switch sets data-sg-unit on the page, so the size
+   table, in another section, shows one set of numbers at a time. */
+html:not([data-sg-unit='in']) .ff-sg [data-show='in'],
+html[data-sg-unit='in'] .ff-sg [data-show='cm'] {
   display: none;
 }
 

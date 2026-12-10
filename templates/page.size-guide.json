@@ -9,8 +9,28 @@
  */
 {
   "sections": {
-    "size_guide": {
-      "type": "ff-size-guide",
+    "sg_hero": {
+      "type": "ff-size-guide-hero",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Size guide",
+        "intro": "",
+        "photo_1": "shopify://shop_images/dog-neck-measurement_png_93f4f1eb-6cc8-4284-bf94-65926bc4a813.avif"
+      }
+    },
+    "sg_finder": {
+      "type": "ff-size-guide-finder",
+      "settings": {
+        "finder_heading": "What’s the neck size?",
+        "finder_text": "Type it in and we’ll tell you which size to pick.",
+        "finder_hint": "Falls in two sizes? We pick the one where you sit closest to the middle, so there’s room to adjust either way."
+      }
+    },
+    "sg_measure": {
+      "type": "ff-size-guide-measure",
+      "settings": {
+        "measure_heading": "How to measure"
+      },
       "blocks": {
         "step_tape": {
           "type": "step",
@@ -44,7 +64,20 @@
             "heading": "Match your number",
             "text": "Choose the size whose neck range includes your number. Fits two? Pick the one where you sit closer to the middle."
           }
-        },
+        }
+      },
+      "block_order": [
+        "step_tape",
+        "step_fingers",
+        "step_match"
+      ]
+    },
+    "sg_sizes": {
+      "type": "ff-size-guide-sizes",
+      "settings": {
+        "sizes_heading": "Collar sizes"
+      },
+      "blocks": {
         "size_s": {
           "type": "size",
           "settings": {
@@ -77,37 +110,28 @@
         }
       },
       "block_order": [
-        "step_tape",
-        "step_fingers",
-        "step_match",
         "size_s",
         "size_m",
         "size_l"
-      ],
+      ]
+    },
+    "sg_leash": {
+      "type": "ff-size-guide-leash",
       "settings": {
-        "eyebrow": "",
-        "heading": "Size guide",
-        "intro": "",
-        "photo_1": "shopify://shop_images/dog-neck-measurement_png_93f4f1eb-6cc8-4284-bf94-65926bc4a813.avif",
-        "finder_heading": "What’s the neck size?",
-        "finder_text": "Type it in and we’ll tell you which size to pick.",
-        "finder_hint": "Falls in two sizes? We pick the one where you sit closest to the middle, so there’s room to adjust either way.",
-        "measure_heading": "How to measure",
-        "sizes_heading": "Collar sizes",
         "leash_label": "Leash",
         "leash_heading": "150 cm",
-        "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long",
+        "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long"
+      }
+    },
+    "sg_help": {
+      "type": "ff-size-guide-help",
+      "settings": {
         "help_heading": "Between sizes?",
         "help_text": "Send us your pet’s neck measurement and we’ll help you choose.",
         "help_button": "Contact us",
         "help_link": "shopify://pages/contact",
         "good_heading": "Good to know",
-        "good_points": "Check the fit every now and then, especially for growing puppies and kittens.\nThe buckle has several holes, so each size adjusts across its whole range.",
-        "show_finder": true,
-        "show_measure": true,
-        "show_sizes": true,
-        "show_leash": true,
-        "show_help": true
+        "good_points": "Check the fit every now and then, especially for growing puppies and kittens.\nThe buckle has several holes, so each size adjusts across its whole range."
       }
     },
     "feature_highlights_CUNtit": {
@@ -181,7 +205,12 @@
     }
   },
   "order": [
-    "size_guide",
+    "sg_hero",
+    "sg_finder",
+    "sg_measure",
+    "sg_sizes",
+    "sg_leash",
+    "sg_help",
     "feature_highlights_CUNtit"
   ]
 }

@@ -1,0 +1,351 @@
+{% comment %}
+  Furflaps size guide: help with a contact button, and tips. Part of templates/page.size-guide.json; each part
+  of the page is its own section so it can be styled and moved on its own.
+{% endcomment %}
+{%- render 'ff-size-guide-style', section: section -%}
+
+<div id="FfSg-{{ section.id }}" class="ff-sg">
+  <div class="ff-sg__inner ff-sg__help">
+    <div class="ff-sg__panel ff-sg__help-card">
+      <h2 class="ff-sg__h2">{{ section.settings.help_heading | escape }}</h2>
+      {%- if section.settings.help_text != blank -%}
+        <p class="ff-sg__text ff-sg__muted">{{ section.settings.help_text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.help_link != blank and section.settings.help_button != blank -%}
+        <a class="ff-sg__button" href="{{ section.settings.help_link }}">{{ section.settings.help_button | escape }}</a>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.good_points != blank -%}
+      {%- assign good_points = section.settings.good_points | newline_to_br | split: '<br />' -%}
+      <div class="ff-sg__good">
+        <h3 class="ff-sg__step-title">{{ section.settings.good_heading | escape }}</h3>
+        {%- if section.settings.good_style == 'notes' -%}
+          <div class="ff-sg__notes">
+            {%- for point in good_points -%}
+              {%- assign tip = point | strip -%}
+              {%- if tip != blank -%}
+                <p class="ff-sg__note">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11 v5"/><path d="M12 7.5 v0.5"/></svg>
+                  <span>{{ tip | escape }}</span>
+                </p>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <ul class="ff-sg__bullets">
+            {%- for point in good_points -%}
+              {%- assign tip = point | strip -%}
+              {%- if tip != blank -%}
+                <li>{{ tip | escape }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Size guide: help and tips",
+  "tag": "section",
+  "class": "ff-size-guide-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Heading",
+      "default": "Between sizes?"
+    },
+    {
+      "type": "textarea",
+      "id": "help_text",
+      "label": "Text",
+      "default": "Send us your pet’s neck measurement and we’ll help you choose."
+    },
+    {
+      "type": "text",
+      "id": "help_button",
+      "label": "Button label",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "help_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "good_heading",
+      "label": "Tips heading",
+      "default": "Good to know"
+    },
+    {
+      "type": "textarea",
+      "id": "good_points",
+      "label": "Tips",
+      "info": "One tip per line.",
+      "default": "Check the fit every now and then, especially for growing puppies and kittens."
+    },
+    {
+      "type": "select",
+      "id": "good_style",
+      "label": "Tips style",
+      "options": [
+        {
+          "value": "bullets",
+          "label": "Bullet list"
+        },
+        {
+          "value": "notes",
+          "label": "Notes"
+        }
+      ],
+      "default": "bullets"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Secondary text",
+      "default": "#5c5c5c"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Space above on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Space below on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 960,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Corner roundness",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Fonts"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_source",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme heading font"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font from the library",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "body_font_source",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme body font"
+        },
+        {
+          "value": "custom",
+          "label": "Choose from the font library"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font from the library",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "header",
+      "content": "Text sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading",
+      "min": 18,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Heading on mobile",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "step_title_size",
+      "label": "Tips heading size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "panel_background",
+      "label": "Help panel background",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Button and bullets",
+      "default": "#df1212"
+    },
+    {
+      "type": "color",
+      "id": "accent_text",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "fit_background",
+      "label": "Note background",
+      "default": "#ffe9e8"
+    },
+    {
+      "type": "color",
+      "id": "fit_text",
+      "label": "Note icon",
+      "default": "#df1212"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Size guide: help and tips"
+    }
+  ]
+}
+{% endschema %}

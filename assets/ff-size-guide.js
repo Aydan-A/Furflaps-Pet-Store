@@ -1,19 +1,21 @@
-/* Furflaps size guide finder. Reads each size row's neck range (in cm) from
-   its data attributes, highlights the size whose range holds the typed
+/* Furflaps size guide finder. The size table is another section, so this
+   reads every size row on the page: each row's neck range (in cm) comes from
+   its data attributes. It highlights the size whose range holds the typed
    number, preferring the one where it sits closest to the middle, and
-   switches every number on the page between cm and in. */
+   switches every number on the page between cm and in through data-sg-unit
+   on <html>. */
 
-if (!customElements.get('ff-size-guide')) {
+if (!customElements.get('ff-size-guide-finder')) {
   customElements.define(
-    'ff-size-guide',
-    class FfSizeGuide extends HTMLElement {
+    'ff-size-guide-finder',
+    class FfSizeGuideFinder extends HTMLElement {
       connectedCallback() {
         this.input = this.querySelector('[data-neck]');
         this.unitButtons = Array.from(this.querySelectorAll('[data-unit-button]'));
         this.resultTitle = this.querySelector('[data-result-title]');
         this.resultBody = this.querySelector('[data-result-body]');
         this.hint = this.resultBody ? this.resultBody.textContent : '';
-        this.sizes = Array.from(this.querySelectorAll('[data-size]')).map((row) => ({
+        this.sizes = Array.from(document.querySelectorAll('.ff-sg [data-size]')).map((row) => ({
           row,
           letter: row.dataset.letter,
           name: row.dataset.name,
@@ -28,7 +30,7 @@ if (!customElements.get('ff-size-guide')) {
       }
 
       get unit() {
-        return this.dataset.unit === 'in' ? 'in' : 'cm';
+        return document.documentElement.dataset.sgUnit === 'in' ? 'in' : 'cm';
       }
 
       setUnit(unit) {
@@ -38,7 +40,7 @@ if (!customElements.get('ff-size-guide')) {
           const converted = unit === 'in' ? value / 2.54 : value * 2.54;
           this.input.value = String(Math.round(converted * 10) / 10);
         }
-        this.dataset.unit = unit;
+        document.documentElement.dataset.sgUnit = unit;
         this.unitButtons.forEach((button) => {
           button.setAttribute('aria-pressed', button.dataset.unitButton === unit);
         });
