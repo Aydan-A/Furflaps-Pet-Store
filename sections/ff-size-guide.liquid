@@ -49,14 +49,16 @@
 <ff-size-guide class="ff-sg" data-unit="cm">
   <section class="ff-sg__band ff-sg__band--black ff-sg__hero">
     <div class="ff-sg__inner">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="ff-sg__eyebrow">{{ section.settings.eyebrow | escape }}</p>
-      {%- endif -%}
-      <h1 class="ff-sg__title">{{ section.settings.heading | escape }}</h1>
       <div class="ff-sg__hero-row">
-        {%- if section.settings.intro != blank -%}
-          <p class="ff-sg__intro">{{ section.settings.intro | escape }}</p>
-        {%- endif -%}
+        <div class="ff-sg__hero-copy">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="ff-sg__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h1 class="ff-sg__title">{{ section.settings.heading | escape }}</h1>
+          {%- if section.settings.intro != blank -%}
+            <p class="ff-sg__intro">{{ section.settings.intro | escape }}</p>
+          {%- endif -%}
+        </div>
         {%- if photo_count > 0 -%}
           <div class="ff-sg__photos ff-sg__photos--{{ photo_count }}">
             {%- for i in (1..3) -%}

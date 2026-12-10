@@ -16,10 +16,7 @@
   font-family: var(--font-body-family);
 }
 
-.ff-sg p,
-.ff-sg h1,
-.ff-sg h2,
-.ff-sg h3 {
+.ff-sg :where(p, h1, h2, h3) {
   margin: 0;
   color: inherit;
 }
@@ -115,15 +112,19 @@
 .ff-sg__hero-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 3.2rem 4.8rem;
+  gap: 4rem 4.8rem;
   align-items: center;
   justify-content: space-between;
-  margin-top: 3.2rem;
+}
+
+.ff-sg__hero-copy {
+  flex: 1 1 46rem;
+  min-width: 0;
 }
 
 .ff-sg__intro {
-  flex: 1 1 38rem;
   max-width: 40ch;
+  margin-top: 3.2rem;
   font-size: 2rem;
 }
 
