@@ -21,6 +21,7 @@
 .ff-sg h2,
 .ff-sg h3 {
   margin: 0;
+  color: inherit;
 }
 
 .ff-sg__band {
@@ -404,6 +405,7 @@
 }
 
 .ff-sg__strip {
+  display: block;
   height: var(--strip-height, 2rem);
   margin: 1rem 0 0.8rem;
   border: 0.2rem solid var(--sg-ink);
