@@ -15,7 +15,25 @@
         "eyebrow": "",
         "heading": "Size guide",
         "intro": "",
-        "photo_1": "shopify://shop_images/dog-neck-measurement_png_93f4f1eb-6cc8-4284-bf94-65926bc4a813.avif"
+        "photo_1": "shopify://shop_images/dog-neck-measurement_png_93f4f1eb-6cc8-4284-bf94-65926bc4a813.avif",
+        "background": "#F2F2F2",
+        "text_color": "#111111",
+        "muted_color": "#5c5c5c",
+        "padding_top": 40,
+        "padding_bottom": 24,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 24,
+        "content_width": 1200,
+        "card_radius": 16,
+        "heading_font_source": "theme",
+        "heading_font": "assistant_n4",
+        "heading_weight": "700",
+        "body_font_source": "theme",
+        "body_font": "assistant_n4",
+        "heading_size": 44,
+        "mobile_heading_size": 32,
+        "body_size": 16,
+        "eyebrow_size": 11
       }
     },
     "sg_finder": {
@@ -23,22 +41,42 @@
       "settings": {
         "finder_heading": "What’s the neck size?",
         "finder_text": "Type it in and we’ll tell you which size to pick.",
-        "finder_hint": "Falls in two sizes? We pick the one where you sit closest to the middle, so there’s room to adjust either way."
+        "finder_hint": "Falls in two sizes? We pick the one where you sit closest to the middle, so there’s room to adjust either way.",
+        "background": "#ffffff",
+        "text_color": "#111111",
+        "muted_color": "#5c5c5c",
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 24,
+        "content_width": 1200,
+        "card_radius": 16,
+        "heading_font_source": "theme",
+        "heading_font": "assistant_n4",
+        "heading_weight": "700",
+        "body_font_source": "theme",
+        "body_font": "assistant_n4",
+        "heading_size": 32,
+        "mobile_heading_size": 26,
+        "body_size": 16,
+        "panel_background": "#f4f4f4",
+        "card_background": "#ffffff",
+        "border_color": "#e2e2e2",
+        "accent": "#df1212",
+        "accent_text": "#ffffff",
+        "fit_text": "#df1212"
       }
     },
     "sg_measure": {
       "type": "ff-size-guide-measure",
-      "settings": {
-        "measure_heading": "How to measure"
-      },
       "blocks": {
         "step_tape": {
           "type": "step",
           "settings": {
-            "illustration": "tape",
             "image": "shopify://shop_images/size-guide-collar-position.jpg",
             "image_fit": "contain",
             "image_position": "center",
+            "illustration": "tape",
             "heading": "Wrap the tape",
             "text": "Wrap a soft measuring tape around your pet’s neck, where the collar will sit. No tape? Use string, then measure it against a ruler."
           }
@@ -46,10 +84,10 @@
         "step_fingers": {
           "type": "step",
           "settings": {
-            "illustration": "fingers",
             "image": "shopify://shop_images/images-11.jpg",
             "image_fit": "cover",
             "image_position": "center",
+            "illustration": "fingers",
             "heading": "Two-finger check",
             "text": "Keep it snug but comfortable: you should be able to slide two fingers between the tape and your pet’s neck."
           }
@@ -57,10 +95,10 @@
         "step_match": {
           "type": "step",
           "settings": {
-            "illustration": "none",
             "image": "shopify://shop_images/dog-neck-measurement_png.avif",
             "image_fit": "cover",
             "image_position": "top",
+            "illustration": "none",
             "heading": "Match your number",
             "text": "Choose the size whose neck range includes your number. Fits two? Pick the one where you sit closer to the middle."
           }
@@ -70,13 +108,39 @@
         "step_tape",
         "step_fingers",
         "step_match"
-      ]
+      ],
+      "settings": {
+        "measure_heading": "How to measure",
+        "art_shape": "square",
+        "background": "#ffffff",
+        "text_color": "#111111",
+        "muted_color": "#5c5c5c",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32,
+        "content_width": 1200,
+        "card_radius": 16,
+        "heading_font_source": "theme",
+        "heading_font": "assistant_n4",
+        "heading_weight": "700",
+        "body_font_source": "theme",
+        "body_font": "assistant_n4",
+        "heading_size": 32,
+        "mobile_heading_size": 26,
+        "body_size": 16,
+        "step_title_size": 20,
+        "card_background": "#ffffff",
+        "border_color": "#e2e2e2",
+        "art_background": "#ffffff",
+        "panel_background": "#f4f4f4",
+        "accent": "#df1212",
+        "number_background": "#050505",
+        "number_text": "#ffffff"
+      }
     },
     "sg_sizes": {
       "type": "ff-size-guide-sizes",
-      "settings": {
-        "sizes_heading": "Collar sizes"
-      },
       "blocks": {
         "size_s": {
           "type": "size",
@@ -113,14 +177,63 @@
         "size_s",
         "size_m",
         "size_l"
-      ]
+      ],
+      "settings": {
+        "sizes_heading": "Collar sizes",
+        "sizes_text": "",
+        "size_column": "Size",
+        "neck_column": "Fits neck",
+        "width_column": "Collar width",
+        "background": "#ffffff",
+        "text_color": "#111111",
+        "muted_color": "#5c5c5c",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32,
+        "content_width": 1200,
+        "card_radius": 16,
+        "heading_font_source": "theme",
+        "heading_font": "assistant_n4",
+        "heading_weight": "700",
+        "body_font_source": "theme",
+        "body_font": "assistant_n4",
+        "heading_size": 32,
+        "mobile_heading_size": 26,
+        "body_size": 16,
+        "card_background": "#ffffff",
+        "panel_background": "#f4f4f4",
+        "border_color": "#e2e2e2",
+        "fit_background": "#ffe9e8",
+        "fit_text": "#df1212",
+        "accent_text": "#ffffff"
+      }
     },
     "sg_leash": {
       "type": "ff-size-guide-leash",
       "settings": {
         "leash_label": "Leash",
         "leash_heading": "150 cm",
-        "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long"
+        "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long",
+        "background": "#ffffff",
+        "text_color": "#111111",
+        "muted_color": "#5c5c5c",
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 24,
+        "content_width": 1200,
+        "card_radius": 16,
+        "heading_font_source": "theme",
+        "heading_font": "assistant_n4",
+        "heading_weight": "700",
+        "body_font_source": "theme",
+        "body_font": "assistant_n4",
+        "heading_size": 32,
+        "mobile_heading_size": 26,
+        "body_size": 16,
+        "eyebrow_size": 11,
+        "panel_background": "#f4f4f4"
       }
     },
     "sg_help": {
@@ -131,7 +244,31 @@
         "help_button": "Contact us",
         "help_link": "shopify://pages/contact",
         "good_heading": "Good to know",
-        "good_points": "Check the fit every now and then, especially for growing puppies and kittens.\nThe buckle has several holes, so each size adjusts across its whole range."
+        "good_points": "Check the fit every now and then, especially for growing puppies and kittens.\nThe buckle has several holes, so each size adjusts across its whole range.",
+        "good_style": "bullets",
+        "background": "#ffffff",
+        "text_color": "#111111",
+        "muted_color": "#5c5c5c",
+        "padding_top": 24,
+        "padding_bottom": 56,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 32,
+        "content_width": 1200,
+        "card_radius": 16,
+        "heading_font_source": "theme",
+        "heading_font": "assistant_n4",
+        "heading_weight": "700",
+        "body_font_source": "theme",
+        "body_font": "assistant_n4",
+        "heading_size": 32,
+        "mobile_heading_size": 26,
+        "body_size": 16,
+        "step_title_size": 20,
+        "panel_background": "#f4f4f4",
+        "accent": "#df1212",
+        "accent_text": "#ffffff",
+        "fit_background": "#ffe9e8",
+        "fit_text": "#df1212"
       }
     },
     "feature_highlights_CUNtit": {
