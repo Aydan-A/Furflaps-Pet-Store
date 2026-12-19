@@ -23,6 +23,10 @@
           "type": "title",
           "settings": {}
         },
+        "rating": {
+          "type": "ff_rating",
+          "settings": {}
+        },
         "price": {
           "type": "price",
           "settings": {}
@@ -34,15 +38,10 @@
             "swatch_shape": "circle"
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector",
-          "settings": {}
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
+        "size_guide_link": {
+          "type": "custom_liquid",
           "settings": {
-            "show_dynamic_checkout": false,
-            "show_gift_card_recipient": false
+            "custom_liquid": "{%- if product.metafields.custom.size_guide != blank -%}<p class=\"ff-size-guide\"><a class=\"link\" href=\"#ff-tab-size-guide\">Size guide</a></p>{%- endif -%}"
           }
         },
         "name_letters": {
@@ -60,19 +59,20 @@
             "summary": "Letter charms: {count} · {price}",
             "missing_message": "We don't have a charm for {letters} yet, so it's left out.",
             "clear_label": "Clear name",
+            "remove_label": "Remove name",
             "name_property": "Name",
-            "layout_property": "Letter colours",
-            "remove_label": "Remove name"
+            "layout_property": "Letter colours"
           }
         },
-        "rating": {
-          "type": "ff_rating",
+        "quantity_selector": {
+          "type": "quantity_selector",
           "settings": {}
         },
-        "size_guide_link": {
-          "type": "custom_liquid",
+        "buy_buttons": {
+          "type": "buy_buttons",
           "settings": {
-            "custom_liquid": "{%- if product.metafields.custom.size_guide != blank -%}<p class=\"ff-size-guide\"><a class=\"link\" href=\"#ff-tab-size-guide\">Size guide</a></p>{%- endif -%}"
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
           }
         },
         "highlights": {
@@ -113,13 +113,13 @@
         "hide_variants": false,
         "enable_video_looping": false,
         "ff_style": true,
+        "ff_thumbnails_position": "left",
         "ff_media_background": "#f0f3f5",
         "ff_accent": "#f71414",
         "ff_accent_text": "#ffffff",
         "ff_sticky_atc": true,
         "padding_top": 36,
-        "padding_bottom": 12,
-        "ff_thumbnails_position": "left"
+        "padding_bottom": 12
       }
     },
     "disclosures": {
@@ -152,7 +152,8 @@
           "type": "content",
           "settings": {
             "heading": "Shipping & returns",
-            "content": "<p>We ship within Canada. Orders are processed in 3–5 business days, and standard delivery usually takes 2–8 business days after shipment.</p><ul><li><strong>Free standard shipping</strong> on Canadian orders of CAD $50 or more.</li><li><strong>Free local pickup</strong> in the St. Clair area of Toronto.</li><li><strong>Returns:</strong> eligible items can be returned within 14 days of delivery. Personalized and custom items are final sale.</li></ul><p><a href=\"/pages/shipping-information\" title=\"Shipping Information\">Shipping information</a> · <a href=\"/pages/return-exchange\" title=\"Return &amp; Exchange\">Return &amp; Exchange</a></p>"
+            "content": "<p>We ship within Canada. Orders are processed in 3–5 business days, and standard delivery usually takes 2–8 business days after shipment.</p><ul><li><strong>Free standard shipping</strong> on Canadian orders of CAD $50 or more.</li><li><strong>Free local pickup</strong> in the St. Clair area of Toronto.</li><li><strong>Returns:</strong> eligible items can be returned within 14 days of delivery. Personalized and custom items are final sale.</li></ul><p><a href=\"/pages/shipping-information\" title=\"Shipping Information\">Shipping information</a> · <a href=\"/pages/return-exchange\" title=\"Return &amp; Exchange\">Return &amp; Exchange</a></p>",
+            "page": ""
           }
         }
       },
@@ -186,13 +187,13 @@
         "padding_bottom": 36
       }
     },
-    "feature_highlights_Bkr3yt": {
+    "feature_highlights_HP79rU": {
       "type": "feature-highlights",
       "blocks": {
-        "highlight_zDipdR": {
+        "highlight_fDRNKX": {
           "type": "highlight",
           "settings": {
-            "image": "shopify://shop_images/pet-care_1.png",
+            "image": "shopify://shop_images/08_Dog.svg",
             "title": "<strong>As Unique As Your Pet</strong>",
             "text": "<p>Their name, their style, their very own collar.</p>",
             "button_label": "",
@@ -200,10 +201,10 @@
             "button_style_secondary": false
           }
         },
-        "highlight_8gVrkE": {
+        "highlight_8rntXw": {
           "type": "highlight",
           "settings": {
-            "image": "shopify://shop_images/dog.png",
+            "image": "shopify://shop_images/14_Paw_Print.svg",
             "title": "<strong>Comfort Comes First</strong>",
             "text": "<p>Soft, lightweight comfort for every little adventure.</p>",
             "button_label": "",
@@ -211,10 +212,10 @@
             "button_style_secondary": false
           }
         },
-        "highlight_Y9eCyr": {
+        "highlight_R9YzL8": {
           "type": "highlight",
           "settings": {
-            "image": "shopify://shop_images/pets_1.png",
+            "image": "shopify://shop_images/13_Pet_Adoption.svg",
             "title": "<strong>Shipped from Canada 🇨🇦</strong>",
             "text": "<p>Packed with care and shipped right here in Canada.</p>",
             "button_label": "",
@@ -224,9 +225,9 @@
         }
       },
       "block_order": [
-        "highlight_zDipdR",
-        "highlight_8gVrkE",
-        "highlight_Y9eCyr"
+        "highlight_fDRNKX",
+        "highlight_8rntXw",
+        "highlight_R9YzL8"
       ],
       "name": "Feature highlights",
       "settings": {
@@ -236,15 +237,15 @@
         "alignment": "center",
         "column_gap": 0,
         "mobile_gap": 40,
-        "image_size": 60,
+        "image_size": 80,
         "mobile_image_size": 60,
         "image_spacing": 18,
         "heading_size": 18,
         "mobile_heading_size": 15,
         "text_size": 14,
         "mobile_text_size": 15,
-        "background": "#fde6de",
-        "text_color": "#ff4b22",
+        "background": "#fafafa",
+        "text_color": "#000000",
         "padding_top": 26,
         "padding_bottom": 26,
         "padding_inline": 40,
@@ -261,6 +262,6 @@
     "disclosures",
     "product_tabs",
     "complete_the_look",
-    "feature_highlights_Bkr3yt"
+    "feature_highlights_HP79rU"
   ]
 }
