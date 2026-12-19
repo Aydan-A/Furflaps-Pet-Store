@@ -6,7 +6,7 @@
 
 <div id="FfSg-{{ section.id }}" class="ff-sg">
   <div class="ff-sg__inner ff-sg__help">
-    <div class="ff-sg__panel ff-sg__help-card">
+    <div class="ff-sg__panel ff-sg__help-card" style="--sg-panel: {{ section.settings.contact_background }}; --sg-text: {{ section.settings.contact_text }}; --sg-muted: {{ section.settings.contact_text }};">
       <h2 class="ff-sg__h2">{{ section.settings.help_heading | escape }}</h2>
       {%- if section.settings.help_text != blank -%}
         <p class="ff-sg__text ff-sg__muted">{{ section.settings.help_text | escape }}</p>
@@ -17,8 +17,8 @@
     </div>
     {%- if section.settings.good_points != blank -%}
       {%- assign good_points = section.settings.good_points | newline_to_br | split: '<br />' -%}
-      <div class="ff-sg__good">
-        <h3 class="ff-sg__step-title">{{ section.settings.good_heading | escape }}</h3>
+      <div class="ff-sg__panel ff-sg__good">
+        <h2 class="ff-sg__h2">{{ section.settings.good_heading | escape }}</h2>
         {%- if section.settings.good_style == 'notes' -%}
           <div class="ff-sg__notes">
             {%- for point in good_points -%}
@@ -316,6 +316,18 @@
       "id": "panel_background",
       "label": "Help panel background",
       "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "contact_background",
+      "label": "Contact panel background",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "contact_text",
+      "label": "Contact panel text",
+      "default": "#ffffff"
     },
     {
       "type": "color",

@@ -6,7 +6,8 @@
 {%- render 'ff-size-guide-style', section: section -%}
 
 <div id="FfSg-{{ section.id }}" class="ff-sg">
-  <div class="ff-sg__inner ff-sg__block">
+  <div class="ff-sg__inner">
+    <div class="ff-sg__panel ff-sg__block">
     <h2 class="ff-sg__h2">{{ section.settings.sizes_heading | escape }}</h2>
     {%- if section.settings.sizes_text != blank -%}
       <p class="ff-sg__text ff-sg__muted">{{ section.settings.sizes_text | escape }}</p>
@@ -53,6 +54,7 @@
           {%- endfor -%}
         </tbody>
       </table>
+    </div>
     </div>
   </div>
 </div>

@@ -5,7 +5,7 @@
 {%- render 'ff-size-guide-style', section: section -%}
 
 <div id="FfSg-{{ section.id }}" class="ff-sg">
-  <div class="ff-sg__inner ff-sg__hero{% if section.settings.photo_1 == blank %} ff-sg__hero--text{% endif %}">
+  <div class="ff-sg__hero{% if section.settings.photo_1 == blank %} ff-sg__hero--text{% endif %}">
     <div class="ff-sg__hero-copy">
       {%- if section.settings.eyebrow != blank -%}
         <p class="ff-sg__eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -13,6 +13,9 @@
       <h1 class="ff-sg__h2">{{ section.settings.heading | escape }}</h1>
       {%- if section.settings.intro != blank -%}
         <p class="ff-sg__intro">{{ section.settings.intro | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="ff-sg__button" href="#size-finder">{{ section.settings.button_label | escape }}</a>
       {%- endif -%}
     </div>
     {%- if section.settings.photo_1 != blank -%}
@@ -57,6 +60,13 @@
       "default": "Every collar has an adjustable buckle and several size holes. Measure once and find your size below."
     },
     {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "info": "Jumps to the size finder. Leave empty to hide it.",
+      "default": "Find your size"
+    },
+    {
       "type": "image_picker",
       "id": "photo_1",
       "label": "Picture"
@@ -73,15 +83,34 @@
     },
     {
       "type": "color",
+      "id": "panel_background",
+      "label": "Tile background",
+      "info": "Match the picture's own background so the two blend.",
+      "default": "#6b6d48"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Button",
+      "default": "#df1212"
+    },
+    {
+      "type": "color",
+      "id": "accent_text",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
       "id": "text_color",
       "label": "Text",
-      "default": "#111111"
+      "default": "#ffffff"
     },
     {
       "type": "color",
       "id": "muted_color",
       "label": "Secondary text",
-      "default": "#5c5c5c"
+      "default": "#ffffff"
     },
     {
       "type": "range",
