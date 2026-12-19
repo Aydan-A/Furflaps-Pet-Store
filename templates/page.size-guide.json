@@ -148,8 +148,8 @@
             "letter": "S",
             "name": "Small",
             "width_cm": 1.5,
-            "neck_min": 26,
-            "neck_max": 42
+            "neck_min": 25,
+            "neck_max": 36
           }
         },
         "size_m": {
@@ -158,8 +158,8 @@
             "letter": "M",
             "name": "Medium",
             "width_cm": 1.9,
-            "neck_min": 31,
-            "neck_max": 50
+            "neck_min": 33,
+            "neck_max": 46
           }
         },
         "size_l": {
@@ -168,8 +168,8 @@
             "letter": "L",
             "name": "Large",
             "width_cm": 2.5,
-            "neck_min": 38,
-            "neck_max": 60
+            "neck_min": 41,
+            "neck_max": 58
           }
         }
       },
