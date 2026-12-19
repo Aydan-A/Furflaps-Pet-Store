@@ -12,17 +12,16 @@
     "sg_hero": {
       "type": "ff-size-guide-hero",
       "settings": {
-        "eyebrow": "FURFLAPS",
+        "eyebrow": "",
         "heading": "SIZE GUIDE",
-        "intro": "Exact ranges vary, so always check the specific collar chart before buying.",
-        "photo_1": "shopify://shop_images/dog-neck-measurement_png_93f4f1eb-6cc8-4284-bf94-65926bc4a813.avif",
-        "background": "#F2F2F2",
+        "intro": "Measure your pet’s neck, type the number in, and get your size.",
+        "background": "#ffffff",
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
         "padding_top": 24,
-        "padding_bottom": 24,
+        "padding_bottom": 8,
         "mobile_padding_top": 32,
-        "mobile_padding_bottom": 24,
+        "mobile_padding_bottom": 8,
         "content_width": 1200,
         "card_radius": 16,
         "heading_font_source": "theme",
@@ -40,9 +39,9 @@
       "type": "ff-size-guide-finder",
       "settings": {
         "finder_heading": "What’s the neck size?",
-        "finder_text": "Type it in and we’ll tell you which size to pick.",
-        "finder_hint": "Falls in two sizes? We pick the one where you sit closest to the middle, so there’s room to adjust either way.",
-        "background": "#000000",
+        "finder_text": "Type in the neck measurement. We add 2 in (5 cm) of room for you.",
+        "finder_hint": "Fits two sizes? We pick the one where you sit closest to the middle, so there’s room to adjust either way.",
+        "background": "#ffffff",
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
         "padding_top": 24,
@@ -59,12 +58,15 @@
         "heading_size": 32,
         "mobile_heading_size": 26,
         "body_size": 16,
-        "panel_background": "#FFFFFF",
+        "panel_background": "#f4f4f4",
         "card_background": "#ffffff",
         "border_color": "#e2e2e2",
         "accent": "#df1212",
         "accent_text": "#ffffff",
-        "fit_text": "#df1212"
+        "fit_text": "#df1212",
+        "room_in": 2,
+        "shop_label": "Shop collars",
+        "shop_link": "shopify://collections/personalized-pet-collars"
       }
     },
     "sg_measure": {
@@ -88,8 +90,8 @@
             "image_fit": "cover",
             "image_position": "center",
             "illustration": "fingers",
-            "heading": "Two-finger check",
-            "text": "Keep it snug but comfortable: you should be able to slide two fingers between the tape and your pet’s neck."
+            "heading": "Keep it snug",
+            "text": "Hold the tape close but not tight, and don’t add extra yourself. Once the collar is on, two fingers should slide under it."
           }
         },
         "step_match": {
@@ -99,8 +101,8 @@
             "image_fit": "cover",
             "image_position": "top",
             "illustration": "none",
-            "heading": "Match your number",
-            "text": "Choose the size whose neck range includes your number. Fits two? Pick the one where you sit closer to the middle."
+            "heading": "Get your size",
+            "text": "Type your number into the size finder above. It adds 2 in (5 cm) of room and picks the size."
           }
         }
       },
@@ -180,16 +182,16 @@
       ],
       "settings": {
         "sizes_heading": "Collar sizes",
-        "sizes_text": "",
+        "sizes_text": "Choosing by hand? Add 2 in (5 cm) to the neck measurement first.",
         "size_column": "Size",
-        "neck_column": "Fits neck",
+        "neck_column": "Adjusts to",
         "width_column": "Collar width",
         "background": "#ffffff",
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "mobile_padding_top": 32,
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "mobile_padding_top": 16,
         "mobile_padding_bottom": 32,
         "content_width": 1200,
         "card_radius": 16,
@@ -215,7 +217,7 @@
         "leash_label": "Leash",
         "leash_heading": "150 cm",
         "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long",
-        "background": "#F2F2F2",
+        "background": "#ffffff",
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
         "padding_top": 24,
@@ -233,7 +235,7 @@
         "mobile_heading_size": 26,
         "body_size": 16,
         "eyebrow_size": 11,
-        "panel_background": "#FFFFFF"
+        "panel_background": "#f4f4f4"
       }
     },
     "sg_help": {
@@ -250,7 +252,7 @@
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
         "padding_top": 24,
-        "padding_bottom": 56,
+        "padding_bottom": 24,
         "mobile_padding_top": 24,
         "mobile_padding_bottom": 32,
         "content_width": 1200,
@@ -344,10 +346,10 @@
   "order": [
     "sg_hero",
     "sg_finder",
-    "sg_measure",
     "sg_sizes",
-    "sg_leash",
+    "sg_measure",
     "sg_help",
+    "sg_leash",
     "feature_highlights_CUNtit"
   ]
 }

@@ -229,6 +229,25 @@
   color: var(--sg-fit-text);
 }
 
+.ff-sg__room-note {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--sg-fit-bg);
+  color: var(--sg-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ff-sg__shop {
+  align-self: flex-start;
+  margin-top: 0;
+}
+
+.ff-sg [hidden] {
+  display: none;
+}
+
 /* How to measure */
 
 .ff-sg__steps {
@@ -523,5 +542,44 @@ html[data-sg-unit='in'] .ff-sg [data-show='cm'] {
   .ff-sg__table th,
   .ff-sg__table td {
     padding: 16px 20px;
+  }
+}
+
+/* When the size table directly follows the finder, desktop shows them side by
+   side so the highlighted row is in view. Any other order stacks as usual. */
+@media screen and (min-width: 990px) {
+  #MainContent:has(> .ff-size-guide-section--finder + .ff-size-guide-section--sizes) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  #MainContent:has(> .ff-size-guide-section--finder + .ff-size-guide-section--sizes) > * {
+    grid-column: 1 / -1;
+  }
+
+  #MainContent > .ff-size-guide-section--finder:has(+ .ff-size-guide-section--sizes) {
+    grid-column: 1;
+  }
+
+  #MainContent > .ff-size-guide-section--finder + .ff-size-guide-section--sizes {
+    grid-column: 2;
+  }
+
+  #MainContent > .ff-size-guide-section--finder:has(+ .ff-size-guide-section--sizes) .ff-sg,
+  #MainContent > .ff-size-guide-section--finder + .ff-size-guide-section--sizes .ff-sg {
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  #MainContent > .ff-size-guide-section--finder:has(+ .ff-size-guide-section--sizes) .ff-sg__inner {
+    max-width: calc(var(--sg-width) / 2);
+    margin-right: 0;
+    padding-right: 12px;
+  }
+
+  #MainContent > .ff-size-guide-section--finder + .ff-size-guide-section--sizes .ff-sg__inner {
+    max-width: calc(var(--sg-width) / 2);
+    margin-left: 0;
+    padding-left: 12px;
   }
 }

@@ -6,7 +6,10 @@
 
 <div id="FfSg-{{ section.id }}" class="ff-sg">
   <div class="ff-sg__inner">
-    <ff-size-guide-finder class="ff-sg__panel ff-sg__finder">
+    <ff-size-guide-finder
+      class="ff-sg__panel ff-sg__finder"
+      data-room="{{ section.settings.room_in | default: 0 }}"
+    >
       <div class="ff-sg__finder-copy">
         <h2 class="ff-sg__h2">{{ section.settings.finder_heading | escape }}</h2>
         {%- if section.settings.finder_text != blank -%}
@@ -34,7 +37,13 @@
         <div aria-live="polite">
           <p class="ff-sg__result-title" data-result-title hidden></p>
           <p class="ff-sg__text ff-sg__muted" data-result-body>{{ section.settings.finder_hint | escape }}</p>
+          <p class="ff-sg__room-note" data-result-note hidden></p>
         </div>
+        {%- if section.settings.shop_link != blank and section.settings.shop_label != blank -%}
+          <a class="ff-sg__button ff-sg__shop" href="{{ section.settings.shop_link }}" data-shop hidden>
+            {{- section.settings.shop_label | escape -}}
+          </a>
+        {%- endif -%}
       </div>
     </ff-size-guide-finder>
   </div>
@@ -44,7 +53,7 @@
 {
   "name": "Size guide: finder",
   "tag": "section",
-  "class": "ff-size-guide-section",
+  "class": "ff-size-guide-section ff-size-guide-section--finder",
   "enabled_on": {
     "templates": [
       "page"
@@ -68,6 +77,24 @@
       "id": "finder_hint",
       "label": "Text before a size is typed",
       "default": "Falls in two sizes? We pick the one where you sit closest to the middle, so there’s room to adjust either way."
+    },
+    {
+      "type": "number",
+      "id": "room_in",
+      "label": "Room added to the neck size (inches)",
+      "info": "Added to what the customer types before a size is picked, and explained under the result. Use 0 to compare the typed number as it is.",
+      "default": 2
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Button under the result",
+      "default": "Shop collars"
+    },
+    {
+      "type": "url",
+      "id": "shop_link",
+      "label": "Button link"
     },
     {
       "type": "header",
