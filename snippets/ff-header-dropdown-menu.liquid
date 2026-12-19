@@ -9,6 +9,7 @@
   - link_offset: {Number} skip this many top-level links
   - link_limit: {Number} render at most this many top-level links
   - nav_class: {String} extra class on the <nav>
+  - size_guide_link: {Boolean} add a Size guide link before the menu links
 
   Usage:
   {% render 'ff-header-dropdown-menu' %}
@@ -21,6 +22,27 @@
 
 <nav class="header__inline-menu{% if nav_class != blank %} {{ nav_class }}{% endif %}">
   <ul class="list-menu list-menu--inline" role="list">
+    {%- if size_guide_link and pages['size-guide'] != blank -%}
+      {%- assign size_guide_page = pages['size-guide'] -%}
+      <li>
+        <a
+          id="HeaderMenu-size-guide"
+          href="{{ size_guide_page.url }}"
+          class="header__menu-item list-menu__item link link--text focus-inset"
+          {% if request.path == size_guide_page.url %}
+            aria-current="page"
+          {% endif %}
+        >
+          <span
+            {%- if request.path == size_guide_page.url %}
+              class="header__active-menu-item"
+            {% endif %}
+          >
+            {{- size_guide_page.title | escape -}}
+          </span>
+        </a>
+      </li>
+    {%- endif -%}
     {%- for link in section.settings.menu.links offset: link_offset limit: link_limit -%}
       <li>
         {%- if link.links != blank -%}
