@@ -160,7 +160,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 84% 50%;
+  object-position: 50% 18%;
 }
 
 .ff-sg__hero-media::after {
@@ -647,7 +647,7 @@ html[data-sg-unit='in'] .ff-sg [data-show='cm'] {
   }
 
   .ff-sg__hero-media img {
-    object-position: 82% 50%;
+    object-position: 0 18%;
   }
 
   .ff-sg__hero-media::after {
@@ -658,10 +658,6 @@ html[data-sg-unit='in'] .ff-sg [data-show='cm'] {
 @media screen and (min-width: 990px) {
   .ff-sg__hero-copy {
     width: 36%;
-  }
-
-  .ff-sg__hero-media img {
-    object-position: 100% 40%;
   }
 }
 
