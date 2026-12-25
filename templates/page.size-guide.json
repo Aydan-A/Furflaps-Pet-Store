@@ -15,8 +15,12 @@
         "eyebrow": "",
         "heading": "SIZE GUIDE",
         "intro": "Measure your pet’s neck, type the number in, and get your size.",
-        "photo_1": "shopify://shop_images/dog-neck-measurement_png_93f4f1eb-6cc8-4284-bf94-65926bc4a813.avif",
+        "button_label": "Find your size",
+        "photo_1": "shopify://shop_images/3_jpg.jxl",
         "background": "#ffffff",
+        "panel_background": "#6b6d48",
+        "accent": "#cc302a",
+        "accent_text": "#ffffff",
         "text_color": "#ffffff",
         "muted_color": "#ffffff",
         "padding_top": 0,
@@ -33,11 +37,7 @@
         "heading_size": 42,
         "mobile_heading_size": 38,
         "body_size": 18,
-        "eyebrow_size": 11,
-        "button_label": "Find your size",
-        "panel_background": "#6b6d48",
-        "accent": "#cc302a",
-        "accent_text": "#ffffff"
+        "eyebrow_size": 11
       }
     },
     "sg_finder": {
@@ -46,6 +46,9 @@
         "finder_heading": "What’s the neck size?",
         "finder_text": "Type in the neck measurement. We add 2 in (5 cm) of room for you.",
         "finder_hint": "Fits two sizes? We pick the one where you sit closest to the middle, so there’s room to adjust either way.",
+        "room_in": 2,
+        "shop_label": "Shop collars",
+        "shop_link": "shopify://collections/personalized-pet-collars",
         "background": "#ffffff",
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
@@ -68,10 +71,77 @@
         "border_color": "#e2e2e2",
         "accent": "#df1212",
         "accent_text": "#ffffff",
+        "fit_text": "#df1212"
+      }
+    },
+    "sg_sizes": {
+      "type": "ff-size-guide-sizes",
+      "blocks": {
+        "size_s": {
+          "type": "size",
+          "settings": {
+            "letter": "S",
+            "name": "Small",
+            "width_cm": 1.5,
+            "neck_min": 25,
+            "neck_max": 36
+          }
+        },
+        "size_m": {
+          "type": "size",
+          "settings": {
+            "letter": "M",
+            "name": "Medium",
+            "width_cm": 1.9,
+            "neck_min": 33,
+            "neck_max": 46
+          }
+        },
+        "size_l": {
+          "type": "size",
+          "settings": {
+            "letter": "L",
+            "name": "Large",
+            "width_cm": 2.5,
+            "neck_min": 41,
+            "neck_max": 58
+          }
+        }
+      },
+      "block_order": [
+        "size_s",
+        "size_m",
+        "size_l"
+      ],
+      "settings": {
+        "sizes_heading": "Collar sizes",
+        "sizes_text": "Choosing by hand? Add 2 in (5 cm) to the neck measurement first.",
+        "size_column": "Size",
+        "neck_column": "Adjusts to",
+        "width_column": "Collar width",
+        "background": "#ffffff",
+        "text_color": "#111111",
+        "muted_color": "#5c5c5c",
+        "padding_top": 0,
+        "padding_bottom": 40,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 32,
+        "content_width": 1440,
+        "card_radius": 16,
+        "heading_font_source": "theme",
+        "heading_font": "assistant_n4",
+        "heading_weight": "700",
+        "body_font_source": "theme",
+        "body_font": "assistant_n4",
+        "heading_size": 32,
+        "mobile_heading_size": 28,
+        "body_size": 16,
+        "card_background": "#ffffff",
+        "panel_background": "#f4f4f4",
+        "border_color": "#e2e2e2",
+        "fit_background": "#ffe9e8",
         "fit_text": "#df1212",
-        "room_in": 2,
-        "shop_label": "Shop collars",
-        "shop_link": "shopify://collections/personalized-pet-collars"
+        "accent_text": "#ffffff"
       }
     },
     "sg_measure": {
@@ -146,79 +216,10 @@
         "number_text": "#ffffff"
       }
     },
-    "sg_sizes": {
-      "type": "ff-size-guide-sizes",
-      "blocks": {
-        "size_s": {
-          "type": "size",
-          "settings": {
-            "letter": "S",
-            "name": "Small",
-            "width_cm": 1.5,
-            "neck_min": 25,
-            "neck_max": 36
-          }
-        },
-        "size_m": {
-          "type": "size",
-          "settings": {
-            "letter": "M",
-            "name": "Medium",
-            "width_cm": 1.9,
-            "neck_min": 33,
-            "neck_max": 46
-          }
-        },
-        "size_l": {
-          "type": "size",
-          "settings": {
-            "letter": "L",
-            "name": "Large",
-            "width_cm": 2.5,
-            "neck_min": 41,
-            "neck_max": 58
-          }
-        }
-      },
-      "block_order": [
-        "size_s",
-        "size_m",
-        "size_l"
-      ],
-      "settings": {
-        "sizes_heading": "Collar sizes",
-        "sizes_text": "Choosing by hand? Add 2 in (5 cm) to the neck measurement first.",
-        "size_column": "Size",
-        "neck_column": "Adjusts to",
-        "width_column": "Collar width",
-        "background": "#ffffff",
-        "text_color": "#111111",
-        "muted_color": "#5c5c5c",
-        "padding_top": 0,
-        "padding_bottom": 40,
-        "mobile_padding_top": 0,
-        "mobile_padding_bottom": 32,
-        "content_width": 1440,
-        "card_radius": 16,
-        "heading_font_source": "theme",
-        "heading_font": "assistant_n4",
-        "heading_weight": "700",
-        "body_font_source": "theme",
-        "body_font": "assistant_n4",
-        "heading_size": 32,
-        "mobile_heading_size": 28,
-        "body_size": 16,
-        "card_background": "#ffffff",
-        "panel_background": "#f4f4f4",
-        "border_color": "#e2e2e2",
-        "fit_background": "#ffe9e8",
-        "fit_text": "#df1212",
-        "accent_text": "#ffffff"
-      }
-    },
     "sg_leash": {
       "type": "ff-size-guide-leash",
       "settings": {
+        "leash_image": "shopify://shop_images/3a573794-a281-4dee-81f0-ea9027ca8540.png",
         "leash_label": "",
         "leash_heading": "Leash: 150 cm",
         "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long",
@@ -240,8 +241,7 @@
         "mobile_heading_size": 28,
         "body_size": 16,
         "eyebrow_size": 11,
-        "panel_background": "#f4f4f4",
-        "leash_image": "shopify://shop_images/3a573794-a281-4dee-81f0-ea9027ca8540.png"
+        "panel_background": "#f4f4f4"
       }
     },
     "sg_help": {
@@ -273,12 +273,12 @@
         "body_size": 16,
         "step_title_size": 20,
         "panel_background": "#f4f4f4",
+        "contact_background": "#050505",
+        "contact_text": "#ffffff",
         "accent": "#ffffff",
         "accent_text": "#111111",
         "fit_background": "#ffe9e8",
-        "fit_text": "#111111",
-        "contact_background": "#050505",
-        "contact_text": "#ffffff"
+        "fit_text": "#111111"
       }
     },
     "feature_highlights_CUNtit": {
