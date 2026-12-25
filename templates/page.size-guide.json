@@ -148,7 +148,7 @@
         "step_tape": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/size-guide-collar-position.jpg",
+            "image": "shopify://shop_images/how-to-measure-large-dog-neck.avif",
             "image_fit": "contain",
             "image_position": "center",
             "illustration": "tape",
@@ -159,7 +159,7 @@
         "step_fingers": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/images-11.jpg",
+            "image": "shopify://shop_images/how-to-measure-large-dog-neck.avif",
             "image_fit": "cover",
             "image_position": "center",
             "illustration": "fingers",
@@ -170,7 +170,7 @@
         "step_match": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/30e64c0d-50d8-447c-87ef-4ef290cbfdc8.png",
+            "image": "shopify://shop_images/how-to-measure-large-dog-neck.avif",
             "image_fit": "contain",
             "image_position": "center",
             "illustration": "none",
