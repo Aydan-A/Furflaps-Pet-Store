@@ -47,7 +47,7 @@
         "room_in": 2,
         "shop_label": "Shop collars",
         "shop_link": "shopify://collections/personalized-pet-collars",
-        "background": "#FBFBFB",
+        "background": "#fbfbfb",
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
         "padding_top": 0,
@@ -117,7 +117,7 @@
         "size_column": "Size",
         "neck_column": "Adjusts to",
         "width_column": "Collar width",
-        "background": "#FBFBFB",
+        "background": "#fbfbfb",
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
         "padding_top": 0,
@@ -140,6 +140,34 @@
         "fit_background": "#fce8df",
         "fit_text": "#cc302a",
         "accent_text": "#ffffff"
+      }
+    },
+    "sg_leash": {
+      "type": "ff-size-guide-leash",
+      "settings": {
+        "leash_image": "shopify://shop_images/3a573794-a281-4dee-81f0-ea9027ca8540.png",
+        "leash_label": "",
+        "leash_heading": "Leash: 150 cm",
+        "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long",
+        "background": "#ffffff",
+        "text_color": "#111111",
+        "muted_color": "#5c5c5c",
+        "padding_top": 0,
+        "padding_bottom": 16,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 16,
+        "content_width": 1440,
+        "card_radius": 16,
+        "heading_font_source": "theme",
+        "heading_font": "assistant_n4",
+        "heading_weight": "700",
+        "body_font_source": "theme",
+        "body_font": "assistant_n4",
+        "heading_size": 32,
+        "mobile_heading_size": 28,
+        "body_size": 16,
+        "eyebrow_size": 11,
+        "panel_background": "#f4f4f4"
       }
     },
     "sg_measure": {
@@ -214,34 +242,6 @@
         "number_text": "#ffffff"
       }
     },
-    "sg_leash": {
-      "type": "ff-size-guide-leash",
-      "settings": {
-        "leash_image": "shopify://shop_images/3a573794-a281-4dee-81f0-ea9027ca8540.png",
-        "leash_label": "",
-        "leash_heading": "Leash: 150 cm",
-        "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long",
-        "background": "#ffffff",
-        "text_color": "#111111",
-        "muted_color": "#5c5c5c",
-        "padding_top": 0,
-        "padding_bottom": 16,
-        "mobile_padding_top": 0,
-        "mobile_padding_bottom": 16,
-        "content_width": 1440,
-        "card_radius": 16,
-        "heading_font_source": "theme",
-        "heading_font": "assistant_n4",
-        "heading_weight": "700",
-        "body_font_source": "theme",
-        "body_font": "assistant_n4",
-        "heading_size": 32,
-        "mobile_heading_size": 28,
-        "body_size": 16,
-        "eyebrow_size": 11,
-        "panel_background": "#f4f4f4"
-      }
-    },
     "sg_help": {
       "type": "ff-size-guide-help",
       "settings": {
@@ -253,7 +253,7 @@
         "good_points": "Check the fit every now and then, especially for growing puppies and kittens.",
         "good_style": "notes",
         "background": "#ffffff",
-        "text_color": "#E2453A",
+        "text_color": "#e2453a",
         "muted_color": "#5c5c5c",
         "padding_top": 0,
         "padding_bottom": 56,
@@ -353,8 +353,8 @@
     "sg_hero",
     "sg_finder",
     "sg_sizes",
-    "sg_measure",
     "sg_leash",
+    "sg_measure",
     "sg_help",
     "feature_highlights_CUNtit"
   ]
