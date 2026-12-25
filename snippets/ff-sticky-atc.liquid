@@ -39,7 +39,11 @@
     {% endunless %}
   >
     {%- if sticky_variant.available -%}
-      {{ 'products.product.add_to_cart' | t }}
+      {%- if settings.waitlist_enabled -%}
+        {{ settings.waitlist_button_label | default: 'Join the waitlist' | escape }}
+      {%- else -%}
+        {{ 'products.product.add_to_cart' | t }}
+      {%- endif -%}
     {%- else -%}
       {{ 'products.product.sold_out' | t }}
     {%- endif -%}

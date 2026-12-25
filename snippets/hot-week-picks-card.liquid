@@ -11,6 +11,16 @@
 {% endcomment %}
 
 {%- liquid
+  # Waitlist mode (Theme settings > Waitlist) renames the cart control. The
+  # sold-out control keeps its own text.
+  assign hot_atc_label = 'products.product.add_to_cart' | t
+  if settings.waitlist_enabled
+    assign hot_atc_label = settings.waitlist_button_label | default: 'Join the waitlist'
+    if cart_label != blank
+      assign cart_label = hot_atc_label
+    endif
+  endif
+
   assign custom_badge = blank
   if section.settings.show_metafield_badge
     assign custom_badge = product.metafields.custom.card_badge.value
@@ -138,7 +148,7 @@
       {%- else -%}
         {%- assign hot_form_id = 'HotAtc-' | append: section.id | append: '-' | append: tab_key | append: '-' | append: product.id -%}
         <product-form class="hot-card__cart-form" data-section-id="{{ section.id }}">
-          {%- form 'product', product, id: hot_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          {%- form 'product', product, id: hot_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form', data-product-handle: product.handle -%}
             <input
               type="hidden"
               name="id"
@@ -151,7 +161,7 @@
               type="submit"
               name="add"
               aria-haspopup="dialog"
-              aria-label="{{ 'products.product.add_to_cart' | t }} — {{ product.title | escape }}"
+              aria-label="{{ hot_atc_label | escape }} — {{ product.title | escape }}"
               data-sold-out-message="true"
             >
               <span class="hot-card__cart-icon">

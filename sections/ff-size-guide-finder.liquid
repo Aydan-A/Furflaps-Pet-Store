@@ -5,7 +5,14 @@
   of the page is its own section so it can be styled and moved on its own.
 {% endcomment %}
 {%- render 'ff-size-guide-style', section: section -%}
-{%- assign collars = section.settings.collars_collection -%}
+{%- liquid
+  assign collars = section.settings.collars_collection
+  # Waitlist mode (Theme settings > Waitlist) renames the button; ff-waitlist.js catches the submit.
+  assign add_label = 'products.product.add_to_cart' | t
+  if settings.waitlist_enabled
+    assign add_label = settings.waitlist_button_label | default: 'Join the waitlist'
+  endif
+-%}
 {%- if collars != blank -%}
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
@@ -77,17 +84,17 @@
                   </a>
                   <p class="ff-sg__collar-price" data-collar-price>{{ product.price | money }}</p>
                   <product-form data-section-id="{{ section.id }}">
-                    {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                    {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form', data-product-handle: product.handle -%}
                       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" class="product-variant-id">
                       <button
                         class="ff-sg__add"
                         type="submit"
                         name="add"
-                        aria-label="{{ 'products.product.add_to_cart' | t }} — {{ product.title | escape }}"
+                        aria-label="{{ add_label | escape }} — {{ product.title | escape }}"
                         data-collar-add
                       >
                         <span data-collar-add-text data-sold-out="{{ 'products.product.sold_out' | t | escape }}">
-                          {{- 'products.product.add_to_cart' | t -}}
+                          {{- add_label | escape -}}
                         </span>
                         {%- render 'loading-spinner' -%}
                       </button>

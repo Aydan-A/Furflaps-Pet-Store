@@ -1,0 +1,225 @@
+/* Waitlist popup (snippets/ff-waitlist.liquid). */
+
+.ff-waitlist {
+  width: min(44rem, calc(100vw - 3.2rem));
+  max-height: calc(100dvh - 3.2rem);
+  margin: auto;
+  padding: 3.2rem 2.8rem 2.8rem;
+  border: 0;
+  border-radius: 1.6rem;
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  box-shadow: 0 2.4rem 6rem rgba(0, 0, 0, 0.18);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ff-waitlist::backdrop {
+  background: rgba(17, 17, 17, 0.55);
+}
+
+.ff-waitlist-open {
+  overflow: hidden;
+}
+
+/* A waitlist signup reloads the page; newsletters wait for a fresh render. */
+.ff-waitlist-posted .shopify-section form:not(#FfWaitlistForm):has(input[name='form_type'][value='customer']) {
+  visibility: hidden;
+}
+
+.ff-waitlist__close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ff-waitlist__close:hover {
+  background: rgba(var(--color-foreground), 0.06);
+}
+
+.ff-waitlist__close:focus-visible {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0.2rem;
+}
+
+.ff-waitlist__close .svg-wrapper,
+.ff-waitlist__close svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.ff-waitlist__heading {
+  margin: 0 4rem 1.2rem 0;
+  font-size: 2.6rem;
+  line-height: 1.15;
+}
+
+.ff-waitlist__heading:focus {
+  outline: none;
+}
+
+.ff-waitlist__heading:focus-visible {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0.3rem;
+}
+
+.ff-waitlist__text,
+.ff-waitlist__message {
+  margin: 0 0 1.6rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+.ff-waitlist__message {
+  color: rgb(var(--color-foreground));
+}
+
+.ff-waitlist__summary {
+  margin: 0 0 2rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 1.2rem;
+  background: rgba(var(--color-foreground), 0.04);
+}
+
+.ff-waitlist__pet {
+  margin: 0 0 0.8rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.ff-waitlist__items {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ff-waitlist__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.2rem;
+  font-size: 1.4rem;
+  line-height: 1.35;
+}
+
+.ff-waitlist__item-title {
+  grid-column: 1;
+  font-weight: 600;
+}
+
+.ff-waitlist__item-variant {
+  grid-column: 1;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.ff-waitlist__item-quantity {
+  grid-column: 2;
+  grid-row: 1;
+  white-space: nowrap;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.ff-waitlist__label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.ff-waitlist__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 4.8rem;
+  padding: 0 1.4rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.35);
+  border-radius: 1rem;
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  /* 16px keeps iOS from zooming into the field. */
+  font-size: 1.6rem;
+  font-family: inherit;
+}
+
+.ff-waitlist__input:focus-visible {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.55);
+  outline-offset: 0.1rem;
+}
+
+.ff-waitlist__input[aria-invalid='true'] {
+  border-color: rgb(var(--color-error, 220 38 38));
+}
+
+.ff-waitlist__consent {
+  margin: 1rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.ff-waitlist__consent a {
+  color: inherit;
+}
+
+.ff-waitlist__error {
+  margin: 0 0 1.6rem;
+  padding: 1rem 1.2rem;
+  border-radius: 1rem;
+  background: #fdecec;
+  color: #8a1c1c;
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+
+.ff-waitlist__error ul {
+  margin: 0;
+  padding-left: 1.8rem;
+}
+
+.ff-waitlist__submit {
+  margin-top: 2rem;
+}
+
+.ff-waitlist__submit:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+[data-waitlist-fields][hidden],
+.ff-waitlist [hidden] {
+  display: none !important;
+}
+
+@media screen and (max-width: 749px) {
+  .ff-waitlist {
+    padding: 2.8rem 2rem 2.4rem;
+  }
+
+  .ff-waitlist__heading {
+    font-size: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ff-waitlist[open] {
+    animation: ff-waitlist-in 180ms ease-out;
+  }
+
+  @keyframes ff-waitlist-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.8rem);
+    }
+  }
+}

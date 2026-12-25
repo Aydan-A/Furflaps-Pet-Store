@@ -1495,5 +1495,56 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "Waitlist",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "While this is on, buy buttons collect waitlist signups instead of adding to the cart, and express checkout buttons are hidden. Each signup is saved as a customer tagged \"waitlist\" plus one tag per product. Sold-out buttons stay as they are. Turn it off to sell again."
+      },
+      {
+        "type": "checkbox",
+        "id": "waitlist_enabled",
+        "label": "Collect a waitlist instead of selling",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "waitlist_button_label",
+        "label": "Button text",
+        "default": "Join the waitlist"
+      },
+      {
+        "type": "text",
+        "id": "waitlist_heading",
+        "label": "Popup heading",
+        "default": "Join the waitlist"
+      },
+      {
+        "type": "textarea",
+        "id": "waitlist_text",
+        "label": "Popup text",
+        "default": "We're getting ready to open. Leave your email and we'll let you know as soon as this is ready to order."
+      },
+      {
+        "type": "text",
+        "id": "waitlist_email_label",
+        "label": "Email label",
+        "default": "Email"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "waitlist_consent",
+        "label": "Consent text",
+        "default": "By joining, you agree to receive emails from Furflaps about your waitlist and our news. You can unsubscribe at any time."
+      },
+      {
+        "type": "textarea",
+        "id": "waitlist_success_text",
+        "label": "Thank-you text",
+        "default": "Thank you! You're on the list. We'll email you as soon as it's ready to order."
+      }
+    ]
   }
 ]
