@@ -4,14 +4,16 @@
   - Catches every product form submit in the capture phase, before
     product-form.js or ff-name-letters.js, so nothing reaches the cart, and
     opens the waitlist popup for the chosen product, variant and quantity.
-  - window.FfWaitlist.open() lets other code (the Pick · Pair · Play builder)
+  - window.FurflapsWaitlist.open() lets other code (the Pick · Pair · Play builder)
     open it with a list of items and a pet's name.
   - The signup is Shopify's customer form, tagged "waitlist" plus one
     "waitlist: Product - Variant" tag per item. After the page reloads with
     #FfWaitlistForm, the popup reopens with the thank-you or error message.
 */
 (() => {
-  if (window.FfWaitlist) return;
+  // Not window.FfWaitlist: the browser already exposes the dialog, whose id
+  // is FfWaitlist, under that name.
+  if (typeof window.FurflapsWaitlist?.open === 'function') return;
 
   const dialog = document.getElementById('FfWaitlist');
   if (!dialog) return;
@@ -177,7 +179,7 @@
     if (dialog.open) dialog.close();
   };
 
-  window.FfWaitlist = { open, close };
+  window.FurflapsWaitlist = { open, close };
 
   /* ----- events ----- */
 

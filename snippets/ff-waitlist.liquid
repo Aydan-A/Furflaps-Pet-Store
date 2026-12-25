@@ -2,7 +2,7 @@
   Waitlist popup, rendered once by layout/theme.liquid while Theme settings >
   Waitlist is on. ff-waitlist.js opens it in place of adding to the cart:
   product form submits are caught before product-form.js sees them, and the
-  Pick · Pair · Play builder calls window.FfWaitlist.open() itself.
+  Pick · Pair · Play builder calls window.FurflapsWaitlist.open() itself.
 
   A signup is a native customer form post. The customer is tagged "waitlist"
   plus one "waitlist: Product - Variant" tag per item. Shopify reloads the page
@@ -101,7 +101,7 @@
   window.addEventListener(
     'submit',
     (event) => {
-      if (window.FfWaitlist) return;
+      if (window.FurflapsWaitlist) return;
       const type = event.target.querySelector && event.target.querySelector('input[name="form_type"]');
       if (type && type.value === 'product') {
         event.preventDefault();

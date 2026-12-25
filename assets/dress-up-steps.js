@@ -874,9 +874,9 @@ if (!customElements.get('dress-up-steps')) {
 
         // Waitlist mode (Theme settings > Waitlist): sign up for the whole
         // build instead of adding it to the cart.
-        if (window.FfWaitlist) {
+        if (typeof window.FurflapsWaitlist?.open === 'function') {
           this.clearError(step);
-          return window.FfWaitlist.open({ items: this.waitlistItems(), pet: this.petName(), opener: button });
+          return window.FurflapsWaitlist.open({ items: this.waitlistItems(), pet: this.petName(), opener: button });
         }
 
         const cart = document.querySelector('cart-drawer');
