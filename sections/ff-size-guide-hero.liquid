@@ -19,22 +19,11 @@
       {%- endif -%}
     </div>
     {%- if section.settings.photo_1 != blank -%}
-      {%- comment -%}
-        The photo sits to the right on desktop. The space this opens on the left
-        is filled by a soft, mirrored copy of the photo's own right-hand side.
-      {%- endcomment -%}
-      <div class="ff-sg__hero-fill" aria-hidden="true">
-        {{
-          section.settings.photo_1
-          | image_url: width: 800
-          | image_tag: loading: 'lazy', alt: '', widths: '800', sizes: '800px'
-        }}
-      </div>
       <div class="ff-sg__hero-media">
         {{
           section.settings.photo_1
           | image_url: width: 2800
-          | image_tag: loading: 'eager', sizes: '(min-width: 1600px) 66vw, 1040px', widths: '800, 1200, 1600, 2000, 2800'
+          | image_tag: loading: 'eager', sizes: '(min-width: 990px) 120vw, 1040px', widths: '800, 1200, 1600, 2000, 2800'
         }}
       </div>
     {%- endif -%}

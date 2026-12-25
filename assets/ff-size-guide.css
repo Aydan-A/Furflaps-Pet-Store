@@ -150,10 +150,6 @@
   color: var(--sg-muted);
 }
 
-.ff-sg__hero-fill {
-  display: none;
-}
-
 .ff-sg__hero-media {
   position: absolute;
   inset: 0;
@@ -664,44 +660,12 @@ html[data-sg-unit='in'] .ff-sg [data-show='cm'] {
     width: 36%;
   }
 
-  /* The photo takes the right two thirds, smaller than full width, so the pet
-     stands to the right of the text. */
-  .ff-sg__hero-media {
-    left: 34%;
-  }
-
+  /* One untouched photo, a fifth wider than the tile and held to its left
+     edge, so the pet stands to the right of the text. */
   .ff-sg__hero-media img {
-    object-position: 30% 18%;
-    -webkit-mask-image: linear-gradient(to right, transparent 2%, #000 24%);
-    mask-image: linear-gradient(to right, transparent 2%, #000 24%);
-  }
-
-  /* 130% wide and mirrored: its visible left half is the photo's right third,
-     with the horizon at the same height. */
-  .ff-sg__hero-fill {
-    display: block;
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
-
-  .ff-sg__hero-fill img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 130%;
+    width: 120%;
     max-width: none;
-    height: 100%;
-    object-fit: fill;
-    transform: scaleX(-1);
-    transform-origin: 50% 50%;
-    filter: blur(5px);
-  }
-
-  /* The shade spans the whole tile, not only the photo. */
-  .ff-sg__hero-media::after {
-    left: calc(-100% * 34 / 66);
-    background: linear-gradient(to right, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.48) 30%, rgba(0, 0, 0, 0) 58%);
+    object-position: 0 16%;
   }
 }
 
