@@ -63,7 +63,7 @@
     --sg-heading-font: {{ heading_family }};
     --sg-heading-weight: {{ st.heading_weight }};
     --sg-body-font: {{ body_family }};
-    --sg-width: {{ st.content_width }}px;
+    {%- if st.content_width %} --sg-width: {{ st.content_width }}px;{% endif %}
     --sg-pad-top: {{ st.mobile_padding_top }}px;
     --sg-pad-bottom: {{ st.mobile_padding_bottom }}px;
     --sg-heading: {{ st.mobile_heading_size }}px;
