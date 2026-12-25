@@ -300,6 +300,130 @@
   margin-top: 0;
 }
 
+/* Collars in the found size, two across, four when there is room. */
+
+.ff-sg__collars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  container-type: inline-size;
+}
+
+.ff-sg__collars-title {
+  font-family: var(--sg-heading-font);
+  font-size: var(--sg-step-title);
+  font-weight: var(--sg-heading-weight);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ff-sg__collar-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 540px) {
+  .ff-sg__collar-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ff-sg__collar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--sg-card);
+}
+
+.ff-sg__collar-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--sg-text);
+  text-decoration: none;
+}
+
+.ff-sg__collar-link:hover .ff-sg__collar-name {
+  text-decoration: underline;
+}
+
+.ff-sg__collar-link:focus-visible,
+.ff-sg__add:focus-visible {
+  outline: 2px solid var(--sg-text);
+  outline-offset: 2px;
+}
+
+.ff-sg__collar-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.ff-sg__collar-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ff-sg__collar-price {
+  font-size: 14px;
+}
+
+.ff-sg__collar product-form {
+  display: block;
+}
+
+.ff-sg__add {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sg-accent);
+  color: var(--sg-accent-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ff-sg__add:hover {
+  background: color-mix(in srgb, var(--sg-accent) 86%, #000);
+}
+
+.ff-sg__add:disabled {
+  background: var(--sg-panel);
+  color: var(--sg-muted);
+  cursor: not-allowed;
+}
+
+.ff-sg__add.loading > [data-collar-add-text] {
+  visibility: hidden;
+}
+
+.ff-sg__add .path {
+  stroke: currentColor;
+}
+
+.ff-sg__collar-error {
+  margin-top: 6px;
+  color: var(--sg-fit-text);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
 .ff-sg [hidden] {
   display: none;
 }

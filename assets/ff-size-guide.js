@@ -5,7 +5,8 @@
    preferring the one where it sits closest to the middle, and switches every
    number on the page between cm and in through data-sg-unit on <html>.
    Everything is compared in the unit on screen, with ranges rounded as the
-   table rounds them, so the finder never disagrees with the table. */
+   table rounds them, so the finder never disagrees with the table. A found
+   size also sets the collar cards under the result to that size's variant. */
 
 if (!customElements.get('ff-size-guide-finder')) {
   customElements.define(
@@ -18,6 +19,15 @@ if (!customElements.get('ff-size-guide-finder')) {
         this.resultBody = this.querySelector('[data-result-body]');
         this.resultNote = this.querySelector('[data-result-note]');
         this.shop = this.querySelector('[data-shop]');
+        this.collars = this.querySelector('[data-collars]');
+        this.collarsSize = this.querySelector('[data-collars-size]');
+        this.collarCards = Array.from(this.querySelectorAll('[data-collar]')).map((card) => {
+          let variants = [];
+          try {
+            variants = JSON.parse(card.querySelector('[data-collar-variants]').textContent);
+          } catch (error) {}
+          return { card, variants };
+        });
         this.roomIn = parseFloat(this.dataset.room) || 0;
         this.hint = this.resultBody ? this.resultBody.textContent : '';
         this.sizes = Array.from(document.querySelectorAll('.ff-sg [data-size]')).map((row) => ({
@@ -92,9 +102,47 @@ if (!customElements.get('ff-size-guide-finder')) {
         this.showResult(has, neck, total, best, fits);
       }
 
+      /* Sets every collar card to the found size: the first variant with that
+         size is the one in the product's own colour. Returns whether any
+         collar comes in the size. */
+      showCollars(best) {
+        if (!this.collars) return false;
+        const wanted = best ? best.name.trim().toLowerCase() : null;
+        let shown = 0;
+
+        this.collarCards.forEach(({ card, variants }) => {
+          const match = wanted
+            ? variants.find((variant) => variant.options.some((option) => option.trim().toLowerCase() === wanted))
+            : null;
+          card.hidden = !match;
+          if (!match) return;
+          shown += 1;
+
+          const input = card.querySelector('[name="id"]');
+          if (input.value === String(match.id) && card.dataset.set) return;
+          card.dataset.set = 'true';
+          input.value = match.id;
+          card.querySelector('[data-collar-link]').href = match.url;
+          card.querySelector('[data-collar-price]').innerHTML = match.price;
+
+          const button = card.querySelector('[data-collar-add]');
+          const text = button.querySelector('[data-collar-add-text]');
+          text.dataset.add = text.dataset.add || text.textContent;
+          text.textContent = match.available ? text.dataset.add : text.dataset.soldOut;
+          button.disabled = !match.available;
+          const error = card.querySelector('.product-form__error-message-wrapper');
+          if (error) error.hidden = true;
+        });
+
+        this.collars.hidden = shown === 0;
+        if (best && this.collarsSize) this.collarsSize.textContent = `${best.name} (${best.letter})`;
+        return shown > 0;
+      }
+
       showResult(has, neck, total, best, fits) {
         if (!this.resultTitle || !this.resultBody) return;
-        if (this.shop) this.shop.hidden = !best;
+        const showsCollars = this.showCollars(best);
+        if (this.shop) this.shop.hidden = !best || showsCollars;
         if (this.resultNote) this.resultNote.hidden = true;
         if (!has || !this.sizes.length) {
           this.resultTitle.hidden = true;

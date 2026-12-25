@@ -1,8 +1,14 @@
 {% comment %}
-  Furflaps size guide: the neck-size finder. It reads the sizes from the "Size guide: sizes" section. Part of templates/page.size-guide.json; each part
+  Furflaps size guide: the neck-size finder. It reads the sizes from the "Size guide: sizes" section.
+  Once a size is found it shows the chosen collection's collars in that size, each with its own
+  Add to cart. A size matches a collar's variant by name, e.g. "Medium". Part of templates/page.size-guide.json; each part
   of the page is its own section so it can be styled and moved on its own.
 {% endcomment %}
 {%- render 'ff-size-guide-style', section: section -%}
+{%- assign collars = section.settings.collars_collection -%}
+{%- if collars != blank -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 
 <div id="FfSg-{{ section.id }}" class="ff-sg">
   <div class="ff-sg__inner">
@@ -44,6 +50,59 @@
           <a class="ff-sg__button ff-sg__shop" href="{{ section.settings.shop_link }}" data-shop hidden>
             {{- section.settings.shop_label | escape -}}
           </a>
+        {%- endif -%}
+        {%- if collars != blank and collars.products.size > 0 -%}
+          <div class="ff-sg__collars" data-collars hidden>
+            <h3 class="ff-sg__collars-title">
+              {{ section.settings.collars_heading | escape }} <span data-collars-size></span>
+            </h3>
+            <ul class="ff-sg__collar-list" role="list">
+              {%- for product in collars.products limit: 4 -%}
+                {%- assign form_id = 'FfSgAtc-' | append: section.id | append: '-' | append: product.id -%}
+                <li class="ff-sg__collar" data-collar hidden>
+                  <script type="application/json" data-collar-variants>
+                    [{%- for variant in product.variants -%}
+                      {"id":{{ variant.id }},"options":{{ variant.options | json }},"available":{{ variant.available }},"price":{{ variant.price | money | json }},"url":{{ variant.url | json }}}{%- unless forloop.last -%},{%- endunless -%}
+                    {%- endfor -%}]
+                  </script>
+                  <a class="ff-sg__collar-link" href="{{ product.url }}" data-collar-link>
+                    {%- if product.featured_media -%}
+                      {{
+                        product.featured_media
+                        | image_url: width: 500
+                        | image_tag: loading: 'lazy', alt: '', class: 'ff-sg__collar-image', sizes: '(min-width: 750px) 200px, 45vw', widths: '200, 300, 500'
+                      }}
+                    {%- endif -%}
+                    <span class="ff-sg__collar-name">{{ product.title | escape }}</span>
+                  </a>
+                  <p class="ff-sg__collar-price" data-collar-price>{{ product.price | money }}</p>
+                  <product-form data-section-id="{{ section.id }}">
+                    {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" class="product-variant-id">
+                      <button
+                        class="ff-sg__add"
+                        type="submit"
+                        name="add"
+                        aria-label="{{ 'products.product.add_to_cart' | t }} — {{ product.title | escape }}"
+                        data-collar-add
+                      >
+                        <span data-collar-add-text data-sold-out="{{ 'products.product.sold_out' | t | escape }}">
+                          {{- 'products.product.add_to_cart' | t -}}
+                        </span>
+                        {%- render 'loading-spinner' -%}
+                      </button>
+                      <div class="product-form__error-message-wrapper ff-sg__collar-error" role="alert" hidden>
+                        <span class="product-form__error-message"></span>
+                      </div>
+                    {%- endform -%}
+                  </product-form>
+                </li>
+              {%- endfor -%}
+            </ul>
+            {%- if section.settings.collars_note != blank -%}
+              <p class="ff-sg__text ff-sg__muted">{{ section.settings.collars_note | escape }}</p>
+            {%- endif -%}
+          </div>
         {%- endif -%}
       </div>
     </ff-size-guide-finder>
@@ -90,12 +149,36 @@
       "type": "text",
       "id": "shop_label",
       "label": "Button under the result",
+      "info": "Shown only when there are no collars to show below the result.",
       "default": "Shop collars"
     },
     {
       "type": "url",
       "id": "shop_link",
       "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Collars in the found size"
+    },
+    {
+      "type": "collection",
+      "id": "collars_collection",
+      "label": "Collars to show",
+      "info": "The first 4 products appear under the result, set to the size that was found."
+    },
+    {
+      "type": "text",
+      "id": "collars_heading",
+      "label": "Heading",
+      "info": "The size is added at the end.",
+      "default": "Pick your collar in"
+    },
+    {
+      "type": "text",
+      "id": "collars_note",
+      "label": "Text under the collars",
+      "default": "Want a name on it? Open a collar to add letter charms."
     },
     {
       "type": "header",
