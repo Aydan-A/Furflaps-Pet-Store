@@ -160,7 +160,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 84% 50%;
+  object-position: 96% 50%;
 }
 
 .ff-sg__hero-media::after {
@@ -171,6 +171,7 @@
 }
 
 .ff-sg__hero .ff-sg__button:hover,
+.ff-sg__leash .ff-sg__button:hover,
 .ff-sg__finder .ff-sg__button:hover {
   opacity: 1;
   background: color-mix(in srgb, var(--sg-accent) 86%, #000);
@@ -473,33 +474,41 @@ html[data-sg-unit='in'] .ff-sg [data-show='cm'] {
   display: none;
 }
 
-/* Leash: one slim row */
+/* Walk set sizes: the picture beside the collar and leash table */
 
 .ff-sg__leash {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px clamp(16px, 3vw, 40px);
+  display: grid;
+  gap: 16px;
   align-items: center;
-}
-
-.ff-sg__leash-media {
-  flex: none;
-  width: clamp(88px, 12vw, 140px);
 }
 
 .ff-sg__leash-media img {
   display: block;
   width: 100%;
+  max-width: 280px;
   height: auto;
-  border-radius: calc(var(--sg-radius) * 0.75);
+  margin: 0 auto;
 }
 
 .ff-sg__leash-copy {
-  flex: 1 1 150px;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ff-sg__leash-copy .ff-sg__table-wrap {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* Second line of a cell, under the main measurement. The unit rule further
+   up still hides the line for the other unit. */
+.ff-sg__cell-note {
+  display: block;
+  color: var(--sg-muted);
+  font-size: 14px;
 }
 
 /* Help and tips */
@@ -601,6 +610,15 @@ html[data-sg-unit='in'] .ff-sg [data-show='cm'] {
     gap: 20px;
   }
 
+  .ff-sg__leash {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px;
+  }
+
+  .ff-sg__leash-media img {
+    max-width: 400px;
+  }
+
   .ff-sg__table th,
   .ff-sg__table td {
     padding: 16px 20px;
@@ -661,7 +679,7 @@ html[data-sg-unit='in'] .ff-sg [data-show='cm'] {
   }
 
   .ff-sg__hero-media img {
-    object-position: 100% 40%;
+    object-position: 100% 18%;
   }
 }
 

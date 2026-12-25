@@ -1,28 +1,77 @@
 {% comment %}
-  Furflaps size guide: the leash, with an optional picture. Part of templates/page.size-guide.json; each part
-  of the page is its own section so it can be styled and moved on its own.
+  Furflaps size guide: what each walk set size contains, collar and leash side by side, with a
+  button to the sets. Measurements are typed once in cm; inches are worked out here and follow the
+  finder's unit switch. Part of templates/page.size-guide.json; each part of the page is its own
+  section so it can be styled and moved on its own.
 {% endcomment %}
 {%- render 'ff-size-guide-style', section: section -%}
+
+{%- liquid
+  assign st = section.settings
+  assign leash_length_in = st.leash_length_cm | divided_by: 2.54 | round
+  assign leash_width_in = st.leash_width_cm | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+-%}
 
 <div id="FfSg-{{ section.id }}" class="ff-sg">
   <div class="ff-sg__inner">
     <div class="ff-sg__panel ff-sg__leash">
-      {%- if section.settings.leash_image != blank -%}
+      {%- if st.leash_image != blank -%}
         <div class="ff-sg__leash-media">
           {{
-            section.settings.leash_image
+            st.leash_image
             | image_url: width: 1000
-            | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 480px, 100vw', widths: '400, 600, 800, 1000'
+            | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 400px, (min-width: 750px) 280px, 100vw', widths: '400, 600, 800, 1000'
           }}
         </div>
       {%- endif -%}
       <div class="ff-sg__leash-copy">
-        {%- if section.settings.leash_label != blank -%}
-          <p class="ff-sg__eyebrow">{{ section.settings.leash_label | escape }}</p>
+        {%- if st.leash_label != blank -%}
+          <p class="ff-sg__eyebrow">{{ st.leash_label | escape }}</p>
         {%- endif -%}
-        <h2 class="ff-sg__h2">{{ section.settings.leash_heading | escape }}</h2>
-        {%- if section.settings.leash_text != blank -%}
-          <p class="ff-sg__text ff-sg__muted">{{ section.settings.leash_text | escape }}</p>
+        <h2 class="ff-sg__h2">{{ st.leash_heading | escape }}</h2>
+        {%- if st.leash_text != blank -%}
+          <p class="ff-sg__text ff-sg__muted">{{ st.leash_text | escape }}</p>
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <div class="ff-sg__table-wrap">
+            <table class="ff-sg__table ff-sg__set-table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ st.size_column | escape }}</th>
+                  <th scope="col">{{ st.collar_column | escape }}</th>
+                  <th scope="col">{{ st.leash_column | escape }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for block in section.blocks -%}
+                  {%- liquid
+                    assign s = block.settings
+                    assign width_in = s.width_cm | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+                    assign min_in = s.neck_min | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+                    assign max_in = s.neck_max | divided_by: 2.54 | round: 1 | append: '' | remove: '.0'
+                  -%}
+                  <tr {{ block.shopify_attributes }}>
+                    <th scope="row"><span>{{ s.name | escape }} ({{ s.letter | escape }})</span></th>
+                    <td>
+                      <span data-show="cm">{{ s.neck_min }}–{{ s.neck_max }} cm</span>
+                      <span data-show="in">{{ min_in }}–{{ max_in }} in</span>
+                      <span class="ff-sg__cell-note" data-show="cm">{{ s.width_cm }} cm wide</span>
+                      <span class="ff-sg__cell-note" data-show="in">{{ width_in }} in wide</span>
+                    </td>
+                    <td>
+                      <span data-show="cm">{{ st.leash_length_cm }} cm long</span>
+                      <span data-show="in">{{ leash_length_in }} in long</span>
+                      <span class="ff-sg__cell-note" data-show="cm">{{ st.leash_width_cm }} cm wide</span>
+                      <span class="ff-sg__cell-note" data-show="in">{{ leash_width_in }} in wide</span>
+                    </td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        {%- endif -%}
+        {%- if st.button_label != blank and st.button_link != blank -%}
+          <a class="ff-sg__button" href="{{ st.button_link }}">{{ st.button_label | escape }}</a>
         {%- endif -%}
       </div>
     </div>
@@ -48,20 +97,64 @@
     {
       "type": "text",
       "id": "leash_label",
-      "label": "Small label",
-      "default": "One size"
+      "label": "Small label"
     },
     {
       "type": "text",
       "id": "leash_heading",
       "label": "Heading",
-      "default": "Leash"
+      "default": "Collar and leash sizes"
     },
     {
       "type": "textarea",
       "id": "leash_text",
       "label": "Text",
-      "default": "150 cm long (about 59 in / 4.9 ft) and 1.5 cm wide (0.6 in)."
+      "default": "Each walk set has one collar and one matching leash. Only the collar changes with the size; the leash is the same in every set."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Shop walk sets"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Table"
+    },
+    {
+      "type": "text",
+      "id": "size_column",
+      "label": "Size column",
+      "default": "Size"
+    },
+    {
+      "type": "text",
+      "id": "collar_column",
+      "label": "Collar column",
+      "default": "Collar"
+    },
+    {
+      "type": "text",
+      "id": "leash_column",
+      "label": "Leash column",
+      "default": "Leash"
+    },
+    {
+      "type": "number",
+      "id": "leash_length_cm",
+      "label": "Leash length (cm)",
+      "default": 150
+    },
+    {
+      "type": "number",
+      "id": "leash_width_cm",
+      "label": "Leash width (cm)",
+      "default": 1.5
     },
     {
       "type": "header",
@@ -259,7 +352,8 @@
       "max": 18,
       "step": 1,
       "unit": "px",
-      "default": 11
+      "default": 11,
+      "visible_if": "{{ section.settings.leash_label != blank }}"
     },
     {
       "type": "header",
@@ -270,6 +364,69 @@
       "id": "panel_background",
       "label": "Panel background",
       "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Table background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Lines",
+      "default": "#e2e2e2"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Button",
+      "default": "#cc302a"
+    },
+    {
+      "type": "color",
+      "id": "accent_text",
+      "label": "Button text",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "size",
+      "name": "Set size",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "letter",
+          "label": "Size",
+          "default": "M"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Medium"
+        },
+        {
+          "type": "number",
+          "id": "width_cm",
+          "label": "Collar width (cm)",
+          "default": 2
+        },
+        {
+          "type": "number",
+          "id": "neck_min",
+          "label": "Smallest neck (cm)",
+          "default": 31
+        },
+        {
+          "type": "number",
+          "id": "neck_max",
+          "label": "Largest neck (cm)",
+          "default": 50
+        }
+      ]
     }
   ],
   "presets": [

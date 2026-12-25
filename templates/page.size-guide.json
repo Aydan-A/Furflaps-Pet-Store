@@ -144,18 +144,62 @@
     },
     "sg_leash": {
       "type": "ff-size-guide-leash",
+      "blocks": {
+        "set_s": {
+          "type": "size",
+          "settings": {
+            "letter": "S",
+            "name": "Small",
+            "width_cm": 1.5,
+            "neck_min": 25,
+            "neck_max": 36
+          }
+        },
+        "set_m": {
+          "type": "size",
+          "settings": {
+            "letter": "M",
+            "name": "Medium",
+            "width_cm": 1.9,
+            "neck_min": 33,
+            "neck_max": 46
+          }
+        },
+        "set_l": {
+          "type": "size",
+          "settings": {
+            "letter": "L",
+            "name": "Large",
+            "width_cm": 2.5,
+            "neck_min": 41,
+            "neck_max": 58
+          }
+        }
+      },
+      "block_order": [
+        "set_s",
+        "set_m",
+        "set_l"
+      ],
       "settings": {
         "leash_image": "shopify://shop_images/3a573794-a281-4dee-81f0-ea9027ca8540.png",
         "leash_label": "",
-        "leash_heading": "Leash: 150 cm",
-        "leash_text": "1.5 cm wide (0.6 in) · about 59 in / 4.9 ft long",
+        "leash_heading": "Collar and leash sizes",
+        "leash_text": "Each walk set has one collar and one matching leash. Only the collar changes with the size; the leash is the same in every set.",
+        "button_label": "Shop walk sets",
+        "button_link": "shopify://collections/dog-leashes",
+        "size_column": "Size",
+        "collar_column": "Collar",
+        "leash_column": "Leash",
+        "leash_length_cm": 150,
+        "leash_width_cm": 1.5,
         "background": "#ffffff",
         "text_color": "#111111",
         "muted_color": "#5c5c5c",
         "padding_top": 0,
-        "padding_bottom": 16,
+        "padding_bottom": 40,
         "mobile_padding_top": 0,
-        "mobile_padding_bottom": 16,
+        "mobile_padding_bottom": 32,
         "content_width": 1440,
         "card_radius": 16,
         "heading_font_source": "theme",
@@ -167,7 +211,11 @@
         "mobile_heading_size": 28,
         "body_size": 16,
         "eyebrow_size": 11,
-        "panel_background": "#f4f4f4"
+        "panel_background": "#f4f4f4",
+        "card_background": "#ffffff",
+        "border_color": "#e2e2e2",
+        "accent": "#cc302a",
+        "accent_text": "#ffffff"
       }
     },
     "sg_measure": {
