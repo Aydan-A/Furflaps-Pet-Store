@@ -230,7 +230,13 @@
               {%- if is_final -%}
                 <button class="ds-button ds-button--primary" type="button" data-dress-checkout aria-disabled="true">
                   <span class="ds-button__icon svg-wrapper" aria-hidden="true">{{ 'icon-cart.svg' | inline_asset_content }}</span>
-                  <span>{{ section.settings.cta_label | escape }}</span>
+                  <span>
+                    {%- if settings.waitlist_enabled -%}
+                      {{ settings.waitlist_button_label | default: 'Join the waitlist' | escape }}
+                    {%- else -%}
+                      {{ section.settings.cta_label | escape }}
+                    {%- endif -%}
+                  </span>
                   <span class="ds-button__spinner" data-dress-spinner hidden></span>
                 </button>
               {%- else -%}

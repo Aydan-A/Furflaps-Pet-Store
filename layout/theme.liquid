@@ -366,7 +366,11 @@
       };
 
       window.variantStrings = {
+        {%- if settings.waitlist_enabled %}
+        addToCart: {{ settings.waitlist_button_label | default: 'Join the waitlist' | json }},
+        {%- else %}
         addToCart: `{{ 'products.product.add_to_cart' | t }}`,
+        {%- endif %}
         soldOut: `{{ 'products.product.sold_out' | t }}`,
         unavailable: `{{ 'products.product.unavailable' | t }}`,
         unavailable_with_option: `{{ 'products.product.value_unavailable' | t: option_value: '[value]' }}`,
@@ -401,6 +405,10 @@
 
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    {%- if settings.waitlist_enabled -%}
+      {%- render 'ff-waitlist' -%}
     {%- endif -%}
   </body>
 </html>

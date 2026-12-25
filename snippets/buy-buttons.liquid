@@ -22,6 +22,14 @@
       if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
         assign show_dynamic_checkout = true
       endif
+
+      # Waitlist mode (Theme settings > Waitlist): the button joins the waitlist
+      # and express checkout buttons are hidden, so nothing can be bought.
+      assign add_to_cart_label = 'products.product.add_to_cart' | t
+      if settings.waitlist_enabled
+        assign show_dynamic_checkout = false
+        assign add_to_cart_label = settings.waitlist_button_label | default: 'Join the waitlist' | escape
+      endif
     -%}
 
     <product-form
@@ -41,7 +49,8 @@
         id: product_form_id,
         class: 'form',
         novalidate: 'novalidate',
-        data-type: 'add-to-cart-form'
+        data-type: 'add-to-cart-form',
+        data-product-handle: product.handle
       -%}
         <input
           type="hidden"
@@ -88,7 +97,7 @@
               {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
-                {{ 'products.product.add_to_cart' | t }}
+                {{ add_to_cart_label }}
               {%- endif -%}
             </span>
             {%- render 'loading-spinner' -%}

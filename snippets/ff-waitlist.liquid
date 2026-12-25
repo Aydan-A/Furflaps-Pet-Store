@@ -1,0 +1,114 @@
+{%- comment -%}
+  Waitlist popup, rendered once by layout/theme.liquid while Theme settings >
+  Waitlist is on. ff-waitlist.js opens it in place of adding to the cart:
+  product form submits are caught before product-form.js sees them, and the
+  Pick · Pair · Play builder calls window.FfWaitlist.open() itself.
+
+  A signup is a native customer form post. The customer is tagged "waitlist"
+  plus one "waitlist: Product - Variant" tag per item. Shopify reloads the page
+  after the post, with #FfWaitlistForm in the address, and the popup reopens
+  with the thank-you or error message.
+{%- endcomment -%}
+{{ 'ff-waitlist.css' | asset_url | stylesheet_tag }}
+
+<script>
+  // Hide the other email signups until ff-waitlist.js re-renders them, so a
+  // waitlist post never flashes "Thanks for subscribing" in a newsletter.
+  if (window.location.hash === '#FfWaitlistForm') document.documentElement.classList.add('ff-waitlist-posted');
+</script>
+
+<dialog
+  id="FfWaitlist"
+  class="ff-waitlist color-scheme-1 gradient"
+  aria-labelledby="FfWaitlistHeading"
+  aria-describedby="FfWaitlistText"
+  data-quantity-label="{{ 'products.product.quantity.label' | t | escape }}"
+>
+  <button type="button" class="ff-waitlist__close" data-waitlist-close aria-label="{{ 'accessibility.close' | t | escape }}">
+    <span class="svg-wrapper">{{- 'icon-close.svg' | inline_asset_content -}}</span>
+  </button>
+
+  <h2 id="FfWaitlistHeading" class="ff-waitlist__heading" tabindex="-1">
+    {{- settings.waitlist_heading | default: settings.waitlist_button_label | escape -}}
+  </h2>
+
+  {%- form 'customer', id: 'FfWaitlistForm', class: 'ff-waitlist__form' -%}
+    {%- comment -%}
+      Every customer form on a page shares one posted state, so these two
+      blocks also render after a newsletter signup. ff-waitlist.js keeps them
+      only when the address ends in #FfWaitlistForm.
+    {%- endcomment -%}
+    {%- if form.posted_successfully? -%}
+      <div class="ff-waitlist__result" data-waitlist-success hidden>
+        <p class="ff-waitlist__message" role="status">
+          {{- settings.waitlist_success_text | escape | newline_to_br -}}
+        </p>
+      </div>
+    {%- endif -%}
+    {%- if form.errors -%}
+      <div class="ff-waitlist__error" id="FfWaitlistError" data-waitlist-error role="alert" hidden>
+        {{ form.errors | default_errors }}
+      </div>
+    {%- endif -%}
+
+    <p id="FfWaitlistText" class="ff-waitlist__text" data-waitlist-fields>
+      {{- settings.waitlist_text | escape | newline_to_br -}}
+    </p>
+
+    <div class="ff-waitlist__summary" data-waitlist-summary hidden>
+      <p class="ff-waitlist__pet" data-waitlist-pet hidden></p>
+      <ul class="ff-waitlist__items" role="list" data-waitlist-items></ul>
+    </div>
+
+    <div class="ff-waitlist__fields" data-waitlist-fields>
+      <input type="hidden" name="contact[tags]" value="waitlist" data-waitlist-tags>
+      <label class="ff-waitlist__label" for="FfWaitlistEmail">
+        {{- settings.waitlist_email_label | default: 'Email' | escape -}}
+      </label>
+      <input
+        id="FfWaitlistEmail"
+        class="ff-waitlist__input"
+        type="email"
+        name="contact[email]"
+        value="{{ customer.email | escape }}"
+        autocomplete="email"
+        autocapitalize="off"
+        spellcheck="false"
+        required
+        {% if settings.waitlist_consent != blank %}
+          aria-describedby="FfWaitlistConsent"
+        {% endif %}
+      >
+      {%- if settings.waitlist_consent != blank -%}
+        <p id="FfWaitlistConsent" class="ff-waitlist__consent">{{ settings.waitlist_consent }}</p>
+      {%- endif -%}
+      <button type="submit" class="ff-waitlist__submit button button--primary button--full-width" data-waitlist-submit>
+        {{- settings.waitlist_button_label | default: 'Join the waitlist' | escape -}}
+      </button>
+    </div>
+
+    <div class="ff-waitlist__done" data-waitlist-done hidden>
+      <button type="button" class="ff-waitlist__submit button button--primary button--full-width" data-waitlist-close>
+        {{- 'accessibility.close' | t -}}
+      </button>
+    </div>
+  {%- endform -%}
+</dialog>
+
+<script>
+  // Until ff-waitlist.js has loaded, hold product forms back so an early tap
+  // can't post one straight to the cart.
+  window.addEventListener(
+    'submit',
+    (event) => {
+      if (window.FfWaitlist) return;
+      const type = event.target.querySelector && event.target.querySelector('input[name="form_type"]');
+      if (type && type.value === 'product') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    },
+    true
+  );
+</script>
+<script src="{{ 'ff-waitlist.js' | asset_url }}" defer="defer"></script>

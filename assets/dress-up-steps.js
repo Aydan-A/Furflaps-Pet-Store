@@ -817,6 +817,28 @@ if (!customElements.get('dress-up-steps')) {
         }, []);
       }
 
+      // The same picks as buildItems(), named for the waitlist popup: one row
+      // per product and variant, with its quantity.
+      waitlistItems() {
+        return this.steps.reduce((items, step) => {
+          if (!this.isConfirmed(step)) return items;
+          this.selectionsFor(step).forEach((card) => {
+            this.linesFor(card).forEach((line) => {
+              const variant = line.variant.title && line.variant.title !== 'Default Title' ? line.variant.title : '';
+              items.push({ title: card.title, variant, quantity: line.quantity });
+            });
+          });
+          return items;
+        }, []);
+      }
+
+      // The name typed into a saved step, with that step's field label.
+      petName() {
+        const step = this.steps.find((item) => this.isConfirmed(item) && this.textFor(item));
+        if (!step) return null;
+        return { label: step.textInput.dataset.property || '', value: this.textFor(step) };
+      }
+
       // Cart lines say which colours a letter comes in, not where each one sits
       // in the name. That only matters once the same letter wears two colours,
       // so only then does the order spell the name out letter by letter.
@@ -849,6 +871,13 @@ if (!customElements.get('dress-up-steps')) {
 
         const items = this.buildItems();
         if (!items.length) return this.showError(step, this.dataset.errorMessage);
+
+        // Waitlist mode (Theme settings > Waitlist): sign up for the whole
+        // build instead of adding it to the cart.
+        if (window.FfWaitlist) {
+          this.clearError(step);
+          return window.FfWaitlist.open({ items: this.waitlistItems(), pet: this.petName(), opener: button });
+        }
 
         const cart = document.querySelector('cart-drawer');
         const body = { items };
