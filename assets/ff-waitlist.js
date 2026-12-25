@@ -85,6 +85,34 @@
     }
   };
 
+  // The letter charms typed into "Add your pet's name" (ff-name-letters.js)
+  // go with the product, one row per letter and colour, plus the name itself.
+  const nameLettersFor = (productForm) => {
+    // form.id would return the hidden input named "id".
+    const formId = productForm.getAttribute('id');
+    const letters = formId && document.querySelector(`ff-name-letters[data-form="${CSS.escape(formId)}"]`);
+    if (!letters?.slots?.length) return { items: [], pet: null };
+
+    const rows = new Map();
+    letters.slots.forEach((slot) => {
+      const variant = typeof letters.variantFor === 'function' ? letters.variantFor(slot) : null;
+      const key = variant?.id ?? `${slot.letter.letter} ${slot.color}`;
+      const row = rows.get(key) || {
+        title: slot.letter.title || slot.letter.letter,
+        variant: variant?.color ?? slot.color ?? '',
+        quantity: 0,
+      };
+      row.quantity += 1;
+      rows.set(key, row);
+    });
+
+    const name = letters.input?.value.trim();
+    return {
+      items: Array.from(rows.values()),
+      pet: name ? { label: letters.dataset.nameProperty || '', value: name } : null,
+    };
+  };
+
   /* ----- rendering ----- */
 
   const renderSummary = ({ items, pet }) => {
@@ -224,8 +252,10 @@
       const variantId = data.get('id');
       if (!variantId) return;
 
+      const letters = nameLettersFor(productForm);
       open({
-        items: [{ handle: productForm.dataset.productHandle, variantId, quantity: data.get('quantity') }],
+        items: [{ handle: productForm.dataset.productHandle, variantId, quantity: data.get('quantity') }, ...letters.items],
+        pet: letters.pet,
         // The sticky bar clicks the real button, so focus is on the bar.
         opener: document.activeElement && document.activeElement !== document.body ? document.activeElement : submitter,
       });

@@ -70,6 +70,7 @@
           {%- if letter_price == nil -%}{%- assign letter_price = letter_product.price -%}{%- endif -%}
           {
             "letter": {{ letter | json }},
+            "title": {{ letter_product.title | json }},
             "variants": [
               {%- for letter_variant in letter_product.variants -%}
                 {
