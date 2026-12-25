@@ -18,7 +18,7 @@
         "button_label": "Find your size",
         "photo_1": "shopify://shop_images/wpd-20261210-featuredImage-97a1cd7f82.webp",
         "background": "#ffffff",
-        "panel_background": "#BFC285",
+        "panel_background": "#3b4a26",
         "accent": "#cc302a",
         "accent_text": "#ffffff",
         "text_color": "#ffffff",
@@ -68,10 +68,10 @@
         "body_size": 16,
         "panel_background": "#f4f4f4",
         "card_background": "#ffffff",
-        "border_color": "#e2e2e2",
-        "accent": "#df1212",
+        "border_color": "#8a8a8a",
+        "accent": "#cc302a",
         "accent_text": "#ffffff",
-        "fit_text": "#df1212"
+        "fit_text": "#cc302a"
       }
     },
     "sg_sizes": {
@@ -139,8 +139,8 @@
         "card_background": "#ffffff",
         "panel_background": "#f4f4f4",
         "border_color": "#e2e2e2",
-        "fit_background": "#ffe9e8",
-        "fit_text": "#df1212",
+        "fit_background": "#fce8df",
+        "fit_text": "#cc302a",
         "accent_text": "#ffffff"
       }
     },

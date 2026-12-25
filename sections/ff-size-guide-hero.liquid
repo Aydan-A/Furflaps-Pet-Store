@@ -22,8 +22,8 @@
       <div class="ff-sg__hero-media">
         {{
           section.settings.photo_1
-          | image_url: width: 1200
-          | image_tag: loading: 'eager', sizes: '(min-width: 750px) 520px, 100vw', widths: '400, 600, 800, 1200'
+          | image_url: width: 2800
+          | image_tag: loading: 'eager', sizes: '(min-width: 1060px) 100vw, 1040px', widths: '800, 1200, 1600, 2000, 2800'
         }}
       </div>
     {%- endif -%}
@@ -85,14 +85,14 @@
       "type": "color",
       "id": "panel_background",
       "label": "Tile background",
-      "info": "Match the picture's own background so the two blend.",
-      "default": "#6b6d48"
+      "info": "Shows while the picture loads, or when there is none.",
+      "default": "#3b4a26"
     },
     {
       "type": "color",
       "id": "accent",
       "label": "Button",
-      "default": "#df1212"
+      "default": "#cc302a"
     },
     {
       "type": "color",
