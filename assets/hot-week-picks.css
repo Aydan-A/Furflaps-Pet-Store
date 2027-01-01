@@ -276,7 +276,7 @@
   align-items: center;
   background: var(--hot-badge-background);
   color: var(--hot-badge-text);
-  font-size: 1.05rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -321,7 +321,7 @@
   background: var(--hot-size-tag-background);
   border: 1px solid var(--hot-size-tag-border);
   color: var(--hot-size-tag-text);
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.04em;

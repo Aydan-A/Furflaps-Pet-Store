@@ -24,8 +24,8 @@
     --ft-media-width: {{ section.settings.media_width }}%;
     --ft-desktop-height: {{ section.settings.desktop_height }}px;
     --ft-content-padding: {{ section.settings.content_padding }}px;
-    --ft-quote-size: {{ section.settings.quote_size }}px;
-    --ft-mobile-quote-size: {{ section.settings.mobile_quote_size }}px;
+    --ft-quote-size: var(--text-{{ section.settings.quote_text_size }});
+    --ft-mobile-quote-size: var(--text-{{ section.settings.quote_text_size }});
     --ft-padding-top: {{ section.settings.padding_top }}px;
     --ft-padding-bottom: {{ section.settings.padding_bottom }}px;
     --ft-side-padding: {{ section.settings.side_padding }}px;
@@ -173,8 +173,7 @@
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
 
     { "type": "header", "content": "Typography" },
-    { "type": "range", "id": "quote_size", "label": "Desktop quote size", "min": 24, "max": 54, "step": 1, "unit": "px", "default": 32 },
-    { "type": "range", "id": "mobile_quote_size", "label": "Mobile quote size", "min": 20, "max": 38, "step": 1, "unit": "px", "default": 26 },
+    { "type": "select", "id": "quote_text_size", "label": "Quote size", "info": "A step of the type scale in Theme settings > Typography. Phones use the smaller mobile scale.", "default": "3xl", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
 
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "section_background", "label": "Section background", "default": "#F3F3F3" },

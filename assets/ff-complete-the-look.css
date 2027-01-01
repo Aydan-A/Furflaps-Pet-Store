@@ -99,11 +99,11 @@
   padding: 0.3rem 1rem;
   border-radius: 99rem;
   background: rgb(var(--color-background));
-  font-size: 1.2rem;
+  font-size: var(--text-xs);
 }
 
 .ff-ctl__title {
-  font-size: 1.5rem;
+  font-size: var(--text-base);
   line-height: 1.35;
 }
 
@@ -113,7 +113,7 @@
 }
 
 .ff-ctl__price {
-  font-size: 1.5rem;
+  font-size: var(--text-base);
   font-weight: 600;
 }
 

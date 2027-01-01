@@ -231,7 +231,7 @@
   flex-wrap: wrap;
   gap: 0.4rem 0;
   margin: 0;
-  font-size: 1.3rem;
+  font-size: var(--text-sm);
   line-height: 1.4;
   color: rgba(var(--color-foreground), 0.7);
 }
@@ -291,7 +291,7 @@
   background: var(--ff-pdp-media-bg, #f0f3f5);
   color: rgb(var(--color-foreground));
   font-family: var(--font-heading-family);
-  font-size: 1.7rem;
+  font-size: var(--text-base);
   line-height: 1;
   text-decoration: none;
   transition: box-shadow 150ms ease, background-color 150ms ease, color 150ms ease;
@@ -324,7 +324,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 1.5rem;
+  font-size: var(--text-base);
   font-weight: 600;
   text-underline-offset: 0.3rem;
 }
@@ -362,13 +362,13 @@
 }
 
 .ff-sticky-atc__title {
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .ff-sticky-atc__meta {
-  font-size: 1.3rem;
+  font-size: var(--text-sm);
   color: rgba(var(--color-foreground), 0.75);
 }
 

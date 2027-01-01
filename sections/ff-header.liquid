@@ -86,27 +86,18 @@
 </style>
 
 {%- style -%}
-  {{ section.settings.brand_name_font | font_face: font_display: 'swap' }}
-  {{ section.settings.nav_font | font_face: font_display: 'swap' }}
   {%- comment -%}
-    The announcement bar can use this font ("Header menu font") at its own
-    weight, so load the common weights too; a font_picker only loads one.
-  {%- endcomment -%}
-  {%- for w in (4..7) -%}
-    {%- assign nav_font_weight = w | times: 100 | append: '' -%}
-    {%- assign nav_font_variant = section.settings.nav_font | font_modify: 'weight', nav_font_weight -%}
-    {%- if nav_font_variant -%}
-      {{ nav_font_variant | font_face: font_display: 'swap' }}
-    {%- endif -%}
-  {%- endfor %}
+    Fonts come only from Theme settings > Typography: the brand name uses the
+    heading font, the menu uses the body font at its bold weight.
+  {%- endcomment %}
 
   :root {
     --header-nav-gap: {{ section.settings.nav_link_gap | default: 24 }}px;
-    --header-nav-font-size: {{ section.settings.nav_font_size | default: 13 }}px;
+    --header-nav-font-size: var(--text-{{ section.settings.nav_text_size | default: 'sm' }});
     --header-nav-justify: {% case section.settings.nav_alignment %}{% when 'left' %}flex-start{% when 'right' %}flex-end{% else %}center{% endcase %};
-    --header-nav-font-family: {{ section.settings.nav_font.family }}, {{ section.settings.nav_font.fallback_families }};
-    --header-nav-font-style: {{ section.settings.nav_font.style }};
-    --header-nav-font-weight: {{ section.settings.nav_font.weight }};
+    --header-nav-font-family: var(--font-body-family);
+    --header-nav-font-style: var(--font-body-style);
+    --header-nav-font-weight: var(--font-body-weight-bold);
     --header-nav-letter-spacing: {{ section.settings.nav_letter_spacing | divided_by: 100.0 }}em;
     --header-nav-accent: {{ section.settings.nav_accent_color | default: '#CC2B2B' }};
     --header-search-bg: {{ section.settings.search_bg_color | default: '#FFFFFF' }};
@@ -126,10 +117,10 @@
     --header-group-gap: {{ section.settings.header_group_gap | default: 24 }}px;
     --header-icon-size: {{ section.settings.icon_size | default: 20 }}px;
     --header-icon-gap: {{ section.settings.icon_gap | default: 4 }}px;
-    --header-brand-font-family: {{ section.settings.brand_name_font.family }}, {{ section.settings.brand_name_font.fallback_families }};
-    --header-brand-font-style: {{ section.settings.brand_name_font.style }};
-    --header-brand-font-weight: {{ section.settings.brand_name_font.weight }};
-    --header-brand-font-size: {{ section.settings.brand_name_font_size | divided_by: 10.0 }}rem;
+    --header-brand-font-family: var(--font-heading-family);
+    --header-brand-font-style: var(--font-heading-style);
+    --header-brand-font-weight: var(--font-heading-weight);
+    --header-brand-font-size: var(--text-{{ section.settings.brand_name_text_size }});
   }
 
   .section-header {
@@ -679,20 +670,53 @@
       "content": "Brand name typography"
     },
     {
-      "type": "font_picker",
-      "id": "brand_name_font",
-      "default": "assistant_n7",
-      "label": "Font"
-    },
-    {
-      "type": "range",
-      "id": "brand_name_font_size",
-      "min": 12,
-      "max": 32,
-      "step": 1,
-      "unit": "px",
-      "default": 20,
-      "label": "Font size"
+      "type": "select",
+      "id": "brand_name_text_size",
+      "label": "Font size",
+      "info": "A step of the type scale in Theme settings > Typography. Phones use the smaller mobile scale.",
+      "default": "lg",
+      "options": [
+        {
+          "value": "xs",
+          "label": "XS"
+        },
+        {
+          "value": "sm",
+          "label": "S"
+        },
+        {
+          "value": "base",
+          "label": "M (body)"
+        },
+        {
+          "value": "lg",
+          "label": "L"
+        },
+        {
+          "value": "xl",
+          "label": "XL"
+        },
+        {
+          "value": "2xl",
+          "label": "2XL"
+        },
+        {
+          "value": "3xl",
+          "label": "3XL"
+        },
+        {
+          "value": "4xl",
+          "label": "4XL"
+        },
+        {
+          "value": "5xl",
+          "label": "5XL"
+        },
+        {
+          "value": "6xl",
+          "label": "6XL"
+        }
+      ]
     },
     {
       "type": "checkbox",
@@ -715,13 +739,6 @@
       "default": 32
     },
     {
-      "type": "font_picker",
-      "id": "nav_font",
-      "default": "archivo_n8",
-      "label": "Menu font",
-      "info": "Pick the family and its weight here."
-    },
-    {
       "type": "range",
       "id": "nav_letter_spacing",
       "min": -5,
@@ -732,14 +749,52 @@
       "default": 0
     },
     {
-      "type": "range",
-      "id": "nav_font_size",
-      "min": 10,
-      "max": 26,
-      "step": 1,
-      "unit": "px",
+      "type": "select",
+      "id": "nav_text_size",
       "label": "Link font size",
-      "default": 13
+      "default": "sm",
+      "options": [
+        {
+          "value": "xs",
+          "label": "XS"
+        },
+        {
+          "value": "sm",
+          "label": "S"
+        },
+        {
+          "value": "base",
+          "label": "M (body)"
+        },
+        {
+          "value": "lg",
+          "label": "L"
+        },
+        {
+          "value": "xl",
+          "label": "XL"
+        },
+        {
+          "value": "2xl",
+          "label": "2XL"
+        },
+        {
+          "value": "3xl",
+          "label": "3XL"
+        },
+        {
+          "value": "4xl",
+          "label": "4XL"
+        },
+        {
+          "value": "5xl",
+          "label": "5XL"
+        },
+        {
+          "value": "6xl",
+          "label": "6XL"
+        }
+      ]
     },
     {
       "type": "select",

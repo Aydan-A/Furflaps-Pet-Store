@@ -183,109 +183,104 @@
     },
     {
       "type": "header",
-      "content": "Fonts"
-    },
-    {
-      "type": "select",
-      "id": "heading_font_source",
-      "label": "Heading font",
-      "options": [
-        {
-          "value": "theme",
-          "label": "Theme heading font"
-        },
-        {
-          "value": "custom",
-          "label": "Choose from the font library"
-        }
-      ],
-      "default": "theme"
-    },
-    {
-      "type": "font_picker",
-      "id": "heading_font",
-      "label": "Heading font from the library",
-      "default": "assistant_n4"
-    },
-    {
-      "type": "select",
-      "id": "heading_weight",
-      "label": "Heading weight",
-      "options": [
-        {
-          "value": "400",
-          "label": "Regular"
-        },
-        {
-          "value": "600",
-          "label": "Semibold"
-        },
-        {
-          "value": "700",
-          "label": "Bold"
-        },
-        {
-          "value": "800",
-          "label": "Extra bold"
-        }
-      ],
-      "default": "700"
-    },
-    {
-      "type": "select",
-      "id": "body_font_source",
-      "label": "Body font",
-      "options": [
-        {
-          "value": "theme",
-          "label": "Theme body font"
-        },
-        {
-          "value": "custom",
-          "label": "Choose from the font library"
-        }
-      ],
-      "default": "theme"
-    },
-    {
-      "type": "font_picker",
-      "id": "body_font",
-      "label": "Body font from the library",
-      "default": "assistant_n4"
-    },
-    {
-      "type": "header",
       "content": "Text sizes"
     },
     {
-      "type": "range",
-      "id": "heading_size",
+      "type": "select",
+      "id": "heading_text_size",
       "label": "Heading",
-      "min": 18,
-      "max": 64,
-      "step": 1,
-      "unit": "px",
-      "default": 32
+      "info": "A step of the type scale in Theme settings > Typography. Phones use the smaller mobile scale.",
+      "default": "3xl",
+      "options": [
+        {
+          "value": "xs",
+          "label": "XS"
+        },
+        {
+          "value": "sm",
+          "label": "S"
+        },
+        {
+          "value": "base",
+          "label": "M (body)"
+        },
+        {
+          "value": "lg",
+          "label": "L"
+        },
+        {
+          "value": "xl",
+          "label": "XL"
+        },
+        {
+          "value": "2xl",
+          "label": "2XL"
+        },
+        {
+          "value": "3xl",
+          "label": "3XL"
+        },
+        {
+          "value": "4xl",
+          "label": "4XL"
+        },
+        {
+          "value": "5xl",
+          "label": "5XL"
+        },
+        {
+          "value": "6xl",
+          "label": "6XL"
+        }
+      ]
     },
     {
-      "type": "range",
-      "id": "mobile_heading_size",
-      "label": "Heading on mobile",
-      "min": 16,
-      "max": 48,
-      "step": 1,
-      "unit": "px",
-      "default": 26
-    },
-    {
-      "type": "range",
-      "id": "body_size",
+      "type": "select",
+      "id": "body_text_size",
       "label": "Body text",
-      "min": 12,
-      "max": 22,
-      "step": 1,
-      "unit": "px",
-      "default": 16
+      "default": "base",
+      "options": [
+        {
+          "value": "xs",
+          "label": "XS"
+        },
+        {
+          "value": "sm",
+          "label": "S"
+        },
+        {
+          "value": "base",
+          "label": "M (body)"
+        },
+        {
+          "value": "lg",
+          "label": "L"
+        },
+        {
+          "value": "xl",
+          "label": "XL"
+        },
+        {
+          "value": "2xl",
+          "label": "2XL"
+        },
+        {
+          "value": "3xl",
+          "label": "3XL"
+        },
+        {
+          "value": "4xl",
+          "label": "4XL"
+        },
+        {
+          "value": "5xl",
+          "label": "5XL"
+        },
+        {
+          "value": "6xl",
+          "label": "6XL"
+        }
+      ]
     },
     {
       "type": "header",

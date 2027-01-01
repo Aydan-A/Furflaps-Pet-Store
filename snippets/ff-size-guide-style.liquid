@@ -1,6 +1,6 @@
 {% comment %}
   Shared by the ff-size-guide-* sections: loads the page's stylesheet and
-  script, the fonts a section picked, and turns the section's settings into
+  script, and turns the section's settings into
   the custom properties ff-size-guide.css reads. A setting a section does not
   have falls back to the stylesheet's default.
 {% endcomment %}
@@ -9,16 +9,9 @@
 
 {%- liquid
   assign st = section.settings
-  if st.heading_font_source == 'custom'
-    assign heading_family = st.heading_font.family | append: ', ' | append: st.heading_font.fallback_families
-  else
-    assign heading_family = 'var(--font-heading-family)'
-  endif
-  if st.body_font_source == 'custom'
-    assign body_family = st.body_font.family | append: ', ' | append: st.body_font.fallback_families
-  else
-    assign body_family = 'var(--font-body-family)'
-  endif
+  # Fonts come only from Theme settings > Typography.
+  assign heading_family = 'var(--font-heading-family)'
+  assign body_family = 'var(--font-body-family)'
   case st.art_shape
     when 'square'
       assign art_ratio = '1 / 1'
@@ -34,14 +27,6 @@
 -%}
 
 {%- style -%}
-  {%- if st.heading_font_source == 'custom' %}
-    {{ st.heading_font | font_face: font_display: 'swap' }}
-  {%- endif %}
-  {%- if st.body_font_source == 'custom' %}
-    {{ st.body_font | font_face: font_display: 'swap' }}
-    {{ st.body_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  {%- endif %}
-
   #FfSg-{{ section.id }} {
     --sg-bg: {{ st.background }};
     --sg-text: {{ st.text_color }};
@@ -57,24 +42,24 @@
     {%- if st.fit_text %} --sg-fit-text: {{ st.fit_text }};{% endif %}
     {%- if st.art_background %} --sg-art-bg: {{ st.art_background }};{% endif %}
     {%- if st.card_radius %} --sg-radius: {{ st.card_radius }}px;{% endif %}
-    {%- if st.step_title_size %} --sg-step-title: {{ st.step_title_size }}px;{% endif %}
-    {%- if st.eyebrow_size %} --sg-eyebrow: {{ st.eyebrow_size }}px;{% endif %}
+    {%- if st.step_title_text_size %} --sg-step-title: var(--text-{{ st.step_title_text_size }});{% endif %}
+    {%- if st.eyebrow_text_size %} --sg-eyebrow: var(--text-{{ st.eyebrow_text_size }});{% endif %}
     --sg-art-ratio: {{ art_ratio }};
     --sg-heading-font: {{ heading_family }};
-    --sg-heading-weight: {{ st.heading_weight }};
+    --sg-heading-weight: var(--font-heading-weight);
     --sg-body-font: {{ body_family }};
     {%- if st.content_width %} --sg-width: {{ st.content_width }}px;{% endif %}
     --sg-pad-top: {{ st.mobile_padding_top }}px;
     --sg-pad-bottom: {{ st.mobile_padding_bottom }}px;
-    --sg-heading: {{ st.mobile_heading_size }}px;
-    --sg-body: {{ st.body_size }}px;
+    --sg-heading: var(--text-{{ st.heading_text_size }});
+    --sg-body: var(--text-{{ st.body_text_size }});
   }
 
   @media screen and (min-width: 750px) {
     #FfSg-{{ section.id }} {
       --sg-pad-top: {{ st.padding_top }}px;
       --sg-pad-bottom: {{ st.padding_bottom }}px;
-      --sg-heading: {{ st.heading_size }}px;
+      --sg-heading: var(--text-{{ st.heading_text_size }});
     }
   }
 {%- endstyle -%}

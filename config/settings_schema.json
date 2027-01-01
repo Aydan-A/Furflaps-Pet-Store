@@ -111,7 +111,7 @@
       {
         "type": "font_picker",
         "id": "type_header_font",
-        "default": "assistant_n4",
+        "default": "helvetica_n7",
         "label": "t:settings_schema.typography.settings.type_header_font.label"
       },
       {
@@ -131,7 +131,7 @@
       {
         "type": "font_picker",
         "id": "type_body_font",
-        "default": "assistant_n4",
+        "default": "helvetica_n4",
         "label": "t:settings_schema.typography.settings.type_body_font.label"
       },
       {
@@ -143,6 +143,42 @@
         "unit": "%",
         "label": "t:settings_schema.typography.settings.body_scale.label",
         "default": 100
+      },
+      {
+        "type": "header",
+        "content": "Type scale"
+      },
+      {
+        "type": "paragraph",
+        "content": "Every text size on the site is a step of one scale: XS, S, M (body), L, XL, 2XL, 3XL, 4XL, 5XL, 6XL. Sections pick a step instead of a pixel size, so changing the scale here changes them all. M is 16px at 100% body size. At 1.2 the desktop steps are about 11, 13, 16, 19, 23, 28, 33, 40, 48 and 57px."
+      },
+      {
+        "type": "select",
+        "id": "type_scale_ratio",
+        "label": "Desktop scale",
+        "info": "How much each step is bigger than the one below it.",
+        "default": "1.2",
+        "options": [
+          { "value": "1.067", "label": "1.067 – Minor second" },
+          { "value": "1.125", "label": "1.125 – Major second" },
+          { "value": "1.2", "label": "1.2 – Minor third" },
+          { "value": "1.25", "label": "1.25 – Major third" },
+          { "value": "1.333", "label": "1.333 – Perfect fourth" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "type_scale_ratio_mobile",
+        "label": "Mobile scale",
+        "info": "Used below 750px for steps L and up, so big headings shrink on phones. XS, S and M stay the same.",
+        "default": "1.125",
+        "options": [
+          { "value": "1.067", "label": "1.067 – Minor second" },
+          { "value": "1.125", "label": "1.125 – Major second" },
+          { "value": "1.2", "label": "1.2 – Minor third" },
+          { "value": "1.25", "label": "1.25 – Major third" },
+          { "value": "1.333", "label": "1.333 – Perfect fourth" }
+        ]
       }
     ]
   },

@@ -11,13 +11,13 @@
   {%- comment -%}
     The theme only loads the body font at 400 and 700 and the heading font at
     one weight, so other weights picked below had nothing to render with.
-    Load the chosen weight for the body and heading fonts here (the header
-    section loads the menu font's weights).
+    Load the chosen weight for the body and heading fonts here. The header
+    menu uses the body font, so "Header menu font" loads the body font too.
   {%- endcomment -%}
   {%- assign ff_ann_weight = section.settings.message_font_weight | default: '500' | append: '' -%}
   {%- if section.settings.font_source == 'heading' -%}
     {%- assign ff_ann_font = settings.type_header_font | font_modify: 'weight', ff_ann_weight -%}
-  {%- elsif section.settings.font_source == 'body' -%}
+  {%- elsif section.settings.font_source == 'body' or section.settings.font_source == 'menu' -%}
     {%- assign ff_ann_font = settings.type_body_font | font_modify: 'weight', ff_ann_weight -%}
   {%- endif -%}
   {%- if ff_ann_font -%}
@@ -25,7 +25,7 @@
   {%- endif %}
 
   #shopify-section-{{ section.id }} {
-    --announcement-font-size: {{ section.settings.message_font_size | default: 12 }}px;
+    --announcement-font-size: var(--text-{{ section.settings.message_text_size | default: 'xs' }});
     --announcement-font-weight: {{ section.settings.message_font_weight | default: 500 }};
     --announcement-padding: {{ section.settings.message_vertical_padding | default: 7 }}px;
     --announcement-side-padding: {{ section.settings.side_padding | default: 48 }}px;
@@ -464,14 +464,53 @@
       "label": "Font"
     },
     {
-      "type": "range",
-      "id": "message_font_size",
-      "min": 10,
-      "max": 16,
-      "step": 1,
-      "unit": "px",
+      "type": "select",
+      "id": "message_text_size",
       "label": "Font size",
-      "default": 12
+      "info": "A step of the type scale in Theme settings > Typography. Phones use the smaller mobile scale.",
+      "default": "xs",
+      "options": [
+        {
+          "value": "xs",
+          "label": "XS"
+        },
+        {
+          "value": "sm",
+          "label": "S"
+        },
+        {
+          "value": "base",
+          "label": "M (body)"
+        },
+        {
+          "value": "lg",
+          "label": "L"
+        },
+        {
+          "value": "xl",
+          "label": "XL"
+        },
+        {
+          "value": "2xl",
+          "label": "2XL"
+        },
+        {
+          "value": "3xl",
+          "label": "3XL"
+        },
+        {
+          "value": "4xl",
+          "label": "4XL"
+        },
+        {
+          "value": "5xl",
+          "label": "5XL"
+        },
+        {
+          "value": "6xl",
+          "label": "6XL"
+        }
+      ]
     },
     {
       "type": "select",

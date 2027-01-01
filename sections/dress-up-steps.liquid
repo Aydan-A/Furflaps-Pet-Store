@@ -53,13 +53,13 @@
     --ds-image-fit: {{ section.settings.image_fit | default: 'contain' }};
     --ds-radius-card: {{ section.settings.card_radius | default: 14 }}px;
 
-    --ds-eyebrow-size: {{ section.settings.eyebrow_size | default: 11 }}px;
-    --ds-heading-size: {{ section.settings.heading_size | default: 34 }}px;
-    --ds-mobile-heading-size: {{ section.settings.mobile_heading_size | default: 28 }}px;
-    --ds-heading-weight: {{ section.settings.heading_weight | default: 700 }};
-    --ds-step-title-size: {{ section.settings.step_title_size | default: 20 }}px;
-    --ds-mobile-step-title-size: {{ section.settings.mobile_step_title_size | default: 17 }}px;
-    --ds-price-size: {{ section.settings.price_size | default: 18 }}px;
+    --ds-eyebrow-size: var(--text-{{ section.settings.eyebrow_text_size | default: 'xs' }});
+    --ds-heading-size: var(--text-{{ section.settings.heading_text_size | default: '3xl' }});
+    --ds-mobile-heading-size: var(--text-{{ section.settings.heading_text_size | default: '3xl' }});
+    --ds-heading-weight: var(--font-heading-weight);
+    --ds-step-title-size: var(--text-{{ section.settings.step_title_text_size | default: 'lg' }});
+    --ds-mobile-step-title-size: var(--text-{{ section.settings.step_title_text_size | default: 'lg' }});
+    --ds-price-size: var(--text-{{ section.settings.price_text_size | default: 'lg' }});
   }
 {%- endstyle -%}
 
@@ -342,13 +342,10 @@
     { "type": "range", "id": "card_radius", "label": "Card corner radius", "min": 0, "max": 30, "step": 2, "unit": "px", "default": 14 },
 
     { "type": "header", "content": "Typography" },
-    { "type": "range", "id": "eyebrow_size", "label": "Eyebrow size", "min": 9, "max": 18, "step": 1, "unit": "px", "default": 11 },
-    { "type": "range", "id": "heading_size", "label": "Desktop heading size", "min": 24, "max": 64, "step": 1, "unit": "px", "default": 34 },
-    { "type": "range", "id": "mobile_heading_size", "label": "Mobile heading size", "min": 22, "max": 42, "step": 1, "unit": "px", "default": 28 },
-    { "type": "select", "id": "heading_weight", "label": "Heading weight", "default": "700", "options": [{ "value": "600", "label": "Semibold" }, { "value": "700", "label": "Bold" }, { "value": "800", "label": "Extra bold" }] },
-    { "type": "range", "id": "step_title_size", "label": "Step title size", "min": 14, "max": 28, "step": 1, "unit": "px", "default": 20 },
-    { "type": "range", "id": "mobile_step_title_size", "label": "Mobile step title size", "min": 14, "max": 22, "step": 1, "unit": "px", "default": 17 },
-    { "type": "range", "id": "price_size", "label": "Price size", "min": 11, "max": 24, "step": 1, "unit": "px", "default": 18 },
+    { "type": "select", "id": "eyebrow_text_size", "label": "Eyebrow size", "info": "A step of the type scale in Theme settings > Typography. Phones use the smaller mobile scale.", "default": "xs", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
+    { "type": "select", "id": "heading_text_size", "label": "Heading size", "default": "3xl", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
+    { "type": "select", "id": "step_title_text_size", "label": "Step title size", "default": "lg", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
+    { "type": "select", "id": "price_text_size", "label": "Price size", "default": "lg", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
 
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "background", "label": "Section background", "default": "#FFFFFF" },

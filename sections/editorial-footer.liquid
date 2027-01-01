@@ -19,13 +19,14 @@
 
   # The wordmark stands in for the logo, so it only shows when no logo is set.
   # Its font size comes from the letter count so the word fills the width without squashing.
+  # It uses the heading font (Theme settings > Typography); 1450 suits a Helvetica-wide face.
   assign show_wordmark = false
   if section.settings.show_wordmark and section.settings.logo == blank
     assign show_wordmark = true
   endif
   assign wordmark_text = section.settings.wordmark_text | default: shop.name | upcase
   assign wordmark_chars = wordmark_text.size | at_least: 1
-  assign wordmark_size = 2760 | divided_by: wordmark_chars | at_most: 360
+  assign wordmark_size = 1450 | divided_by: wordmark_chars | at_most: 360
   assign wordmark_height = wordmark_size | times: 0.74 | round
   assign wordmark_baseline = wordmark_size | times: 0.72 | round
 
@@ -91,7 +92,7 @@
 
   #shopify-section-{{ section.id }} .editorial-footer__signup-heading {
     max-width: {{ section.settings.heading_max_width }}px;
-    font-size: {{ section.settings.mobile_heading_size }}px;
+    font-size: var(--text-{{ section.settings.heading_text_size }});
     line-height: 1.12;
     text-align: {{ section.settings.heading_alignment }};
   }
@@ -158,7 +159,7 @@
   #shopify-section-{{ section.id }} .editorial-footer__message {
     margin-top: 1rem;
     color: var(--editorial-footer-muted);
-    font-size: 1.1rem;
+    font-size: var(--text-xs);
     line-height: 1.4;
     text-align: {{ section.settings.form_alignment }};
   }
@@ -198,7 +199,7 @@
   #shopify-section-{{ section.id }} .editorial-footer__menu-heading,
   #shopify-section-{{ section.id }} .editorial-footer__social-heading {
     margin-bottom: 1.4rem;
-    font-size: 1.5rem;
+    font-size: var(--text-base);
     line-height: 1.2;
   }
 
@@ -219,7 +220,7 @@
     min-height: 4.4rem;
     align-items: center;
     color: var(--editorial-footer-text);
-    font-size: 1.5rem;
+    font-size: var(--text-base);
     line-height: 1.3;
     text-decoration: none;
   }
@@ -315,7 +316,7 @@
 
   #shopify-section-{{ section.id }} .editorial-footer__handle {
     color: var(--editorial-footer-text);
-    font-size: 2rem;
+    font-size: var(--text-lg);
     text-decoration: none;
   }
 
@@ -363,10 +364,9 @@
 
   #shopify-section-{{ section.id }} .editorial-footer__wordmark text {
     fill: var(--editorial-footer-wordmark);
-    font-family: 'Bricolage Grotesque', var(--font-heading-family), sans-serif;
-    font-weight: 500;
-    font-stretch: 75%;
-    font-variation-settings: 'wdth' 75;
+    font-family: var(--font-heading-family);
+    font-style: var(--font-heading-style);
+    font-weight: var(--font-heading-weight);
   }
 
   #shopify-section-{{ section.id }} .editorial-footer__utility {
@@ -387,7 +387,7 @@
   }
 
   #shopify-section-{{ section.id }} .editorial-footer__legal a {
-    font-size: 1.2rem;
+    font-size: var(--text-xs);
     text-decoration: none;
   }
 
@@ -403,7 +403,7 @@
   }
 
   #shopify-section-{{ section.id }} .editorial-footer__copyright {
-    font-size: 1.2rem;
+    font-size: var(--text-xs);
   }
 
   #shopify-section-{{ section.id }} .editorial-footer__commerce,
@@ -452,7 +452,7 @@
     }
 
     #shopify-section-{{ section.id }} .editorial-footer__signup-heading {
-      font-size: {{ section.settings.heading_size }}px;
+      font-size: var(--text-{{ section.settings.heading_text_size }});
     }
 
     #shopify-section-{{ section.id }} .editorial-footer__main {
@@ -471,7 +471,7 @@
 
     #shopify-section-{{ section.id }} .editorial-footer__links a {
       min-height: 3.2rem;
-      font-size: 1.6rem;
+      font-size: var(--text-base);
     }
 
     #shopify-section-{{ section.id }} .editorial-footer__gallery--polaroid {
@@ -626,7 +626,6 @@
     </div>
 
     {%- if show_wordmark -%}
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500&display=swap">
       <div class="editorial-footer__wordmark">
         <svg viewBox="0 0 1000 {{ wordmark_height }}" role="img" aria-label="{{ shop.name | escape }}" focusable="false">
           <text x="0" y="{{ wordmark_baseline }}" textLength="1000" lengthAdjust="spacing" font-size="{{ wordmark_size }}">{{ wordmark_text | escape }}</text>
@@ -691,8 +690,7 @@
     { "type": "header", "content": "Newsletter" },
     { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": true },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Subscribe today & get 10% off your first purchase" },
-    { "type": "range", "id": "heading_size", "label": "Heading size", "min": 20, "max": 52, "step": 1, "unit": "px", "default": 32 },
-    { "type": "range", "id": "mobile_heading_size", "label": "Mobile heading size", "min": 18, "max": 36, "step": 1, "unit": "px", "default": 26 },
+    { "type": "select", "id": "heading_text_size", "label": "Heading size", "info": "A step of the type scale in Theme settings > Typography. Phones use the smaller mobile scale.", "default": "3xl", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
     { "type": "range", "id": "heading_max_width", "label": "Heading maximum width", "min": 280, "max": 700, "step": 10, "unit": "px", "default": 520 },
     { "type": "text_alignment", "id": "heading_alignment", "label": "Heading alignment", "default": "left" },
     { "type": "text", "id": "email_label", "label": "Email placeholder", "default": "Enter your email" },

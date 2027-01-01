@@ -117,7 +117,7 @@
 
 .collection-grid .cg-count__text {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   font-weight: 400;
   line-height: 1;
   color: rgba(var(--color-foreground), 0.65);
@@ -141,7 +141,7 @@
 
 .collection-grid .cg-sort__label {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
@@ -169,7 +169,7 @@
   border-radius: var(--cg-control-radius);
   background: rgb(var(--color-background));
   color: rgb(var(--color-foreground));
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
@@ -241,7 +241,7 @@
 
 .collection-grid .facets__heading--vertical {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--text-base);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -263,7 +263,7 @@
 }
 
 .collection-grid .active-facets__button-remove {
-  font-size: 1.3rem;
+  font-size: var(--text-sm);
   color: rgba(var(--color-foreground), 0.6);
   text-underline-offset: 0.3rem;
 }
@@ -284,7 +284,7 @@
   min-height: 0;
   padding: 0.6rem 1.2rem;
   border-radius: 999px;
-  font-size: 1.3rem;
+  font-size: var(--text-sm);
   line-height: 1.2;
 }
 
@@ -296,7 +296,7 @@
 
 .collection-grid .facets__summary {
   padding: 1.2rem 0;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -327,7 +327,7 @@
   align-items: center;
   gap: 1.1rem;
   padding: 0.7rem 0;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   color: rgba(var(--color-foreground), 0.85);
 }
 
@@ -434,7 +434,7 @@
 
 .collection-grid .button-show-more {
   padding: 0.6rem 0;
-  font-size: 1.3rem;
+  font-size: var(--text-sm);
   color: rgba(var(--color-foreground), 0.7);
 }
 
@@ -500,18 +500,18 @@
   border: 0.1rem solid rgba(var(--color-foreground), 0.14);
   border-radius: var(--cg-control-radius);
   color: rgb(var(--color-foreground));
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
 .collection-grid .mobile-facets__open-label {
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   text-decoration: none;
 }
 
 .collection-grid .product-count__text {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   font-weight: 400;
   color: rgba(var(--color-foreground), 0.65);
 }
@@ -532,7 +532,7 @@
 
 .collection-grid .facet-filters__label {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   font-weight: 400;
   white-space: nowrap;
   color: rgba(var(--color-foreground), 0.65);
@@ -620,7 +620,7 @@
   gap: 0.6rem;
   padding: 0 1.6rem;
   border-radius: 999px;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -668,7 +668,7 @@
   z-index: 2;
   top: var(--hot-badge-offset);
   left: var(--hot-badge-offset);
-  font-size: 1.3rem;
+  font-size: var(--text-sm);
   line-height: 1.2;
   padding: 0.4rem 1rem;
 }
@@ -711,14 +711,14 @@
 
 .collection-grid .cg-empty__title {
   margin: 0;
-  font-size: 2rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 1.5;
 }
 
 .collection-grid .cg-empty__text {
   margin: 0.8rem 0 0;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   color: rgba(var(--color-foreground), 0.7);
 }
 
@@ -730,7 +730,7 @@
 
 .collection-grid .pagination__item {
   border-radius: 50%;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
 }
 
 .collection-grid .pagination__item--current::after {

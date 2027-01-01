@@ -60,7 +60,7 @@
 
 .ff-waitlist__heading {
   margin: 0 4rem 1.2rem 0;
-  font-size: 2.6rem;
+  font-size: var(--text-2xl);
   line-height: 1.15;
 }
 
@@ -76,7 +76,7 @@
 .ff-waitlist__text,
 .ff-waitlist__message {
   margin: 0 0 1.6rem;
-  font-size: 1.5rem;
+  font-size: var(--text-base);
   line-height: 1.5;
   color: rgba(var(--color-foreground), 0.8);
 }
@@ -94,7 +94,7 @@
 
 .ff-waitlist__pet {
   margin: 0 0 0.8rem;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -110,7 +110,7 @@
   display: grid;
   grid-template-columns: 1fr auto;
   column-gap: 1.2rem;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   line-height: 1.35;
 }
 
@@ -134,7 +134,7 @@
 .ff-waitlist__label {
   display: block;
   margin-bottom: 0.6rem;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -148,7 +148,7 @@
   background: rgb(var(--color-background));
   color: rgb(var(--color-foreground));
   /* 16px keeps iOS from zooming into the field. */
-  font-size: 1.6rem;
+  font-size: var(--text-base);
   font-family: inherit;
 }
 
@@ -163,7 +163,7 @@
 
 .ff-waitlist__consent {
   margin: 1rem 0 0;
-  font-size: 1.25rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: rgba(var(--color-foreground), 0.7);
 }
@@ -178,7 +178,7 @@
   border-radius: 1rem;
   background: #fdecec;
   color: #8a1c1c;
-  font-size: 1.4rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
 }
 
@@ -207,7 +207,7 @@
   }
 
   .ff-waitlist__heading {
-    font-size: 2.2rem;
+    font-size: var(--text-xl);
   }
 }
 

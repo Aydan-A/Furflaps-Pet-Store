@@ -68,7 +68,7 @@
     --pft-tab-radius: {{ section.settings.tab_radius }}px;
     --pft-tab-shell-radius: {{ section.settings.tab_shell_radius }}px;
     --pft-tab-shell-padding: {{ section.settings.tab_shell_padding }}px;
-    --pft-tab-size: {{ section.settings.tab_font_size }}px;
+    --pft-tab-size: var(--text-{{ section.settings.tab_text_size }});
 
     /* Card look, matching the Our Favourite Sets cards. */
     --hot-text-color: var(--pft-text);
@@ -309,7 +309,7 @@
     { "type": "select", "id": "tabs_alignment", "label": "Tabs alignment", "default": "center", "options": [{ "value": "flex-start", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "flex-end", "label": "Right" }] },
     { "type": "range", "id": "tab_height", "label": "Tab height", "min": 30, "max": 60, "step": 2, "unit": "px", "default": 44 },
     { "type": "range", "id": "tab_padding", "label": "Tab horizontal padding", "min": 8, "max": 36, "step": 1, "unit": "px", "default": 20 },
-    { "type": "range", "id": "tab_font_size", "label": "Tab font size", "min": 11, "max": 20, "step": 1, "unit": "px", "default": 13 },
+    { "type": "select", "id": "tab_text_size", "label": "Tab font size", "info": "A step of the type scale in Theme settings > Typography. Phones use the smaller mobile scale.", "default": "sm", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
     { "type": "range", "id": "tab_gap", "label": "Gap between tabs", "min": 0, "max": 16, "step": 1, "unit": "px", "default": 2 },
     { "type": "range", "id": "tab_radius", "label": "Tab corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 3 },
     { "type": "range", "id": "tab_shell_radius", "label": "Tabs container radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 3 },

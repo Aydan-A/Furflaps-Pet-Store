@@ -79,7 +79,7 @@
     margin: 0;
     color: inherit;
     font-family: var(--font-heading-family);
-    font-size: {{ section.settings.heading_size }}px;
+    font-size: var(--text-{{ section.settings.heading_text_size }});
     font-style: var(--font-heading-style);
     font-weight: 700;
     line-height: 1.2;
@@ -89,7 +89,7 @@
   #shopify-section-{{ section.id }} .feature-highlights__text {
     max-width: 38rem;
     margin-top: .6rem;
-    font-size: {{ section.settings.text_size }}px;
+    font-size: var(--text-{{ section.settings.body_text_size }});
     line-height: 1.4;
   }
 
@@ -123,11 +123,11 @@
     }
 
     #shopify-section-{{ section.id }} .feature-highlights__title {
-      font-size: {{ section.settings.mobile_heading_size }}px;
+      font-size: var(--text-{{ section.settings.heading_text_size }});
     }
 
     #shopify-section-{{ section.id }} .feature-highlights__text {
-      font-size: {{ section.settings.mobile_text_size }}px;
+      font-size: var(--text-{{ section.settings.body_text_size }});
     }
 
     #shopify-section-{{ section.id }} .feature-highlights--hide-mobile {
@@ -217,10 +217,8 @@
     { "type": "range", "id": "image_spacing", "label": "Space below image", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 18 },
 
     { "type": "header", "content": "Text size" },
-    { "type": "range", "id": "heading_size", "label": "Item heading on desktop", "min": 14, "max": 40, "step": 1, "unit": "px", "default": 24 },
-    { "type": "range", "id": "mobile_heading_size", "label": "Item heading on mobile", "min": 14, "max": 32, "step": 1, "unit": "px", "default": 21 },
-    { "type": "range", "id": "text_size", "label": "Item text on desktop", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 16 },
-    { "type": "range", "id": "mobile_text_size", "label": "Item text on mobile", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 15 },
+    { "type": "select", "id": "heading_text_size", "label": "Item heading size", "info": "A step of the type scale in Theme settings > Typography. Phones use the smaller mobile scale.", "default": "xl", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
+    { "type": "select", "id": "body_text_size", "label": "Item text size", "default": "base", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
 
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "background", "label": "Background", "default": "#FDE6DE" },

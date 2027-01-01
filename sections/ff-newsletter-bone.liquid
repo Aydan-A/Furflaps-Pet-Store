@@ -23,10 +23,6 @@
     assign fetch_priority = 'high'
   endif
 
-  assign heading_font = section.settings.heading_font
-  assign body_font = section.settings.body_font
-  assign body_font_bold = body_font | font_modify: 'weight', 'bold'
-
   assign field_border_alpha = section.settings.field_border_opacity | divided_by: 100.0
   assign field_fill_alpha = section.settings.field_fill_opacity | divided_by: 100.0
   assign icon_background_alpha = section.settings.icon_background_opacity | divided_by: 100.0
@@ -54,10 +50,6 @@
 -%}
 
 {%- style -%}
-  {{ heading_font | font_face: font_display: 'swap' }}
-  {{ body_font | font_face: font_display: 'swap' }}
-  {{ body_font_bold | font_face: font_display: 'swap' }}
-
   #shopify-section-{{ section.id }} {
     --bone-section-background: {{ section.settings.section_background | default: 'transparent' }};
     --bone-section-padding-top: {{ section.settings.padding_top }}px;
@@ -78,21 +70,21 @@
     --bone-content-padding-top: {{ section.settings.content_padding_top }}%;
     --bone-content-padding-bottom: {{ section.settings.content_padding_bottom }}%;
 
-    --bone-heading-font: {{ heading_font.family }}, {{ heading_font.fallback_families }};
-    --bone-heading-font-style: {{ heading_font.style }};
-    --bone-heading-font-weight: {{ heading_font.weight }};
-    --bone-heading-size: {{ section.settings.heading_size }}px;
+    --bone-heading-font: var(--font-heading-family);
+    --bone-heading-font-style: var(--font-heading-style);
+    --bone-heading-font-weight: var(--font-heading-weight);
+    --bone-heading-size: var(--text-{{ section.settings.heading_text_size }});
     --bone-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 100.0 }}em;
     --bone-heading-transform: {% if section.settings.heading_uppercase %}uppercase{% else %}none{% endif %};
-    --bone-body-font: {{ body_font.family }}, {{ body_font.fallback_families }};
-    --bone-body-font-style: {{ body_font.style }};
-    --bone-body-font-weight: {{ body_font.weight }};
+    --bone-body-font: var(--font-body-family);
+    --bone-body-font-style: var(--font-body-style);
+    --bone-body-font-weight: var(--font-body-weight);
     --bone-strong-weight: {{ section.settings.strong_weight }};
-    --bone-text-size: {{ section.settings.text_size }}px;
-    --bone-field-text-size: {{ section.settings.field_text_size }}px;
-    --bone-benefit-size: {{ section.settings.benefit_size }}px;
+    --bone-text-size: var(--text-{{ section.settings.body_text_size }});
+    --bone-field-text-size: var(--text-{{ section.settings.input_text_size }});
+    --bone-benefit-size: var(--text-{{ section.settings.benefit_text_size }});
     --bone-benefit-transform: {% if section.settings.benefit_uppercase %}uppercase{% else %}none{% endif %};
-    --bone-small-size: {{ section.settings.small_size }}px;
+    --bone-small-size: var(--text-{{ section.settings.small_text_size }});
 
     --bone-field-height: {{ section.settings.field_height }}px;
     --bone-field-border: {{ field_border }};
@@ -129,11 +121,11 @@
       --bone-content-padding-top: {{ section.settings.mobile_content_padding_top }}%;
       --bone-content-padding-bottom: {{ section.settings.mobile_content_padding_bottom }}%;
 
-      --bone-heading-size: {{ section.settings.mobile_heading_size }}px;
-      --bone-text-size: {{ section.settings.mobile_text_size }}px;
-      --bone-field-text-size: {{ section.settings.mobile_field_text_size }}px;
-      --bone-benefit-size: {{ section.settings.mobile_benefit_size }}px;
-      --bone-small-size: {{ section.settings.mobile_small_size }}px;
+      --bone-heading-size: var(--text-{{ section.settings.heading_text_size }});
+      --bone-text-size: var(--text-{{ section.settings.body_text_size }});
+      --bone-field-text-size: var(--text-{{ section.settings.input_text_size }});
+      --bone-benefit-size: var(--text-{{ section.settings.benefit_text_size }});
+      --bone-small-size: var(--text-{{ section.settings.small_text_size }});
       --bone-field-height: {{ section.settings.mobile_field_height }}px;
       --bone-icon-tile: {{ section.settings.mobile_icon_tile_size }}px;
       --bone-benefit-gap: {{ section.settings.mobile_benefit_gap }}px;
@@ -346,22 +338,15 @@
     { "type": "color", "id": "section_background", "label": "Section background", "info": "Behind the rounded image. Transparent when empty." },
 
     { "type": "header", "content": "Typography" },
-    { "type": "font_picker", "id": "heading_font", "label": "Heading font", "default": "oswald_n5" },
     { "type": "checkbox", "id": "heading_uppercase", "label": "Uppercase heading", "default": true },
     { "type": "range", "id": "heading_letter_spacing", "label": "Heading letter spacing", "min": -10, "max": 20, "step": 1, "unit": "%", "default": -1 },
-    { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" },
     { "type": "select", "id": "strong_weight", "label": "Field, benefit and privacy weight", "default": "700", "options": [{ "value": "400", "label": "Regular" }, { "value": "600", "label": "Semibold" }, { "value": "700", "label": "Bold" }] },
     { "type": "checkbox", "id": "benefit_uppercase", "label": "Uppercase benefits", "default": true },
-    { "type": "range", "id": "heading_size", "label": "Desktop heading", "min": 20, "max": 80, "step": 1, "unit": "px", "default": 36 },
-    { "type": "range", "id": "text_size", "label": "Desktop description", "min": 11, "max": 28, "step": 1, "unit": "px", "default": 16 },
-    { "type": "range", "id": "field_text_size", "label": "Desktop field text", "min": 11, "max": 24, "step": 1, "unit": "px", "default": 15 },
-    { "type": "range", "id": "benefit_size", "label": "Desktop benefit text", "min": 9, "max": 20, "step": 1, "unit": "px", "default": 12 },
-    { "type": "range", "id": "small_size", "label": "Desktop privacy and message text", "min": 9, "max": 20, "step": 1, "unit": "px", "default": 13 },
-    { "type": "range", "id": "mobile_heading_size", "label": "Mobile heading", "min": 18, "max": 56, "step": 1, "unit": "px", "default": 28 },
-    { "type": "range", "id": "mobile_text_size", "label": "Mobile description", "min": 11, "max": 22, "step": 1, "unit": "px", "default": 14 },
-    { "type": "range", "id": "mobile_field_text_size", "label": "Mobile field text", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 16, "info": "16px or more stops iPhones zooming in on the field." },
-    { "type": "range", "id": "mobile_benefit_size", "label": "Mobile benefit text", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 11 },
-    { "type": "range", "id": "mobile_small_size", "label": "Mobile privacy and message text", "min": 9, "max": 16, "step": 1, "unit": "px", "default": 12 },
+    { "type": "select", "id": "heading_text_size", "label": "Heading", "info": "A step of the type scale in Theme settings > Typography. Phones use the smaller mobile scale.", "default": "3xl", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
+    { "type": "select", "id": "body_text_size", "label": "Description", "default": "base", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
+    { "type": "select", "id": "input_text_size", "label": "Field text", "default": "base", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
+    { "type": "select", "id": "benefit_text_size", "label": "Benefit text", "default": "xs", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
+    { "type": "select", "id": "small_text_size", "label": "Privacy and message text", "default": "sm", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
 
     { "type": "header", "content": "Bone" },
     { "type": "range", "id": "bone_width", "label": "Desktop width", "min": 50, "max": 100, "step": 1, "unit": "%", "default": 80 },

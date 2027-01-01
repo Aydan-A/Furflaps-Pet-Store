@@ -4,7 +4,40 @@
   `card-product`. Rendered once from layout/theme.liquid, so those colours
   live in one place instead of in each section and in Dawn's stylesheets.
 {% endcomment %}
+{%- liquid
+  # Type scale from Theme settings > Typography. Step M (--text-base) is the
+  # body size, 1.6rem (16px at 100% body size); each step up or down is the
+  # previous one times or divided by the scale. Steps L and up use a smaller
+  # scale on mobile so big headings shrink on phones. Sections pick a step
+  # name (xs, sm, base, lg, xl, 2xl … 6xl) and use var(--text-<step>).
+  assign type_ratio = settings.type_scale_ratio | default: '1.2' | times: 1.0
+  assign type_ratio_mobile = settings.type_scale_ratio_mobile | default: '1.125' | times: 1.0
+  assign type_steps_up = 'lg,xl,2xl,3xl,4xl,5xl,6xl' | split: ','
+  assign type_sm = 1.6 | divided_by: type_ratio
+  assign type_xs = type_sm | divided_by: type_ratio
+-%}
 {%- style -%}
+  :root {
+    --text-xs: {{ type_xs | round: 3 }}rem;
+    --text-sm: {{ type_sm | round: 3 }}rem;
+    --text-base: 1.6rem;
+    {%- assign type_size = 1.6 -%}
+    {%- for step in type_steps_up -%}
+      {%- assign type_size = type_size | times: type_ratio_mobile %}
+    --text-{{ step }}: {{ type_size | round: 3 }}rem;
+    {%- endfor %}
+  }
+
+  @media screen and (min-width: 750px) {
+    :root {
+      {%- assign type_size = 1.6 -%}
+      {%- for step in type_steps_up -%}
+        {%- assign type_size = type_size | times: type_ratio %}
+      --text-{{ step }}: {{ type_size | round: 3 }}rem;
+      {%- endfor %}
+    }
+  }
+
   :root {
     --ff-badge-background: {{ settings.ff_badge_background }};
     --ff-badge-text: {{ settings.ff_badge_text }};
@@ -18,7 +51,7 @@
   .card__badge .badge--pre-order,
   .card__badge .badge--preorder {
     border: 0;
-    font-size: 1rem;
+    font-size: var(--text-xs);
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 1;

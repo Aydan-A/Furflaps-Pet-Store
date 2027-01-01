@@ -18,9 +18,6 @@
 -%}
 
 {%- style -%}
-  {{ section.settings.heading_font | font_face: font_display: 'swap' }}
-  {{ section.settings.body_font | font_face: font_display: 'swap' }}
-
   #shopify-section-{{ section.id }} {
     --ff-section-padding-top: {{ section.settings.padding_top }}px;
     --ff-section-padding-inline: {{ section.settings.padding_inline }}px;
@@ -43,17 +40,17 @@
     --ff-mobile-description-spacing: {{ section.settings.mobile_description_spacing }}px;
     --ff-mobile-button-spacing: {{ section.settings.mobile_button_spacing }}px;
     --ff-content-max-width: {{ section.settings.content_max_width }}px;
-    --ff-heading-font-family: {{ section.settings.heading_font.family }}, {{ section.settings.heading_font.fallback_families }};
-    --ff-heading-font-style: {{ section.settings.heading_font.style }};
-    --ff-heading-size: {{ section.settings.heading_size }}px;
-    --ff-mobile-heading-size: {{ section.settings.mobile_heading_size }}px;
-    --ff-heading-weight: {{ section.settings.heading_weight }};
+    --ff-heading-font-family: var(--font-heading-family);
+    --ff-heading-font-style: var(--font-heading-style);
+    --ff-heading-size: var(--text-{{ section.settings.heading_text_size }});
+    --ff-mobile-heading-size: var(--text-{{ section.settings.heading_text_size }});
+    --ff-heading-weight: var(--font-heading-weight);
     --ff-heading-line-height: {{ section.settings.heading_line_height | divided_by: 100.0 }};
     --ff-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 10.0 }}px;
-    --ff-body-font-family: {{ section.settings.body_font.family }}, {{ section.settings.body_font.fallback_families }};
-    --ff-body-font-style: {{ section.settings.body_font.style }};
-    --ff-body-size: {{ section.settings.body_size }}px;
-    --ff-mobile-body-size: {{ section.settings.mobile_body_size }}px;
+    --ff-body-font-family: var(--font-body-family);
+    --ff-body-font-style: var(--font-body-style);
+    --ff-body-size: var(--text-{{ section.settings.body_text_size }});
+    --ff-mobile-body-size: var(--text-{{ section.settings.body_text_size }});
     --ff-body-weight: {{ section.settings.body_weight }};
     --ff-body-line-height: {{ section.settings.body_line_height | divided_by: 100.0 }};
     --ff-body-letter-spacing: {{ section.settings.body_letter_spacing | divided_by: 10.0 }}px;
@@ -65,8 +62,8 @@
     --ff-mobile-button-padding: {{ section.settings.mobile_button_padding }}px;
     --ff-button-radius: {{ section.settings.button_radius }}px;
     --ff-button-border-width: {{ section.settings.button_border_width }}px;
-    --ff-button-font-size: {{ section.settings.button_font_size }}px;
-    --ff-mobile-button-font-size: {{ section.settings.mobile_button_font_size }}px;
+    --ff-button-font-size: var(--text-{{ section.settings.button_text_size }});
+    --ff-mobile-button-font-size: var(--text-{{ section.settings.button_text_size }});
     --ff-button-font-weight: {{ section.settings.button_font_weight }};
     --ff-button-icon-gap: {{ section.settings.button_icon_gap }}px;
     --ff-button-icon-size: {{ section.settings.button_icon_size }}px;
@@ -305,25 +302,11 @@
       ]
     },
     { "type": "header", "content": "Typography" },
-    { "type": "font_picker", "id": "heading_font", "label": "Heading font", "default": "assistant_n7" },
-    { "type": "range", "id": "heading_size", "label": "Heading size", "min": 24, "max": 96, "step": 1, "unit": "px", "default": 52 },
-    { "type": "range", "id": "mobile_heading_size", "label": "Mobile heading size", "min": 22, "max": 60, "step": 1, "unit": "px", "default": 32 },
-    {
-      "type": "select", "id": "heading_weight", "label": "Heading weight", "default": "700",
-      "options": [
-        { "value": "400", "label": "Regular" },
-        { "value": "500", "label": "Medium" },
-        { "value": "600", "label": "Semibold" },
-        { "value": "700", "label": "Bold" },
-        { "value": "800", "label": "Extra bold" }
-      ]
-    },
+    { "type": "select", "id": "heading_text_size", "label": "Heading size", "info": "A step of the type scale in Theme settings > Typography. Phones use the smaller mobile scale.", "default": "5xl", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
     { "type": "range", "id": "heading_line_height", "label": "Heading line height", "min": 80, "max": 160, "step": 5, "unit": "%", "default": 105 },
     { "type": "checkbox", "id": "heading_uppercase", "label": "Heading in capitals", "default": false },
     { "type": "range", "id": "heading_letter_spacing", "label": "Heading letter spacing (tenths of a pixel)", "min": -20, "max": 40, "step": 1, "default": -5 },
-    { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" },
-    { "type": "range", "id": "body_size", "label": "Body size", "min": 12, "max": 32, "step": 1, "unit": "px", "default": 18 },
-    { "type": "range", "id": "mobile_body_size", "label": "Mobile body size", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 15 },
+    { "type": "select", "id": "body_text_size", "label": "Body size", "default": "lg", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
     {
       "type": "select", "id": "body_weight", "label": "Body weight", "default": "400",
       "options": [
@@ -344,8 +327,7 @@
     { "type": "range", "id": "mobile_button_padding", "label": "Mobile horizontal padding", "min": 12, "max": 50, "step": 2, "unit": "px", "default": 24 },
     { "type": "range", "id": "button_radius", "label": "Corner radius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 24 },
     { "type": "range", "id": "button_border_width", "label": "Border width", "min": 0, "max": 5, "step": 1, "unit": "px", "default": 0 },
-    { "type": "range", "id": "button_font_size", "label": "Font size", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 16 },
-    { "type": "range", "id": "mobile_button_font_size", "label": "Mobile font size", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 15 },
+    { "type": "select", "id": "button_text_size", "label": "Button text size", "default": "base", "options": [{ "value": "xs", "label": "XS" }, { "value": "sm", "label": "S" }, { "value": "base", "label": "M (body)" }, { "value": "lg", "label": "L" }, { "value": "xl", "label": "XL" }, { "value": "2xl", "label": "2XL" }, { "value": "3xl", "label": "3XL" }, { "value": "4xl", "label": "4XL" }, { "value": "5xl", "label": "5XL" }, { "value": "6xl", "label": "6XL" }] },
     {
       "type": "select", "id": "button_font_weight", "label": "Font weight", "default": "600",
       "options": [
