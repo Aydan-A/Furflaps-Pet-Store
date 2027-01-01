@@ -11,6 +11,7 @@
   "sections": {
     "sg_hero": {
       "type": "ff-size-guide-hero",
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "SIZE GUIDE",
