@@ -186,21 +186,6 @@
         "padding_bottom": 36
       }
     },
-    "complete_the_look": {
-      "type": "ff-complete-the-look",
-      "settings": {
-        "heading": "Complete the look",
-        "heading_size": "h2",
-        "show_related": true,
-        "related_heading": "You may also like",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "media_background": "#f0f3f5",
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
     "feature_highlights_YyP3VX": {
       "type": "feature-highlights",
       "blocks": {
@@ -270,7 +255,7 @@
         "show_on_mobile": true
       }
     },
-    "ff_complete_the_look_jHHbJh": {
+    "ff_complete_the_look_cX7TBy": {
       "type": "ff-complete-the-look",
       "name": "Complete the look",
       "settings": {
@@ -291,8 +276,7 @@
     "main",
     "disclosures",
     "product_tabs",
-    "complete_the_look",
     "feature_highlights_YyP3VX",
-    "ff_complete_the_look_jHHbJh"
+    "ff_complete_the_look_cX7TBy"
   ]
 }
